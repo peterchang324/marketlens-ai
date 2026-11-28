@@ -2093,8 +2093,8 @@
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-28T07:02:17Z",
-      "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-28T22:10:16Z",
+      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
     },
     {
       "source": "BLS",
@@ -2122,27 +2122,27 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-28T07:02:17Z",
-      "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-28T22:10:16Z",
+      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-28T22:10:16Z"
     },
     {
       "source": "BEA GDP",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-28T22:10:16Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-28T07:02:17Z",
-      "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-28T22:10:16Z",
+      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
     },
     {
       "source": "SEC NVDA",
@@ -2169,6 +2169,6 @@
       "checkedAt": "2026-11-28T07:02:17Z"
     }
   ],
-  "checkedAt": "2026-11-28T07:02:17Z",
-  "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+  "checkedAt": "2026-11-28T22:10:16Z",
+  "lastSuccessfulAt": "2026-11-28T22:10:16Z"
 }
