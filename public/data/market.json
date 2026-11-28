@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "asOf": "2026-11-27",
+  "snapshot": true,
+  "treasury": [
+    [
+      "2026-10-01",
+      4.78,
+      5.24,
+      5.61
+    ],
+    [
+      "2026-10-02",
+      4.83,
+      5.28,
+      5.63
+    ],
+    [
+      "2026-10-05",
+      4.84,
+      5.31,
+      5.66
+    ],
+    [
+      "2026-10-06",
+      4.79,
+      5.27,
+      5.64
+    ],
+    [
+      "2026-10-07",
+      4.77,
+      5.28,
+      5.67
+    ],
+    [
+      "2026-10-08",
+      4.75,
+      5.22,
+      5.6
+    ],
+    [
+      "2026-10-09",
+      4.8,
+      5.24,
+      5.6
+    ],
+    [
+      "2026-10-13",
+      4.79,
+      5.21,
+      5.56
+    ],
+    [
+      "2026-10-14",
+      4.82,
+      5.19,
+      5.52
+    ],
+    [
+      "2026-10-15",
+      4.77,
+      5.1,
+      5.43
+    ],
+    [
+      "2026-10-16",
+      4.74,
+      5.09,
+      5.43
+    ],
+    [
+      "2026-10-19",
+      4.77,
+      5.15,
+      5.48
+    ],
+    [
+      "2026-10-20",
+      4.79,
+      5.12,
+      5.42
+    ],
+    [
+      "2026-10-21",
+      4.81,
+      5.13,
+      5.42
+    ],
+    [
+      "2026-10-22",
+      4.65,
+      4.96,
+      5.29
+    ],
+    [
+      "2026-10-23",
+      4.69,
+      5,
+      5.33
+    ],
+    [
+      "2026-10-26",
+      4.68,
+      5,
+      5.31
+    ],
+    [
+      "2026-10-27",
+      4.7,
+      4.99,
+      5.3
+    ],
+    [
+      "2026-10-28",
+      4.67,
+      5.05,
+      5.37
+    ],
+    [
+      "2026-10-29",
+      4.61,
+      4.98,
+      5.32
+    ],
+    [
+      "2026-10-30",
+      4.56,
+      4.94,
+      5.31
+    ],
+    [
+      "2026-11-02",
+      4.59,
+      4.91,
+      5.28
+    ],
+    [
+      "2026-11-03",
+      4.61,
+      4.95,
+      5.32
+    ],
+    [
+      "2026-11-04",
+      4.58,
+      4.9,
+      5.28
+    ],
+    [
+      "2026-11-05",
+      4.46,
+      4.84,
+      5.25
+    ],
+    [
+      "2026-11-06",
+      4.51,
+      4.86,
+      5.26
+    ],
+    [
+      "2026-11-09",
+      4.56,
+      4.88,
+      5.26
+    ],
+    [
+      "2026-11-10",
+      4.73,
+      4.98,
+      5.35
+    ],
+    [
+      "2026-11-12",
+      4.86,
+      5.1,
+      5.43
+    ],
+    [
+      "2026-11-13",
+      4.88,
+      5.15,
+      5.47
+    ],
+    [
+      "2026-11-16",
+      4.83,
+      5.12,
+      5.46
+    ],
+    [
+      "2026-11-17",
+      4.8,
+      5.1,
+      5.46
+    ],
+    [
+      "2026-11-18",
+      4.8,
+      5.07,
+      5.41
+    ],
+    [
+      "2026-11-19",
+      4.76,
+      5.04,
+      5.4
+    ],
+    [
+      "2026-11-20",
+      4.63,
+      4.92,
+      5.31
+    ],
+    [
+      "2026-11-23",
+      4.63,
+      4.92,
+      5.29
+    ],
+    [
+      "2026-11-24",
+      4.63,
+      4.91,
+      5.3
+    ],
+    [
+      "2026-11-25",
+      4.61,
+      4.85,
+      5.24
+    ]
+  ],
+  "metrics": {
+    "cpiMoM": 0.4,
+    "coreCpiMoM": 0.3,
+    "unemployment": 4.1,
+    "fedLow": 3.75,
+    "fedHigh": 4,
+    "month": "2026-10",
+    "cpiYoY": null
+  },
+  "events": [
+    {
+      "id": "gdp-2026q3",
+      "date": "2026-11-25",
+      "kind": "macro",
+      "en": "U.S. real GDP grew at a 4.3% annualized pace",
+      "zh": "美國第三季實質 GDP 年化成長 4.3%",
+      "factEn": "The BEA’s second estimate put third-quarter annualized growth at 4.3%, versus 2.2% in the second quarter. Investment and consumption contributed.",
+      "factZh": "BEA 第二次估值顯示，第三季實質 GDP 年化增速為 4.3%，第二季為 2.2%。投資與消費都有貢獻。",
+      "logicEn": "Stronger demand can support earnings. If price pressure persists, it may also keep rate expectations higher. The release alone cannot identify the cause of an asset move.",
+      "logicZh": "需求強勁可能支撐企業獲利。如果物價壓力持續，市場也可能預期利率維持較高。單憑這份公告無法判斷資產漲跌原因。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "pce-2026-10",
+      "date": "2026-11-25",
+      "kind": "inflation",
+      "en": "U.S. consumer spending rose 0.3% in October",
+      "zh": "10 月美國個人消費支出月增 0.3%",
+      "factEn": "The BEA reported that nominal PCE rose 0.3% month over month, and personal income rose 0.7%.",
+      "factZh": "BEA 公布，10 月名目個人消費支出（PCE）較上月增加 0.3%，個人所得增加 0.7%。",
+      "logicEn": "Nominal spending combines price and volume. Read the PCE price index and real consumption separately to assess inflation and demand.",
+      "logicZh": "名目支出同時受到價格和消費量影響。請分開看 PCE 物價指數和實質消費，才能判斷通膨與需求。",
+      "source": "BEA",
+      "url": "https://bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "section301-capacity",
+      "date": "2026-11-25",
+      "kind": "trade",
+      "en": "USTR proposes action in 14 Section 301 investigations",
+      "zh": "USTR 對 14 個經濟體提出 Section 301 措施",
+      "factEn": "USTR issued determinations and proposed actions related to excess manufacturing capacity. Taiwan is among the covered economies.",
+      "factZh": "美國貿易代表署公布有關製造業產能過剩的 Section 301（301 條款）調查認定和擬議措施，涵蓋台灣等 14 個經濟體。",
+      "logicEn": "If finalized, new import measures could raise costs or shift suppliers. Product scope, exemptions and effective dates determine exposure.",
+      "logicZh": "若措施正式生效，可能增加進口成本或促使企業更換供應商。實際影響取決於產品範圍、豁免與生效日期。",
+      "source": "USTR",
+      "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "stage": "proposed",
+      "tickers": []
+    },
+    {
+      "id": "fomc-minutes-2026-10",
+      "date": "2026-11-18",
+      "kind": "fed",
+      "en": "Fed publishes minutes from its October meeting",
+      "zh": "聯準會公布 10 月會議紀要",
+      "factEn": "The minutes published on November 18 cover the October 27–28 FOMC meeting and the information available at that time.",
+      "factZh": "聯準會於 11 月 18 日公布 10 月 27 至 28 日的會議紀要。紀要反映開會時可取得的資訊。",
+      "logicEn": "Minutes can change how investors interpret the Fed’s reaction to data. A new policy decision and market-implied odds need separate evidence.",
+      "logicZh": "紀要可能改變投資人對聯準會如何回應數據的判斷。新的利率決定與市場隱含升降息機率，需要另外查證。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "nvda-2027q3",
+      "date": "2026-11-17",
+      "kind": "earnings",
+      "en": "NVIDIA reports $115.8 billion in quarterly revenue",
+      "zh": "NVIDIA 季度營收達 1,158 億美元",
+      "factEn": "NVIDIA reported fiscal third-quarter revenue of $115.8 billion. Data Center contributed $107.6 billion. The quarter ended October 25, 2026.",
+      "factZh": "NVIDIA 公布截至 2026 年 10 月 25 日的會計年度第三季營收為 1,158 億美元，資料中心營收為 1,076 億美元。",
+      "logicEn": "Data center sales provide evidence about AI infrastructure demand. A market reaction depends on prior expectations, guidance and valuations.",
+      "logicZh": "資料中心營收是觀察 AI 基礎建設需求的指標之一。股價反應還取決於先前預期、財測與估值。",
+      "source": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ]
+    },
+    {
+      "id": "cpi-2026-10",
+      "date": "2026-11-10",
+      "kind": "inflation",
+      "en": "U.S. headline CPI rose 0.4% in October",
+      "zh": "10 月美國整體 CPI 月增 0.4%",
+      "factEn": "Headline CPI rose 0.4% and core CPI 0.3%, seasonally adjusted month over month. Both year-over-year figures were unavailable because October 2025 survey data were missing.",
+      "factZh": "10 月整體 CPI 和核心 CPI 分別月增 0.4% 與 0.3%，已經季節調整。因缺少 2025 年 10 月調查資料，BLS 未公布兩者年增率。",
+      "logicEn": "Persistent price increases can make easing less likely. A single monthly reading and a missing comparison month limit the inference.",
+      "logicZh": "物價若持續上升，降息機率可能下降。單月數據與去年同期缺值限制了能做的判斷。",
+      "source": "BLS",
+      "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "jobs-2026-10",
+      "date": "2026-11-06",
+      "kind": "macro",
+      "en": "U.S. payrolls rose by 165,000 in October",
+      "zh": "10 月美國非農就業增加 16.5 萬人",
+      "factEn": "BLS reported a gain of 165,000 payroll jobs and a 4.1% unemployment rate.",
+      "factZh": "BLS 公布非農就業增加 16.5 萬人，失業率為 4.1%。",
+      "logicEn": "Firm employment can support spending. Its effect on policy depends on inflation, wages and labor supply.",
+      "logicZh": "就業穩健可能支撐消費。對利率政策的影響仍取決於通膨、薪資與勞動供給。",
+      "source": "BLS",
+      "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "fomc-2026-10",
+      "date": "2026-10-28",
+      "kind": "fed",
+      "en": "Fed holds the target range at 3.75%–4.00%",
+      "zh": "聯準會維持利率區間在 3.75%–4.00%",
+      "factEn": "The FOMC held its federal funds target range. The vote was 10–2.",
+      "factZh": "FOMC（聯邦公開市場委員會）以 10 比 2 維持 Federal Funds Rate（聯邦基金利率）的目標區間。",
+      "logicEn": "Longer yields can still move when policy expectations and term premiums shift.",
+      "logicZh": "長天期殖利率仍可能隨利率預期和期限溢酬變動。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "stage": "effective",
+      "tickers": []
+    }
+  ],
+  "calendar": [
+    {
+      "id": "jolts",
+      "date": "2026-12-01",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "JOLTS job openings",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "jobs",
+      "date": "2026-12-04",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "U.S. employment report",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "fomc",
+      "date": "2026-12-09",
+      "time": "14:00",
+      "kind": "fed",
+      "en": "FOMC rate decision",
+      "zh": "FOMC 利率決議",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "id": "cpi",
+      "date": "2026-12-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "ppi",
+      "date": "2026-12-15",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "pce",
+      "date": "2026-12-23",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Personal income and outlays",
+      "zh": "個人所得與支出",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    }
+  ],
+  "health": [
+    {
+      "source": "U.S. Treasury",
+      "date": "2026-11-25",
+      "status": "snapshot"
+    },
+    {
+      "source": "Federal Reserve",
+      "date": "2026-11-18",
+      "status": "snapshot"
+    },
+    {
+      "source": "BLS",
+      "date": "2026-11-10",
+      "status": "snapshot"
+    },
+    {
+      "source": "BEA",
+      "date": "2026-11-25",
+      "status": "snapshot"
+    },
+    {
+      "source": "USTR",
+      "date": "2026-11-25",
+      "status": "snapshot"
+    },
+    {
+      "source": "NVIDIA",
+      "date": "2026-11-17",
+      "status": "snapshot"
+    }
+  ]
+}
