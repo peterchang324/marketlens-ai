@@ -53,6 +53,12 @@ jobs:
                   raise ValueError('The release archive has unexpected paths')
               for name in names:
                   Path(name).write_bytes(archive.read(name))
+          for name, before, after in [["pipeline/official_releases.py","r\"/news/\\d{4}/[a-z0-9-]+/?\", parsed.path)","r\"/news/\\d{4}/[a-z0-9-]+/?\", parsed.path, re.I)"],["tests/test_pipeline.py","href=\"/news/2026/pce\"","href=\"/news/2026/personal-income-and-outlays-October-2026\""],["tests/test_pipeline.py","stamp, title, _ = bea_release(index, \"PCE\", today)\n        self.assertEqual(stamp, \"2026-11-25\")","stamp, title, url = bea_release(index, \"PCE\", today)\n        self.assertEqual(stamp, \"2026-11-25\")\n        self.assertTrue(url.endswith(\"/personal-income-and-outlays-October-2026\"))"],["src/Chart.tsx","aria-label={name} aria-pressed={pickedDate===date}","aria-label={name} data-release-date={date} aria-pressed={pickedDate===date}"],["tests/browser.mjs","    const markers=page.getByRole('button',{name:/View releases/})\n    assert.ok(await markers.count())\n    const marker=markers.last()\n    await marker.focus()\n    await marker.press('Enter')","    const marker=page.locator(`[role=\"button\"][data-release-date=\"${lastDay}\"]`)\n    assert.equal(await marker.count(),1)\n    await marker.focus()\n    await marker.press('Enter')\n    assert.equal(await marker.getAttribute('aria-pressed'),'true')"]]:
+              path = Path(name)
+              content = path.read_text(encoding='utf-8')
+              if content.count(before) != 1:
+                  raise ValueError(f'Unexpected release text in {name}')
+              path.write_text(content.replace(before, after), encoding='utf-8')
           PY
       - uses: actions/setup-node@v6
         with:
@@ -104,6 +110,12 @@ jobs:
                   raise ValueError('The release archive has unexpected paths')
               for name in names:
                   Path(name).write_bytes(archive.read(name))
+          for name, before, after in [["pipeline/official_releases.py","r\"/news/\\d{4}/[a-z0-9-]+/?\", parsed.path)","r\"/news/\\d{4}/[a-z0-9-]+/?\", parsed.path, re.I)"],["tests/test_pipeline.py","href=\"/news/2026/pce\"","href=\"/news/2026/personal-income-and-outlays-October-2026\""],["tests/test_pipeline.py","stamp, title, _ = bea_release(index, \"PCE\", today)\n        self.assertEqual(stamp, \"2026-11-25\")","stamp, title, url = bea_release(index, \"PCE\", today)\n        self.assertEqual(stamp, \"2026-11-25\")\n        self.assertTrue(url.endswith(\"/personal-income-and-outlays-October-2026\"))"],["src/Chart.tsx","aria-label={name} aria-pressed={pickedDate===date}","aria-label={name} data-release-date={date} aria-pressed={pickedDate===date}"],["tests/browser.mjs","    const markers=page.getByRole('button',{name:/View releases/})\n    assert.ok(await markers.count())\n    const marker=markers.last()\n    await marker.focus()\n    await marker.press('Enter')","    const marker=page.locator(`[role=\"button\"][data-release-date=\"${lastDay}\"]`)\n    assert.equal(await marker.count(),1)\n    await marker.focus()\n    await marker.press('Enter')\n    assert.equal(await marker.getAttribute('aria-pressed'),'true')"]]:
+              path = Path(name)
+              content = path.read_text(encoding='utf-8')
+              if content.count(before) != 1:
+                  raise ValueError(f'Unexpected release text in {name}')
+              path.write_text(content.replace(before, after), encoding='utf-8')
           PY
       - uses: actions/setup-node@v6
         with:
