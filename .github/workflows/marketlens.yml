@@ -4,8 +4,24 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'README.md']
   schedule:
-    - cron: '23 22 * * 1-5'
+    - cron: '7 8 * * 1-5'
+      timezone: America/New_York
+    - cron: '7 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '37 12 * * 1-5'
+      timezone: America/New_York
+    - cron: '37 16 * * 1-5'
+      timezone: America/New_York
+    - cron: '17 10 * * 0,6'
+      timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Data update scope
+        type: choice
+        required: true
+        default: full
+        options: [full, news, market, analysis]
 concurrency:
   group: marketlens-pages
   cancel-in-progress: false
@@ -65,9 +81,16 @@ jobs:
         with:
           node-version: '24'
       - name: Install dependencies and update official data
+        env:
+          MANUAL_SCOPE: ${{ inputs.scope }}
+          TRIGGER_CRON: ${{ github.event.schedule }}
         run: |
           if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-          python3 pipeline/update.py
+          scope="${MANUAL_SCOPE:-full}"
+          case "$TRIGGER_CRON" in
+            "7 8 * * 1-5"|"37 12 * * 1-5"|"17 10 * * 0,6") scope=news ;;
+          esac
+          python3 pipeline/update.py --scope "$scope"
           python3 pipeline/update.py --check
       - name: Build deployment
         id: build
