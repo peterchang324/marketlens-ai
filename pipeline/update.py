@@ -1,6 +1,6 @@
 """Fetch and publish verified public data. A failed feed retains its last good records."""
 from copy import deepcopy
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import argparse
@@ -17,6 +17,11 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .official_releases import BEA_RELEASES, SEC_FACTS, ISSUERS, bea_release, bea_gdp, bea_pce, sec_latest_quarter
+else:
+    from official_releases import BEA_RELEASES, SEC_FACTS, ISSUERS, bea_release, bea_gdp, bea_pce, sec_latest_quarter
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public/data/market.json"
 TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
@@ -24,7 +29,7 @@ BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 FED = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 BLS_ICS = "https://www.bls.gov/schedule/news_release/bls.ics"
 FR = "https://www.federalregister.gov/api/v1/documents.json"
-HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov"}
+HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov"}
 OBSERVATIONS = {"cpi": "CUSR0000SA0", "core": "CUSR0000SA0L1E", "unadjusted": "CUUR0000SA0", "core_unadjusted": "CUUR0000SA0L1E", "unemployment": "LNS14000000"}
 MAX_BODY = 5_000_000
 
@@ -44,7 +49,10 @@ class RestrictedRedirect(HTTPRedirectHandler):
 
 
 def fetch(url):
-    request = Request(check_url(url, HOSTS), headers={"User-Agent": "MarketLens AI public research dashboard/1.0"})
+    agent = "MarketLens AI public research dashboard/1.0"
+    if urlsplit(url).hostname == "data.sec.gov":
+        agent += " https://github.com/peterchang324/marketlens-ai/issues"
+    request = Request(check_url(url, HOSTS), headers={"User-Agent": agent})
     opener = build_opener(RestrictedRedirect())
     for attempt in range(3):
         try:
@@ -179,7 +187,8 @@ def fed_update(data, today, get):
         stamp = item.findtext("pubDate", "")
         if not re.search(r"FOMC statement|Minutes of the Federal Open Market Committee", title, re.I) or not stamp:
             continue
-        published = parsedate_to_datetime(stamp).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        published_time = parsedate_to_datetime(stamp)
+        published = published_time.astimezone(ZoneInfo("America/New_York")).date().isoformat()
         if published > today.isoformat():
             continue
         check_url(target, {"www.federalreserve.gov"})
@@ -198,9 +207,13 @@ def fed_update(data, today, get):
                           factZh="聯準會已發布連結中的官方公告。",
                           logicEn="The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
                           logicZh="公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
-                          source="Federal Reserve", url=target, stage=None, tickers=[]))
+                          source="Federal Reserve", url=target, stage=None, tickers=[], publishedAt=iso_utc(published_time)))
     if not found:
         raise ValueError("no recognized Fed release")
+    for item in found:
+        for stored in data["events"]:
+            if stored["url"] == item["url"] and stored["date"] == item["date"]:
+                stored.setdefault("publishedAt", item["publishedAt"])
     merge_events(data, found, today)
     if new_rate:
         bounds, target = new_rate
@@ -283,65 +296,282 @@ def merge_events(data, entries, today, refresh=False):
     data["events"] = sorted((e for e in by_url.values() if cutoff <= e["date"] <= today.isoformat()),key=lambda e:e["date"],reverse=True)
 
 
+def bea_update(series):
+    def collect(data, today, get):
+        stamp, title, url = bea_release(get(BEA_RELEASES), series, today)
+        raw = get(url)
+        cutoff = (today-timedelta(days=100 if series == "GDP" else 70)).isoformat()
+        metrics = data["metrics"]
+        if series == "GDP":
+            value, period = bea_gdp(raw, title)
+            metrics.update(gdpAnnualized=value, gdpPeriod=period, gdpRelease=stamp, gdpUrl=url)
+            summary_en = f"BEA reported {period} real GDP growth of {value:+.1f}% at an annual rate."
+            summary_zh = f"BEA 公布 {period} 實質 GDP 年化成長 {value:+.1f}%。"
+            name_zh = "美國實質 GDP · " + period
+            logic_en = "A growth release can change expectations for demand, profits and policy. Revisions can change the interpretation."
+            logic_zh = "成長數據可能改變需求、企業獲利及貨幣政策預期。後續修正可能影響解讀。"
+        else:
+            period, (monthly, core_monthly, annual, core_annual) = bea_pce(raw, title)
+            metrics.update(pceMonth=period, pceRelease=stamp, pceUrl=url, pcePriceMoM=monthly,
+                           corePcePriceMoM=core_monthly, pcePriceYoY=annual, corePcePriceYoY=core_annual)
+            summary_en = f"The PCE price index for {period} moved {monthly:+.1f}% month over month and {annual:+.1f}% year over year. Core PCE was {core_annual:+.1f}% year over year."
+            summary_zh = f"{period} PCE 物價指數月增率 {monthly:+.1f}%，年增率 {annual:+.1f}%，核心年增率 {core_annual:+.1f}%。"
+            name_zh = "美國 PCE 物價指數 · " + period
+            logic_en = "Persistent price pressure can affect policy expectations. Comparing core and headline series helps separate short-lived components."
+            logic_zh = "持續物價壓力可能影響政策預期。分開看整體與核心指數，有助辨認短期成分。"
+        event = dict(id="bea-"+series.lower()+"-"+stamp,date=stamp,kind="macro" if series=="GDP" else "inflation",
+                     en=title, zh=name_zh, factEn=summary_en, factZh=summary_zh, logicEn=logic_en, logicZh=logic_zh,
+                     source="BEA",url=url,stage=None,tickers=[])
+        seed_id = "gdp-2026q3" if series == "GDP" else "pce-2026-10"
+        data["events"] = [e for e in data["events"] if not (e["id"] == seed_id and e["date"] == stamp)]
+        merge_events(data, [event], today, refresh=True)
+        return stamp, stamp >= cutoff
+    return collect
+
+
+def sec_update(symbol):
+    cik, issuer = ISSUERS[symbol]
+
+    def collect(data, today, get):
+        fact = sec_latest_quarter(get(SEC_FACTS+cik+".json"), cik, today)
+        stamp, end = fact["filed"], fact["periodEnd"]
+        usd, eps = fact["revenueUsd"], fact["dilutedEpsUsd"]
+        report = dict(id="sec-"+symbol.lower()+"-"+fact["accession"],date=stamp,kind="earnings",
+                      en=f"{issuer} SEC quarterly filing",zh=f"{issuer} 向 SEC 申報季度財報",
+                      factEn=f"Quarter ended {end}: GAAP revenue USD {usd/1e9:,.2f} billion, diluted EPS USD {eps:.2f}. This is the filing date.",
+                      factZh=f"季度截止 {end}。GAAP 營收 {usd/1e8:,.2f} 億美元，稀釋每股盈餘 {eps:.2f} 美元。事件日期為申報日。",
+                      logicEn="Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+                      logicZh="財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+                      source="SEC EDGAR",url=fact["url"],stage=None,tickers=[symbol],financials=fact)
+        merge_events(data,[report],today,refresh=True)
+        return stamp, (today-date.fromisoformat(stamp)).days <= 125
+    return collect
+
+
 SOURCES = (("U.S. Treasury", treasury_update), ("BLS", bls_update), ("Federal Reserve", fed_update),
-           ("Federal Register", trade_update), ("BLS Calendar", calendar_update))
+           ("Federal Register", trade_update), ("BLS Calendar", calendar_update),
+           ("BEA GDP", bea_update("GDP")), ("BEA PCE", bea_update("PCE")),
+           *((f"SEC {symbol}", sec_update(symbol)) for symbol in ISSUERS))
+
+
+EVENT_KINDS = {"macro", "fed", "rates", "trade", "inflation", "earnings", "tech"}
+POLICY_STAGES = {None, "rumor", "proposed", "announced", "scheduled", "effective", "delayed",
+                 "suspended", "exempted", "withdrawn", "under_litigation", "undetermined"}
+HEALTH_STATES = {"ok", "snapshot", "stale", "unavailable", "rate_limited"}
+PUBLIC_SOURCE_HOSTS = HOSTS | {"bea.gov", "www.bea.gov", "www.ustr.gov", "ustr.gov",
+                              "nvidianews.nvidia.com", "www.sec.gov", "data.sec.gov"}
+
+
+def require_text(value, path):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(path + " must be nonempty text")
+
+
+def require_date(value, path):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(path + " must be an ISO date")
+    return date.fromisoformat(value)
+
+
+def require_month(value, path):
+    require_date(value + "-01" if isinstance(value, str) else value, path)
+
+
+def require_number(value, path, minimum=-100, maximum=100):
+    if value is None:
+        return
+    if type(value) not in (int, float) or not math.isfinite(value) or not minimum <= value <= maximum:
+        raise ValueError(path + " must be a finite number in range or null")
+
+
+def require_utc(value, path):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", value):
+        raise ValueError(path + " must be a UTC timestamp")
+    return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def validate_metrics(metrics, as_of):
+    if not isinstance(metrics, dict):
+        raise ValueError("metrics must be an object")
+    for key in ("month", "unemploymentMonth"):
+        if key == "month" or key in metrics:
+            require_month(metrics.get(key), "metrics." + key)
+            if metrics[key] > as_of[:7]:
+                raise ValueError("future economic reference period")
+    for key, bounds in {
+        "cpiMoM": (-100, 100), "coreCpiMoM": (-100, 100), "cpiYoY": (-100, 100),
+        "unemployment": (0, 100), "fedLow": (0, 25), "fedHigh": (0, 25),
+    }.items():
+        if key not in metrics:
+            raise ValueError("missing metrics." + key)
+        require_number(metrics[key], "metrics." + key, *bounds)
+    for key in ("coreCpiYoY", "gdpAnnualized", "pcePriceMoM", "pcePriceYoY", "corePcePriceMoM", "corePcePriceYoY"):
+        if key in metrics:
+            require_number(metrics[key], "metrics." + key)
+    low, high = metrics["fedLow"], metrics["fedHigh"]
+    if (low is None) != (high is None) or (low is not None and low > high):
+        raise ValueError("invalid Federal Reserve target range")
+    if "pceMonth" in metrics:
+        require_month(metrics["pceMonth"], "metrics.pceMonth")
+        if metrics["pceMonth"] > as_of[:7]:
+            raise ValueError("future PCE reference period")
+    if "gdpPeriod" in metrics and not re.fullmatch(r"\d{4}Q[1-4]", metrics["gdpPeriod"]):
+        raise ValueError("invalid GDP reference quarter")
+    for key in ("gdpRelease", "pceRelease"):
+        if key in metrics:
+            require_date(metrics[key], "metrics." + key)
+            if metrics[key] > as_of:
+                raise ValueError("future BEA release")
+    for key in ("gdpUrl", "pceUrl"):
+        if key in metrics:
+            check_url(metrics[key], {"www.bea.gov", "bea.gov"})
+    if "fedSource" in metrics:
+        check_url(metrics["fedSource"], {"www.federalreserve.gov"})
+
+
+def validate_entries(entries, kind, as_of):
+    if not isinstance(entries, list):
+        raise ValueError(kind + " must be an array")
+    seen = set()
+    for row in entries:
+        if not isinstance(row, dict):
+            raise ValueError(kind + " rows must be objects")
+        for key in ("id", "en", "zh", "source", "url"):
+            require_text(row.get(key), kind + "." + key)
+        if row["id"] in seen:
+            raise ValueError("duplicate publication id")
+        seen.add(row["id"])
+        check_url(row["url"], PUBLIC_SOURCE_HOSTS)
+        require_date(row.get("date"), kind + ".date")
+        if row.get("kind") not in EVENT_KINDS:
+            raise ValueError("unsupported event category")
+        if kind == "calendar":
+            value = row.get("time")
+            if not isinstance(value, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value):
+                raise ValueError("invalid Eastern release time")
+            continue
+        if row["date"] > as_of:
+            raise ValueError("future event")
+        for key in ("factEn", "factZh", "logicEn", "logicZh"):
+            require_text(row.get(key), "events." + key)
+        if row.get("stage") not in POLICY_STAGES:
+            raise ValueError("unsupported policy status")
+        tickers = row.get("tickers")
+        if not isinstance(tickers, list) or any(not isinstance(ticker, str) or not ticker.strip() for ticker in tickers):
+            raise ValueError("events.tickers must be an array of nonempty strings")
+        if "financials" in row:
+            f = row["financials"]
+            if not isinstance(f, dict):
+                raise ValueError("invalid SEC facts")
+            period_end = require_date(f.get("periodEnd"), "financials.periodEnd")
+            if f.get("filed") != row["date"] or period_end.isoformat() > row["date"] or f.get("url") != row["url"]:
+                raise ValueError("SEC facts do not match the filing")
+            require_number(f.get("revenueUsd"), "financials.revenueUsd", 0, 1e15)
+            require_number(f.get("dilutedEpsUsd"), "financials.dilutedEpsUsd", -1e6, 1e6)
+            if f.get("revenueUsd") is None or f.get("dilutedEpsUsd") is None:
+                raise ValueError("missing SEC numeric fact")
+        if "publishedAt" in row:
+            stamp = require_utc(row["publishedAt"], "events.publishedAt")
+            if stamp.astimezone(ZoneInfo("America/New_York")).date().isoformat() != row["date"]:
+                raise ValueError("event date differs from the publication timestamp")
+
+
+def validate_health(health):
+    if not isinstance(health, list):
+        raise ValueError("health must be an array")
+    seen = set()
+    for row in health:
+        if not isinstance(row, dict):
+            raise ValueError("source health rows must be objects")
+        source = row.get("source")
+        require_text(source, "health.source")
+        if source in seen or row.get("status") not in HEALTH_STATES:
+            raise ValueError("duplicate source or unsupported health status")
+        seen.add(source)
+        stamp = row.get("date")
+        if isinstance(stamp, str) and re.fullmatch(r"\d{4}-\d{2}", stamp):
+            require_month(stamp, "health.date")
+        elif stamp != "—":
+            require_date(stamp, "health.date")
+        for key in ("checkedAt", "lastSuccessfulAt"):
+            if key in row:
+                require_utc(row[key], "health." + key)
 
 
 def validate(data):
-    if data.get("schema") != 1 or parse_day(data["asOf"]) != data["asOf"]:
-        raise ValueError("invalid schema/date")
-    dates = [row[0] for row in data["treasury"]]
-    if dates != sorted(set(dates)):
-        raise ValueError("duplicate or unordered Treasury observation")
-    if any(parse_day(d)!=d or d>data["asOf"] for d in dates):
-        raise ValueError("invalid observation date")
-    for row in data["treasury"]:
-        if len(row)!=4 or any(n is not None and (not isinstance(n,(float,int)) or not math.isfinite(n) or abs(n)>100) for n in row[1:]):
+    if not isinstance(data, dict) or type(data.get("schema")) is not int or data["schema"] != 1:
+        raise ValueError("unsupported dataset schema")
+    if type(data.get("snapshot")) is not bool:
+        raise ValueError("snapshot must be boolean")
+    require_date(data.get("asOf"), "asOf")
+    for key in ("checkedAt", "lastSuccessfulAt"):
+        if key in data:
+            require_utc(data[key], key)
+    rows = data.get("treasury")
+    if not isinstance(rows, list):
+        raise ValueError("treasury must be an array")
+    previous = ""
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 4:
             raise ValueError("invalid Treasury row")
-    allowed = HOSTS | {"bea.gov","www.bea.gov","www.ustr.gov","ustr.gov","nvidianews.nvidia.com"}
-    for key in ("events","calendar"):
-        entries=data[key]
-        if len({row["id"] for row in entries})!=len(entries):
-            raise ValueError("duplicate publication id")
-        for row in entries:
-            check_url(row["url"],allowed)
-            if parse_day(row["date"])!=row["date"] or not row["en"] or not row["zh"]:
-                raise ValueError("invalid event")
-            if key=="events" and row["date"]>data["asOf"]:
-                raise ValueError("future event")
+        require_date(row[0], "treasury.date")
+        if not previous < row[0] <= data["asOf"]:
+            raise ValueError("unordered, duplicate, or future Treasury observation")
+        previous = row[0]
+        for number in row[1:]:
+            require_number(number, "treasury.yield")
+    validate_metrics(data.get("metrics"), data["asOf"])
+    validate_entries(data.get("events"), "events", data["asOf"])
+    validate_entries(data.get("calendar"), "calendar", data["asOf"])
+    validate_health(data.get("health"))
     json.dumps(data, allow_nan=False)
 
 
 SCOPES = {
     "full": tuple(source for source, _ in SOURCES),
-    "news": ("Federal Reserve", "Federal Register", "BLS Calendar"),
-    "market": ("U.S. Treasury", "BLS"),
+    "news": ("Federal Reserve", "Federal Register", "BLS Calendar", "BEA GDP", "BEA PCE"),
+    "market": ("U.S. Treasury", "BLS", "BEA GDP", "BEA PCE"),
     "analysis": (),
 }
 
 
-def update(seed, today, get=fetch, scope="full"):
+def iso_utc(now):
+    return now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def update(seed, today, get=fetch, scope="full", now=None):
     result = deepcopy(seed)
-    health = {row["source"]:row for row in seed["health"]}
+    health = {row["source"]: row for row in seed["health"]}
     successful = 0
+    checked_at = iso_utc(now or datetime.now(timezone.utc))
     for source, collector in SOURCES:
         if source not in SCOPES[scope]:
             continue
         candidate = deepcopy(result)
+        candidate["asOf"] = max(seed["asOf"], today.isoformat())
+        previous = health.get(source, {})
         try:
-            stamp, fresh = collector(candidate,today,get)
-        except (OSError,ValueError,KeyError,IndexError,TypeError,ET.ParseError) as exc:
-            last = health.get(source,{}).get("date","—")
-            health[source] = dict(source=source,status="stale" if last!="—" else "unavailable",date=last)
-            print(source+" unavailable ("+type(exc).__name__+")",file=sys.stderr)
+            stamp, fresh = collector(candidate, today, get)
+            current = {"source": source, "status": "ok" if fresh else "stale",
+                       "date": stamp, "checkedAt": checked_at, "lastSuccessfulAt": checked_at}
+            candidate["health"] = list({**health, source: current}.values())
+            validate(candidate)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, ET.ParseError, OverflowError) as exc:
+            last = previous.get("date", "—")
+            state = "rate_limited" if isinstance(exc, HTTPError) and exc.code == 429 else "stale" if last != "—" else "unavailable"
+            health[source] = {**previous, "source": source, "status": state, "date": last, "checkedAt": checked_at}
+            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            print(f"{source} unavailable ({reason}); retained the last valid data if present", file=sys.stderr)
         else:
             result = candidate
             successful += 1
-            health[source] = dict(source=source,status="ok" if fresh else "stale",date=stamp)
-            print(source+" verified through "+stamp)
+            health[source] = current
+            print(source + " verified through " + stamp)
     result["health"] = list(health.values())
+    if SCOPES[scope]:
+        result["checkedAt"] = checked_at
     if successful:
-        result.update(asOf=max(seed["asOf"],today.isoformat()),snapshot=False)
+        result.update(snapshot=False, lastSuccessfulAt=checked_at)
     validate(result)
     return result, successful
 

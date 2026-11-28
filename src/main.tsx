@@ -8,7 +8,8 @@ import {
   Star, Sun, TrendingUp, X, Zap
 } from 'lucide-react'
 import { Chart } from './Chart'
-import { bp, day, eventsIn, exchangeDate, ics, indexLinks, labels, nyseURL, phrase, safeURL, session, shift, sign, treasuryURL } from './domain'
+import { DailyBrief, PeriodAnalysis } from './Research'
+import { bp, day, eventsIn, exchangeDate, ics, indexLinks, labels, nyseURL, phrase, releaseInstant, safeURL, session, shift, sign, treasuryURL } from './domain'
 import type { Dataset, Entry, Event, Kind, Lang } from './domain'
 import './style.css'
 
@@ -43,11 +44,7 @@ const storage={
   save(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value))}catch{/* session state is still available */}}
 }
 const localDayTime=(entry:Entry,zone:Zone,lang:Lang)=>{
-  const [h,m]=entry.time.split(':').map(Number)
-  const hour=h??0, minute=m??0
-  const base=new Date(entry.date+'T12:00:00Z')
-  const dstOffset=Number(new Intl.DateTimeFormat('en',{timeZone:'America/New_York',timeZoneName:'longOffset'}).formatToParts(base).find(x=>x.type==='timeZoneName')?.value.match(/GMT([+-]\d\d)/)?.[1]??-5)
-  const date=new Date(Date.parse(entry.date+'T00:00:00Z')+((hour-dstOffset)*60+minute)*60000)
+  const date=releaseInstant(entry)
   const stamp=new Intl.DateTimeFormat(lang==='zh'?'zh-TW':'en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date)
   return {stamp,date:new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
 }
@@ -63,72 +60,132 @@ function PanelHeading({title,subtitle,children}:{title:string;subtitle?:string;c
 function SessionBadge({lang,state}:{lang:Lang;state:string}){
   return <a className={'session '+state} href={nyseURL} target="_blank" rel="noreferrer"><i/>{state==='unknown'?phrase(lang,'交易狀態未知','Session unknown'):state==='open'?phrase(lang,'美股開盤','NYSE open'):phrase(lang,'美股休市','NYSE closed')}</a>
 }
-function RangeFilter({data,lang,page,search}:{data:Dataset;lang:Lang;page:Page;search:string}){
-  const [range,setRange]=useState('30')
-  const [from,setFrom]=useState(shift(data.asOf,-29))
-  const [to,setTo]=useState(data.asOf)
+function RangeFilter({data,lang,page,search,today}:{data:Dataset;lang:Lang;page:Page;search:string;today:string}){
+  const [range,setRange]=useState(search?'all':'30')
+  const [from,setFrom]=useState(shift(today,-29))
+  const [to,setTo]=useState(today)
   const [kind,setKind]=useState<Kind|'all'>('all')
+  const [view,setView]=useState<'timeline'|'table'>('timeline')
+  const [order,setOrder]=useState<'latest'|'oldest'>('latest')
   const kindForPage=page in labels?page as Kind:null
   const selected=kindForPage??kind
-  const low=range==='custom'?from:shift(data.asOf,-Number(range)+1),high=range==='custom'?to:data.asOf
-  const found=low&&high&&low<=high?eventsIn(data.events,low,high,selected,search):[]
-  return <section className="panel event-panel">
-    <PanelHeading title={search?phrase(lang,'搜尋結果','Search results'):phrase(lang,'已驗證的市場事件','Verified market events')}>
-      <span className="small-label">{found.length} {phrase(lang,'則事件','events')}</span>
-    </PanelHeading>
-    <div className="filters"><div className="segmented" aria-label={phrase(lang,'日期區間','Date range')}>{['7','14','30','90','custom'].map(n=><button key={n} aria-pressed={range===n} onClick={()=>setRange(n)}>{n==='custom'?phrase(lang,'自訂','Custom'):n+phrase(lang,'天','D')}</button>)}</div>
-      {!kindForPage&&<label className="filter-select"><ListFilter size={15}/><select aria-label={phrase(lang,'事件分類','Category')} value={kind} onChange={e=>setKind(e.target.value as Kind|'all')}><option value="all">{phrase(lang,'全部分類','All categories')}</option>{Object.entries(labels).map(([key,name])=><option value={key} key={key}>{L(lang,name)}</option>)}</select></label>}
-    </div>
-    {range==='custom'&&<div className="filters custom-date"><label>{phrase(lang,'開始','From')}<input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label><label>{phrase(lang,'結束','To')}<input type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>{low>high&&<span role="alert">{phrase(lang,'確認開始與結束日期','Check the start and end dates')}</span>}</div>}
-    <div className="event-list">{found.length?found.map(event=><EventItem key={event.id} event={event} lang={lang}/>):<p className="empty">{phrase(lang,'這個區間沒有符合條件的事件。試試延長日期區間。','No matches for this period. Try a wider range.')}</p>}</div>
-  </section>
+  const options=[['today','今天','Today'],['yesterday','昨天','Yesterday'],['7','7天','7D'],['14','14天','14D'],['30','30天','30D'],['90','90天','90D'],['180','180天','180D'],['ytd','年初至今','YTD'],['365','1年','1Y'],['all','全部期間','All dates'],['custom','自訂','Custom']] as const
+  const high=range==='custom'?to:range==='yesterday'?shift(today,-1):today
+  const low=range==='custom'?from:range==='ytd'?today.slice(0,4)+'-01-01':range==='all'?'1900-01-01':range==='today'||range==='yesterday'?high:shift(today,-Number(range)+1)
+  const valid=Boolean(low&&high&&low<=high)
+  const filtered=valid?eventsIn(data.events,low,high,selected,search):[]
+  const found=order==='oldest'?filtered.slice().reverse():filtered
+  const firstEvent=data.events.reduce((first,event)=>!first||event.date<first?event.date:first,'')
+  const lastEvent=data.events.reduce((last,event)=>event.date>last?event.date:last,'')
+  const outside=!firstEvent||high<firstEvent||low>lastEvent
+  const hasPeriod=page==='timeline'&&!search&&valid&&range!=='all'
+  return <>
+    <section className="panel event-panel">
+      <PanelHeading title={search?phrase(lang,'搜尋結果','Search results'):phrase(lang,'已驗證的市場事件','Verified market events')}>
+        <span className="small-label" aria-live="polite">{found.length} {phrase(lang,'則事件','events')}</span>
+      </PanelHeading>
+      <div className="filters"><div className="segmented" aria-label={phrase(lang,'日期區間','Date range')}>{options.map(([key,zh,english])=><button key={key} aria-pressed={range===key} onClick={()=>setRange(key)}>{phrase(lang,zh,english)}</button>)}</div>
+        {!kindForPage&&<label className="filter-select"><ListFilter size={15}/><select aria-label={phrase(lang,'事件分類','Category')} value={kind} onChange={e=>setKind(e.target.value as Kind|'all')}><option value="all">{phrase(lang,'全部分類','All categories')}</option>{Object.entries(labels).map(([key,name])=><option value={key} key={key}>{L(lang,name)}</option>)}</select></label>}
+        <label className="filter-select"><select aria-label={phrase(lang,'排序','Sort order')} value={order} onChange={e=>setOrder(e.target.value as 'latest'|'oldest')}><option value="latest">{phrase(lang,'最新優先','Latest first')}</option><option value="oldest">{phrase(lang,'最早優先','Oldest first')}</option></select></label>
+        <div className="segmented" aria-label={phrase(lang,'事件呈現方式','Event display')}><button aria-pressed={view==='timeline'} onClick={()=>setView('timeline')}>{phrase(lang,'時間軸','Timeline')}</button><button aria-pressed={view==='table'} onClick={()=>setView('table')}>{phrase(lang,'表格','Table')}</button></div>
+      </div>
+      {range==='custom'&&<div className="filters custom-date"><label>{phrase(lang,'開始','From')}<input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label><label>{phrase(lang,'結束','To')}<input type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>{!valid&&<span role="alert">{phrase(lang,'確認開始與結束日期','Check the start and end dates')}</span>}</div>}
+      <div className="event-list">
+        {firstEvent&&<p className="small-note">{phrase(lang,'事件索引（已收錄日期，可能有間隔）','Event index (recorded dates, not continuous coverage)')} · {firstEvent} – {lastEvent}</p>}
+        {!found.length?<p className="empty">{outside?phrase(lang,'這段期間超出目前收錄的事件日期。','The selected period is outside the recorded event dates.'):phrase(lang,'目前收錄的事件中沒有符合條件的結果。','No matching events in the current index.')}</p>:view==='table'?
+          <div className="event-table-wrap"><table className="event-table"><thead><tr><th>{phrase(lang,'日期','Date')}</th><th>{phrase(lang,'事件','Event')}</th><th>{phrase(lang,'來源','Source')}</th></tr></thead><tbody>{found.map(event=><tr key={event.id}><td>{event.date}</td><td>{event[lang]}</td><td><External url={event.url}>{event.source}</External></td></tr>)}</tbody></table></div>:
+          found.map(event=><EventItem key={event.id} event={event} lang={lang}/>)}
+      </div>
+    </section>
+    {hasPeriod&&<PeriodAnalysis data={data} lang={lang} from={low} to={high} events={found}/>}
+  </>
 }
 function EventItem({event,lang}:{event:Event;lang:Lang}){
-  const official=event.source!=='NVIDIA'
+  const official=event.source!=='NVIDIA'&&event.source!=='SEC EDGAR'
   return <details className="event">
     <summary><span className="event-date">{day(event.date,lang)}</span><span className="event-title"><span className={'tag '+event.kind}>{L(lang,labels[event.kind])}</span><strong>{event[lang]}</strong></span><ChevronDown size={17} aria-hidden="true"/></summary>
     <div className="event-body">
       <div className="event-meta"><span>{official?phrase(lang,'官方原始來源','Official primary source'):phrase(lang,'公司自行公布 · 單一來源','Issuer reported · single source')}</span>
         {event.stage&&<span className="tag trade">{event.stage==='proposed'?phrase(lang,'擬議','Proposed'):event.stage==='effective'?phrase(lang,'已生效','Effective'):phrase(lang,'請查閱公告確認生效狀態','Check the notice for effective status')}</span>}
       </div>
+      {event.publishedAt&&<small className="muted">{event.publishedAt.replace('T',' ').replace('Z',' UTC')}</small>}
       <h3>{phrase(lang,'已確認事實','Confirmed facts')}</h3><p>{en(lang)?event.factEn:event.factZh}</p>
       <h3>{phrase(lang,'可能的經濟影響','Economic mechanism')}</h3><p>{en(lang)?event.logicEn:event.logicZh}</p>
       <External url={event.url}>{event.source} · {phrase(lang,'原始公告','Original release')}</External>
     </div>
   </details>
 }
-function Calendar({data,lang,zone,short=false,today}:{data:Dataset;lang:Lang;zone:Zone;short?:boolean;today:string}){
+function Calendar({data,lang,zone,short=false,now}:{data:Dataset;lang:Lang;zone:Zone;short?:boolean;now:Date}){
   const blsCalendarFetched=data.health.some(feed=>feed.source==='BLS Calendar'&&feed.status==='ok')
-  const future=data.calendar.filter(e=>e.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+  const future=data.calendar.filter(e=>releaseInstant(e)>=now).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+  const [daysAhead,setDaysAhead]=useState(0)
+  const cutoff=daysAhead?now.getTime()+daysAhead*86400000:Number.POSITIVE_INFINITY
+  const shown=future.filter(entry=>releaseInstant(entry).getTime()<=cutoff)
+  const next=future[0]
+  const until=next?Math.max(0,Math.floor((releaseInstant(next).getTime()-now.getTime())/60000)):null
+  const nextEta=until==null?'':phrase(lang,`${Math.floor(until/1440)} 天 ${Math.floor(until%1440/60)} 小時 ${until%60} 分`,`${Math.floor(until/1440)}d ${Math.floor(until%1440/60)}h ${until%60}m`)
   const download=(entry:Entry)=>{
     const url=URL.createObjectURL(new Blob([ics(entry)],{type:'text/calendar;charset=utf-8'}))
     const anchor=document.createElement('a');anchor.href=url;anchor.download=entry.id+'-'+entry.date+'.ics';anchor.click()
     window.setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   return <section className="panel calendar-panel"><PanelHeading title={phrase(lang,'接下來關注','On the calendar')} subtitle={phrase(lang,'經濟日曆','ECONOMIC CALENDAR')}><span className="small-label">{zoneName[zone]}</span></PanelHeading>
-    <div className="calendar-list">{future.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);return <div className="calendar-row" key={e.id}>
+    {!short&&<div className="filters"><div className="segmented" aria-label={phrase(lang,'日曆期間','Calendar period')}>{[0,7,14,30].map(days=><button key={days} aria-pressed={daysAhead===days} onClick={()=>setDaysAhead(days)}>{days?days+phrase(lang,'天','D'):phrase(lang,'全部','All')}</button>)}</div></div>}
+    {!short&&next&&<p className="calendar-next muted">{phrase(lang,'下個已排定公告','Next scheduled release')} · {next[lang]} · {nextEta}</p>}
+    <div className="calendar-list">{shown.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);return <div className="calendar-row" key={e.id}>
       <div className="date-block"><strong>{when.date.slice(8)}</strong><span>{new Intl.DateTimeFormat(en(lang)?'en-US':'zh-TW',{month:'short',timeZone:'UTC'}).format(new Date(when.date+'T12:00:00Z'))}</span></div>
       <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&!blsCalendarFetched&&<> <span>·</span> {phrase(lang,'已核對快照','Verified snapshot')}</>}</small></div>
       {!short&&<button className="icon-button" aria-label={phrase(lang,'下載行事曆','Download calendar file')+' '+e[lang]} onClick={()=>download(e)}><Download size={16}/></button>}
-    </div>})}{!future.length&&<p className="empty">{phrase(lang,'目前沒有已驗證的未來公告時間。','No verified upcoming release dates are available.')}</p>}
+    </div>})}{!shown.length&&<p className="empty">{phrase(lang,'此範圍無已核對的未來公告。','No verified upcoming releases in this range.')}</p>}
     {!short&&!blsCalendarFetched&&future.some(entry=>entry.source==='BLS')&&<p className="small-note">{phrase(lang,'BLS 自動日曆更新目前不可用。上列 BLS 日期來自已核對的時程快照，點開事件可查看官方最新安排。','The BLS calendar feed is currently unavailable. Listed BLS releases use a verified schedule snapshot. Open an event for the official schedule.')}</p>}</div>
     {short&&<a className="text-link calendar-link" href="#calendar">{phrase(lang,'查看完整日曆','View full calendar')} <ArrowRight size={15}/></a>}
   </section>
 }
-function Brief({lang,data,full=false}:{lang:Lang;data:Dataset;full?:boolean}){
-  const last=data.treasury.at(-1),prev=data.treasury.at(-2)
-  const change=bp(last?.[2],prev?.[2])
-  const recent=eventsIn(data.events,shift(data.asOf,-6),data.asOf,'all','').slice(0,full?8:3)
-  const title=change==null?phrase(lang,'等待下一筆可比較的公債資料','Waiting for comparable Treasury observations'):change===0?phrase(lang,'10 年期公債殖利率持平','10-year Treasury yield was unchanged'):phrase(lang,change<0?'10 年期公債殖利率回落':'10 年期公債殖利率上升',change<0?'10-year Treasury yield moved lower':'10-year Treasury yield moved higher')
-  return <section className="panel brief-panel"><div className="brief-inner">
-    <div className="brief-header"><span className="icon-tile"><Zap size={19}/></span><div><div className="eyebrow">{phrase(lang,'每日市場簡報','DAILY MARKET BRIEF')}</div><span className="brief-date">{day(data.asOf,lang,true)}</span></div><span className="small-label brief-badge">{phrase(lang,'規則式摘要','RULE-BASED')}</span></div>
-    <h2>{title}</h2>
-    {last&&change!=null&&<p className="brief-copy">{phrase(lang,`截至 ${day(last[0],lang)}，10 年期公債殖利率為 ${last[2]?.toFixed(2)}%，較前一筆官方觀察 ${sign(change)} 個基點。同期公告可補充背景，股指漲跌歸因仍需要行情與報導交叉驗證。`,`The 10-year Treasury yield was ${last[2]?.toFixed(2)}% on ${day(last[0],lang)}, ${sign(change)} basis points from the previous official observation. Releases offer context. Equity attribution needs price data and corroborating reporting.`)}</p>}
-    <div className="brief-evidence">{recent.map(e=><External key={e.id} url={e.url}><i className={e.kind}/><span>{e[lang]}</span></External>)}</div>
-    {full&&<div className="brief-logic"><h3>{phrase(lang,'為什麼值得關注','Why it matters')}</h3><p>{phrase(lang,'在現金流和風險溢酬維持相同時，較低的折現率會提高未來現金流的現值。殖利率也可能因成長預期、避險需求或公債供給而變動。','Holding cash flows and risk premiums constant, a lower discount rate raises present values. Growth expectations, safety demand and bond supply can also move yields.')}</p><External url={treasuryURL}>{phrase(lang,'核對公債原始數據','Check the Treasury observations')}</External></div>}
-    {!full&&<a href="#brief" className="text-link">{phrase(lang,'閱讀完整簡報','Read the full brief')} <ArrowRight size={15}/></a>}
-  </div></section>
+function MacroIndicators({data,lang}:{data:Dataset;lang:Lang}){
+  const m=data.metrics
+  const indicators=[
+    {zh:'整體 CPI 月增率',en:'Headline CPI MoM',value:m.cpiMoM,date:m.month,source:'BLS',url:'https://www.bls.gov/cpi/'},
+    {zh:'核心 CPI 月增率',en:'Core CPI MoM',value:m.coreCpiMoM,date:m.month,source:'BLS',url:'https://www.bls.gov/cpi/'},
+    {zh:'整體 CPI 年增率',en:'Headline CPI YoY',value:m.cpiYoY,date:m.month,source:'BLS',url:'https://www.bls.gov/cpi/'},
+    {zh:'PCE 物價指數月增率',en:'PCE price index MoM',value:m.pcePriceMoM,date:m.pceMonth,release:m.pceRelease,source:'BEA',url:m.pceUrl},
+    {zh:'PCE 物價指數年增率',en:'PCE price index YoY',value:m.pcePriceYoY,date:m.pceMonth,release:m.pceRelease,source:'BEA',url:m.pceUrl},
+    {zh:'核心 PCE 年增率',en:'Core PCE price index YoY',value:m.corePcePriceYoY,date:m.pceMonth,release:m.pceRelease,source:'BEA',url:m.pceUrl},
+    {zh:'核心 PCE 月增率',en:'Core PCE price index MoM',value:m.corePcePriceMoM,date:m.pceMonth,release:m.pceRelease,source:'BEA',url:m.pceUrl},
+    {zh:'實質 GDP 年化成長率',en:'Real GDP annualized growth',value:m.gdpAnnualized,date:m.gdpPeriod,release:m.gdpRelease,source:'BEA',url:m.gdpUrl},
+    {zh:'失業率',en:'Unemployment rate',value:m.unemployment,date:m.unemploymentMonth,source:'BLS',url:'https://www.bls.gov/cps/'},
+  ]
+  return <section className="panel padded" aria-labelledby="macro-title">
+    <h2 id="macro-title">{phrase(lang,'物價、成長與就業','Prices, growth and labor')}</h2>
+    <div className="period-grid">{indicators.map(item=><div key={item.en}><span className="eyebrow">{item[lang]}</span>
+      <strong>{item.value==null?'—':item.value.toFixed(1)+'%'}</strong>
+      <small>{item.date??'—'}{item.release?' · '+item.release:''}</small>{item.url&&<External url={item.url}>{item.source}</External>}
+    </div>)}</div>
+    <p className="small-note muted">{phrase(lang,'數據以各自的參考期間為準。CPI 月增率已季調，年增率以未季調的同月比較。市場預期與意外幅度目前不可用。','Each figure uses its reference period. CPI monthly changes are seasonally adjusted and yearly changes compare unadjusted same-month indexes. Consensus and surprises are unavailable.')}</p>
+  </section>
 }
+
+function StatusPanel({data,lang,zone}:{data:Dataset;lang:Lang;zone:Zone}){
+  const stamp=(time:string|undefined)=>time?new Intl.DateTimeFormat(lang==='zh'?'zh-TW':'en-US',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(new Date(time))+' '+zoneName[zone]:'—'
+  const descriptions={ok:['抓取成功','Fetched'],snapshot:['來源快照','Snapshot'],stale:['資料過期或沿用','Stale or last good'],rate_limited:['來源限流','Rate limited'],unavailable:['不可用','Unavailable']} as const
+  const coverage=[data.treasury[0]?.[0]??'—',data.treasury.at(-1)?.[0]??'—']
+  const eventDates=data.events.map(event=>event.date).sort()
+  return <section className="panel padded" aria-labelledby="source-health-title">
+    <h2 id="source-health-title">{phrase(lang,'資料來源狀態','Data source status')}</h2>
+    <div className="period-grid">
+      <div><span className="eyebrow">{phrase(lang,'最近抓取嘗試','Last fetch attempt')}</span><strong>{stamp(data.checkedAt)}</strong></div>
+      <div><span className="eyebrow">{phrase(lang,'最近成功抓取','Last successful fetch')}</span><strong>{stamp(data.lastSuccessfulAt)}</strong></div>
+      <div><span className="eyebrow">{phrase(lang,'分析方式','Analysis method')}</span><strong>{phrase(lang,'規則式','Rule-based')}</strong></div>
+    </div>
+    <p className="muted">{phrase(lang,'公債涵蓋','Treasury coverage')} {coverage.join(' – ')} · {data.treasury.length} {phrase(lang,'筆觀察','observations')}<br/>
+    {phrase(lang,'事件收錄','Recorded events')} {eventDates[0]??'—'} – {eventDates.at(-1)??'—'} · {data.events.length} {phrase(lang,'則','events')}</p>
+    <div className="status-list">{data.health.map(feed=><div key={feed.source}><div><strong>{feed.source}</strong>
+      <div className="small-note">{phrase(lang,'最近嘗試','Last attempt')} {stamp(feed.checkedAt)} · {phrase(lang,'最近成功','Last success')} {stamp(feed.lastSuccessfulAt)}</div></div>
+      <span className="small-label">{L(lang,descriptions[feed.status])}</span><time>{feed.date}</time>
+    </div>)}</div>
+    <p><External url="https://github.com/peterchang324/marketlens-ai/actions">{phrase(lang,'GitHub 更新與發布紀錄','GitHub update and deployment logs')}</External></p>
+  </section>
+}
+
 function MetricCards({data,lang}:{data:Dataset;lang:Lang}){
   const last=data.treasury.at(-1),previous=data.treasury.at(-2)
   const spread=bp(last?.[2],last?.[1]),oldSpread=bp(previous?.[2],previous?.[1])
@@ -176,7 +233,6 @@ function App(){
   const {lang,theme,zone}=prefs
   const translate=(zh:string,english:string)=>phrase(lang,zh,english)
   const locationKey=page
-  const today=exchangeDate(now)
   const focusSetting=<div className="settings-fields">
     <label>{translate('顯示語言','Language')}<select value={lang} onChange={e=>update({lang:e.target.value as Lang})}><option value="zh">繁體中文</option><option value="en">English</option></select></label>
     <label>{translate('佈景主題','Appearance')}<select value={theme} onChange={e=>update({theme:e.target.value as Theme})}><option value="dark">{translate('深色','Dark')}</option><option value="light">{translate('淺色','Light')}</option><option value="system">{translate('跟隨系統','System')}</option></select></label>
@@ -185,7 +241,7 @@ function App(){
   function update(partial:Partial<LanguageSetting>){setPrefs(old=>({...old,...partial}))}
   useEffect(()=>{
     let active=true
-    fetch(import.meta.env.BASE_URL+'data/market.json').then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then((value:Dataset)=>{if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury))throw new Error('Data schema');if(active)setData(value)}).catch(()=>{if(active)setError(true)})
+    fetch(import.meta.env.BASE_URL+'data/market.json').then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then((value:Dataset)=>{if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury)||!Array.isArray(value.calendar)||!Array.isArray(value.health)||!value.metrics)throw new Error('Data schema');if(active)setData(value)}).catch(()=>{if(active)setError(true)})
     const timer=window.setInterval(()=>setNow(new Date()),60_000)
     const onHash=()=>{setPage(pageFromHash());setDrawer(false);window.scrollTo(0,0)}
     const onKey=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchRef.current?.focus()}if(e.key==='Escape')setDrawer(false)}
@@ -208,7 +264,7 @@ function App(){
   const heading=page==='overview'?translate('美國市場總覽','U.S. market overview'):current[lang]
   const supporting=page==='overview'?translate('追蹤美國市場、經濟數據與重要政策。','Track U.S. markets, economic releases and policy.'):page==='timeline'?translate('用日期、類別和關鍵字查找事件。','Explore events by date, category and keyword.'):null
   return <div className="shell">
-    <a className="skip" href="#main-content">{translate('跳至主要內容','Skip to content')}</a>
+    <a className="skip" href="#main-content" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus()}}>{translate('跳至主要內容','Skip to content')}</a>
     {drawer&&<button className="backdrop" aria-label={translate('關閉選單','Close menu')} onClick={()=>setDrawer(false)}/>}
     <aside className={'sidebar'+(drawer?' visible':'')}>
       <a className="brand" href="#overview" onClick={clearSearch}><img src={import.meta.env.BASE_URL+'mark.svg'} width="34" height="34" alt=""/><span>MarketLens <b>AI</b><small>{translate('美國市場情報','U.S. MARKET INTELLIGENCE')}</small></span></a>
@@ -229,18 +285,18 @@ function App(){
         {error&&<section className="panel padded" role="alert"><h2>{translate('資料暫時無法載入','Data is temporarily unavailable')}</h2><button className="button" onClick={()=>location.reload()}>{translate('重新載入','Reload')}</button></section>}
         {!data&&!error&&<p role="status" className="empty">{translate('載入市場資料中…','Loading market data…')}</p>}
         {data&&<div className="page-content" key={locationKey}>
-          {page==='overview'&&<><MetricCards data={data} lang={lang}/><div className="split"><Brief data={data} lang={lang}/><Calendar data={data} lang={lang} zone={zone} short today={today}/></div><Chart rows={data.treasury} lang={lang}/><div className="split lower"><section className="panel event-panel"><PanelHeading title={translate('最近市場事件','Recent market events')}><a className="text-link" href="#timeline">{translate('時間軸','Timeline')} <ArrowRight size={15}/></a></PanelHeading><div className="event-list">{eventsIn(data.events,'1900-01-01',data.asOf,'all','').slice(0,4).map(event=><EventItem key={event.id} event={event} lang={lang}/>)}</div></section><IndexLinks lang={lang}/></div></>}
-          {page==='brief'&&<><Brief data={data} lang={lang} full/><Chart rows={data.treasury} lang={lang}/></>}
+          {page==='overview'&&<><MetricCards data={data} lang={lang}/><div className="split"><DailyBrief data={data} lang={lang} now={now}/><Calendar data={data} lang={lang} zone={zone} short now={now}/></div><Chart rows={data.treasury} lang={lang}/><div className="split lower"><section className="panel event-panel"><PanelHeading title={translate('最近市場事件','Recent market events')}><a className="text-link" href="#timeline">{translate('時間軸','Timeline')} <ArrowRight size={15}/></a></PanelHeading><div className="event-list">{eventsIn(data.events,'1900-01-01',data.asOf,'all','').slice(0,4).map(event=><EventItem key={event.id} event={event} lang={lang}/>)}</div></section><IndexLinks lang={lang}/></div></>}
+          {page==='brief'&&<><DailyBrief data={data} lang={lang} now={now} full/><Chart rows={data.treasury} lang={lang}/></>}
           {['timeline','news','fed','inflation','trade','earnings','tech'].includes(page)&&<>{page==='fed'&&<section className="panel padded"><span className="eyebrow">{translate('聯邦基金利率目標區間','FED FUNDS TARGET RANGE')}</span><div className="big-value">{data.metrics.fedLow==null?'—':data.metrics.fedLow.toFixed(2)+'%'} – {data.metrics.fedHigh==null?'—':data.metrics.fedHigh.toFixed(2)+'%'}</div><External url={data.metrics.fedSource??'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'}>{translate('聯準會原始公告','Federal Reserve releases')}</External></section>}
-          {page==='inflation'&&<section className="panel padded macro-panel"><div><span className="eyebrow">{translate('整體 CPI 月增率','HEADLINE CPI MoM')}</span><div className="big-value">{data.metrics.cpiMoM?.toFixed(1)??'—'}%</div></div><div><span className="eyebrow">{translate('核心 CPI 月增率','CORE CPI MoM')}</span><div className="big-value">{data.metrics.coreCpiMoM?.toFixed(1)??'—'}%</div></div><div><span className="eyebrow">{translate('整體 CPI 年增率','HEADLINE CPI YoY')}</span><div className="big-value">{data.metrics.cpiYoY==null?'—':data.metrics.cpiYoY.toFixed(1)+'%'}</div></div><p className="muted">{data.metrics.month} · {translate('BLS 官方資料','BLS official observations')}</p></section>}
-          <RangeFilter data={data} lang={lang} page={page} search={page==='timeline'?search:''}/></>}
+          {page==='inflation'&&<MacroIndicators data={data} lang={lang}/>}
+          <RangeFilter key={page==='timeline'?search:undefined} data={data} lang={lang} page={page} search={page==='timeline'?search:''} today={exchangeDate(now)}/></>}
           {page==='rates'&&<><MetricCards data={data} lang={lang}/><Chart rows={data.treasury} lang={lang}/></>}
-          {page==='calendar'&&<Calendar data={data} lang={lang} zone={zone} today={today}/>}
+          {page==='calendar'&&<Calendar data={data} lang={lang} zone={zone} now={now}/>}
           {page==='watchlist'&&<Watchlist data={data} lang={lang}/>}
           {page==='academy'&&<div className="academy">{academy.map(a=><section className="panel padded" key={a[0]}><div className="icon-tile"><BookOpen size={18}/></div><h2>{en(lang)?a[1]:a[0]}</h2><p>{en(lang)?a[3]:a[2]}</p></section>)}</div>}
           {page==='sectors'&&<section className="panel padded"><h2>{translate('產業即時報價','Sector quotes')}</h2><p className="muted">{translate('本站目前沒有可公開轉載的產業行情。','Publicly redistributable sector pricing is unavailable in this dataset.')}</p><External url="https://www.spglobal.com/spdji/en/index-family/equity/us-equity/sp-sectors/">{translate('前往 S&P 產業指數','Open the S&P sector indexes')}</External></section>}
           {page==='sources'&&<><section className="panel padded"><h2>{translate('分析方法','Methodology')}</h2><p>{translate('公債利差以同一觀察日的 10 年期減 2 年期，1 個百分點等於 100 個基點。每日變動以相鄰兩筆官方觀察比較。事件以原始公告日期排列。','The Treasury curve spread subtracts the 2-year yield from the 10-year yield on the same observation date. One percentage point equals 100 basis points. Daily changes use consecutive official observations. Events use original publication dates.')}</p><p>{translate('公告與公司財報可用來確認具體事件。經濟傳導是條件式推論，市場漲跌的因果需要獨立證據。','Original releases and filings establish events. Economic mechanisms are conditional interpretations. Market causality requires separate evidence.')}</p><External url={treasuryURL}>U.S. Treasury</External> <External url="https://www.bls.gov/bls/api_features.htm">BLS</External> <External url="https://www.federalreserve.gov/feeds/feeds.htm">Federal Reserve</External> <External url="https://www.bea.gov/news/schedule">BEA</External> <External url="https://ustr.gov/">USTR</External></section><IndexLinks lang={lang} full/></>}
-          {page==='status'&&<section className="panel padded"><h2>{translate('資料來源狀態','Data source status')}</h2><p className="muted">{data.snapshot?translate('本站正顯示已驗證快照，最近一次成功排程尚未建立。','The site is serving a verified snapshot. No successful scheduled run is recorded.'):translate('各來源分別顯示抓取狀態和最後資料日期。','Each source shows its fetch status and last data date.')}</p><div className="status-list">{data.health.map(h=><div key={h.source}><span>{h.source}</span><span className="small-label">{h.status==='snapshot'?translate('來源快照','Snapshot'):h.status==='ok'?translate('抓取成功','Fetched'):h.status==='stale'?translate('沿用最後資料','Last good data'):translate('目前無法取得','Unavailable')}</span><time>{h.date}</time></div>)}</div></section>}
+          {page==='status'&&<StatusPanel data={data} lang={lang} zone={zone}/>}
           {page==='settings'&&<section className="panel padded"><h2>{translate('顯示偏好','Display preferences')}</h2>{focusSetting}</section>}
         </div>}
         <footer className="footer"><span>MarketLens AI</span><span>{translate('獨立市場研究工具 · 官方來源與方法','Independent market research · Official sources and methodology')}</span><a href="#sources" aria-label={translate('分析方法','Methodology')}><CircleHelp size={17}/></a></footer>

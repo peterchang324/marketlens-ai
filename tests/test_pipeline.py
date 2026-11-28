@@ -15,6 +15,33 @@ class PipelineTests(unittest.TestCase):
         update.validate(self.seed)
         self.assertTrue(self.seed["treasury"])
 
+    def test_rejects_wrong_numeric_type_bad_clock_and_missing_event_fields(self):
+        self.seed["metrics"]["cpiMoM"] = "bad"
+        with self.assertRaisesRegex(ValueError, "cpiMoM"):
+            update.validate(self.seed)
+        self.setUp()
+        self.seed["calendar"][0]["time"] = "99:99"
+        with self.assertRaisesRegex(ValueError, "release time"):
+            update.validate(self.seed)
+        self.setUp()
+        self.seed["events"][0].pop("tickers")
+        with self.assertRaisesRegex(ValueError, "tickers"):
+            update.validate(self.seed)
+
+    def test_invalid_collector_result_keeps_its_last_good_value(self):
+        from unittest.mock import patch
+
+        def broken(data, today, get):
+            data["metrics"]["cpiMoM"] = "bad"
+            return today.isoformat(), True
+
+        with patch.object(update, "SOURCES", (("BLS", broken),)):
+            result, successful = update.update(self.seed, date.fromisoformat(self.seed["asOf"]), scope="market")
+        self.assertEqual(successful, 0)
+        self.assertEqual(result["metrics"], self.seed["metrics"])
+        self.assertEqual(next(s for s in result["health"] if s["source"] == "BLS")["status"], "stale")
+        self.assertIn("checkedAt", result)
+
     def test_treasury_namespace_null_and_basis_inputs(self):
         fixture = b'<feed xmlns="a"><entry><properties xmlns="b"><NEW_DATE xmlns="c">2026-11-25T00:00:00</NEW_DATE><BC_2YEAR xmlns="c">4.61</BC_2YEAR><BC_10YEAR xmlns="c">4.85</BC_10YEAR></properties></entry></feed>'
         self.assertEqual(update.parse_treasury(fixture), [["2026-11-25", 4.61, 4.85, None]])
@@ -58,3 +85,29 @@ class PipelineTests(unittest.TestCase):
         fixture=b'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261204T133000Z\r\nSUMMARY:Employment Situation for November\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'
         result=update.parse_calendar(fixture,date(2026,11,27))
         self.assertEqual((result[0]["date"],result[0]["time"]),("2026-12-04","08:30"))
+
+    def test_bea_uses_price_index_and_keeps_the_reference_period(self):
+        from pipeline.official_releases import bea_release, bea_gdp, bea_pce
+        today = date(2026, 11, 28)
+        index = b'<table><tr><td><a href="/news/2026/personal-income-and-outlays-October-2026">Personal Income and Outlays, October 2026</a></td><td>November 25, 2026</td></tr></table>'
+        stamp, title, url = bea_release(index, "PCE", today)
+        self.assertEqual(stamp, "2026-11-25")
+        self.assertTrue(url.endswith("/personal-income-and-outlays-October-2026"))
+        release = b'''<p>Nominal spending increased 0.7 percent.</p>
+        <p>From the preceding month, the PCE price index for October increased 0.3 percent. Excluding food and energy, the PCE price index also increased 0.3 percent.</p>
+        <p>From the same month one year ago, the PCE price index for October increased 3.8 percent. Excluding food and energy, the PCE price index increased 3.3 percent from one year ago.</p>'''
+        self.assertEqual(bea_pce(release, title), ("2026-10", [0.3, 0.3, 3.8, 3.3]))
+        self.assertEqual(bea_gdp(b'<p>Real gross domestic product (GDP) decreased at an annual rate of <b>0.5 percent</b></p>', "GDP (Second Estimate), 3rd Quarter 2026"), (-0.5, "2026Q3"))
+
+    def test_sec_values_use_the_same_accession_and_period(self):
+        from pipeline.official_releases import sec_latest_quarter
+        row = {"start":"2026-07-01","end":"2026-09-30","filed":"2026-11-02","form":"10-Q",
+               "accn":"0001045810-26-000123"}
+        fixture = {"cik":1045810,"facts":{"us-gaap":{
+            "Revenues":{"units":{"USD":[dict(row,val=250000000)]}},
+            "EarningsPerShareDiluted":{"units":{"USD/shares":[dict(row,val=1.25),dict(row,val=17.5,accn="0001045810-26-000999")]}}
+        }}}
+        fact = sec_latest_quarter(json.dumps(fixture).encode(), "0001045810", date(2026,11,28))
+        self.assertEqual(fact["dilutedEpsUsd"],1.25)
+        self.assertEqual(fact["periodEnd"],"2026-09-30")
+        self.assertEqual(fact["revenueUsd"],250000000)

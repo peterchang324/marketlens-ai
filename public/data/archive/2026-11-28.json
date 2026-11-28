@@ -1634,7 +1634,18 @@
     "cpiYoY": null,
     "unemploymentMonth": "2026-10",
     "coreCpiYoY": null,
-    "fedSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    "fedSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "gdpAnnualized": 4.3,
+    "gdpPeriod": "2026Q3",
+    "gdpRelease": "2026-11-25",
+    "gdpUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/",
+    "pceMonth": "2026-10",
+    "pceRelease": "2026-11-25",
+    "pceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+    "pcePriceMoM": 0.3,
+    "corePcePriceMoM": 0.3,
+    "pcePriceYoY": 3.8,
+    "corePcePriceYoY": 3.3
   },
   "events": [
     {
@@ -1649,21 +1660,6 @@
       "logicZh": "需求強勁可能支撐企業獲利。如果物價壓力持續，市場也可能預期利率維持較高。單憑這份公告無法判斷資產漲跌原因。",
       "source": "BEA",
       "url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
-      "stage": null,
-      "tickers": []
-    },
-    {
-      "id": "pce-2026-10",
-      "date": "2026-11-25",
-      "kind": "inflation",
-      "en": "U.S. consumer spending rose 0.3% in October",
-      "zh": "10 月美國個人消費支出月增 0.3%",
-      "factEn": "The BEA reported that nominal PCE rose 0.3% month over month, and personal income rose 0.7%.",
-      "factZh": "BEA 公布，10 月名目個人消費支出（PCE）較上月增加 0.3%，個人所得增加 0.7%。",
-      "logicEn": "Nominal spending combines price and volume. Read the PCE price index and real consumption separately to assess inflation and demand.",
-      "logicZh": "名目支出同時受到價格和消費量影響。請分開看 PCE 物價指數和實質消費，才能判斷通膨與需求。",
-      "source": "BEA",
-      "url": "https://bea.gov/news/2026/personal-income-and-outlays-october-2026",
       "stage": null,
       "tickers": []
     },
@@ -1683,6 +1679,21 @@
       "tickers": []
     },
     {
+      "id": "bea-pce-2026-11-25",
+      "date": "2026-11-25",
+      "kind": "inflation",
+      "en": "Personal Income and Outlays, October 2026",
+      "zh": "美國 PCE 物價指數 · 2026-10",
+      "factEn": "The PCE price index for 2026-10 moved +0.3% month over month and +3.8% year over year. Core PCE was +3.3% year over year.",
+      "factZh": "2026-10 PCE 物價指數月增率 +0.3%，年增率 +3.8%，核心年增率 +3.3%。",
+      "logicEn": "Persistent price pressure can affect policy expectations. Comparing core and headline series helps separate short-lived components.",
+      "logicZh": "持續物價壓力可能影響政策預期。分開看整體與核心指數，有助辨認短期成分。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "stage": null,
+      "tickers": []
+    },
+    {
       "id": "fomc-minutes-2026-10",
       "date": "2026-11-18",
       "kind": "fed",
@@ -1695,7 +1706,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-11-18T19:00:00Z"
     },
     {
       "id": "fr-2026-23412",
@@ -1802,7 +1814,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "stage": "effective",
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-10-28T18:00:00Z"
     },
     {
       "id": "fed-2026-10-07-minutes",
@@ -1817,7 +1830,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-10-07T18:00:00Z"
     },
     {
       "id": "fr-2026-20511",
@@ -1877,7 +1891,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-09-16T18:00:00Z"
     },
     {
       "id": "fr-2026-18775",
@@ -1937,7 +1952,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-08-19T18:00:00Z"
     },
     {
       "id": "fr-2026-16841",
@@ -1967,7 +1983,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-07-29T18:00:00Z"
     },
     {
       "id": "fed-2026-07-08-minutes",
@@ -1982,7 +1999,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-07-08T18:00:00Z"
     },
     {
       "id": "fed-2026-06-17-statement",
@@ -1997,7 +2015,8 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
       "stage": null,
-      "tickers": []
+      "tickers": [],
+      "publishedAt": "2026-06-17T18:00:00Z"
     }
   ],
   "calendar": [
@@ -2066,17 +2085,23 @@
     {
       "source": "U.S. Treasury",
       "status": "ok",
-      "date": "2026-11-27"
+      "date": "2026-11-27",
+      "checkedAt": "2026-11-28T06:59:51Z",
+      "lastSuccessfulAt": "2026-11-28T06:59:51Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
-      "date": "2026-11-18"
+      "date": "2026-11-18",
+      "checkedAt": "2026-11-28T06:59:51Z",
+      "lastSuccessfulAt": "2026-11-28T06:59:51Z"
     },
     {
       "source": "BLS",
       "status": "ok",
-      "date": "2026-10"
+      "date": "2026-10",
+      "checkedAt": "2026-11-28T06:59:51Z",
+      "lastSuccessfulAt": "2026-11-28T06:59:51Z"
     },
     {
       "source": "BEA",
@@ -2096,12 +2121,54 @@
     {
       "source": "Federal Register",
       "status": "ok",
-      "date": "2026-11-18"
+      "date": "2026-11-18",
+      "checkedAt": "2026-11-28T06:59:51Z",
+      "lastSuccessfulAt": "2026-11-28T06:59:51Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
-      "date": "—"
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "BEA GDP",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "BEA PCE",
+      "status": "ok",
+      "date": "2026-11-25",
+      "checkedAt": "2026-11-28T06:59:51Z",
+      "lastSuccessfulAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "SEC NVDA",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "SEC MSFT",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "SEC AAPL",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
+    },
+    {
+      "source": "SEC GOOGL",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-11-28T06:59:51Z"
     }
-  ]
+  ],
+  "checkedAt": "2026-11-28T06:59:51Z",
+  "lastSuccessfulAt": "2026-11-28T06:59:51Z"
 }

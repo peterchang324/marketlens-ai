@@ -168,3 +168,27 @@ input,select{border-radius:7px;border:1px solid var(--line);background:var(--bg)
 }
 @media(max-width:360px){.topbar{gap:4px}.language{padding-inline:3px}.icon-button{min-width:32px}.search{padding-inline:5px}.search input{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.equity-sources{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:10px 0 4px;color:var(--muted);font-size:12px}
+.equity-sources a,.brief-copy a,.brief-upcoming a,.marker-list a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.brief-section-title{margin:10px 0 5px;font-size:13px;color:var(--soft)}
+.driver-detail{border-left:1px solid var(--line);margin:2px 0 8px 7px;padding-left:9px;color:var(--soft)}
+.driver-detail small{color:var(--muted)}.driver-detail p,.brief-logic p{font-size:13px}
+.brief-upcoming,.marker-list{padding-left:20px;margin:6px 0;color:var(--soft);font-size:13px}
+.export-brief{display:inline-flex;gap:6px;align-items:center;margin-top:9px}
+.period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.period-grid>div{border:1px solid var(--line);padding:9px;border-radius:8px;display:grid;gap:3px}
+.period-grid strong{font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+.period-grid small,.coverage-note{color:var(--muted)}
+.coverage-note p{margin:7px 0 0;font-size:12px}
+.chart-annotation{padding:0 18px 8px;font-size:12px}.marker-list{padding-left:37px}
+.release-guide{stroke:var(--chart-orange);stroke-width:1;stroke-dasharray:3;opacity:.8}
+.release-dot{fill:var(--chart-orange);stroke:var(--surface);stroke-width:2;cursor:pointer}
+.plot g[role="button"]:focus-visible .release-dot{stroke:var(--text);stroke-width:3}
+.event-table-wrap{overflow-x:auto}.event-table{width:100%;border-collapse:collapse;text-align:left}
+.event-table td,.event-table th{padding:7px;border-bottom:1px solid var(--line);font-size:12px}
+.event-table a{display:inline-flex;align-items:center;gap:5px;color:var(--accent)}
+.event-list>.small-note{margin:0 0 7px}
+@media(max-width:640px){.period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calendar-next{margin:0 18px 8px;font-size:12px}
+.status-list .small-note{line-height:1.45;overflow-wrap:anywhere}
