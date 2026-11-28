@@ -12,26 +12,7 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - name: Install initial project source
-        run: |
-          if [ -f package.json ] || [ ! -f marketlens-source.zip ]; then exit 0; fi
-          unzip -q -o marketlens-source.zip
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .env.example .gitignore README.md docs index.html package.json pipeline public src tests tsconfig.json vite.config.ts
-          git commit -m 'Install verified MarketLens project files'
-          git push origin HEAD:main
   verify:
-    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -85,6 +66,11 @@ jobs:
       - name: Build deployment
         run: npm run build
       - uses: actions/configure-pages@v5
+      - name: Include verified browser screenshots
+        uses: actions/download-artifact@v4
+        with:
+          name: marketlens-browser-screenshots
+          path: dist/screenshots
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
