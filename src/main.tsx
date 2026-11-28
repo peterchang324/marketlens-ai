@@ -97,8 +97,9 @@ function EventItem({event,lang}:{event:Event;lang:Lang}){
     </div>
   </details>
 }
-function Calendar({items,lang,zone,short=false,today}:{items:Entry[];lang:Lang;zone:Zone;short?:boolean;today:string}){
-  const future=items.filter(e=>e.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+function Calendar({data,lang,zone,short=false,today}:{data:Dataset;lang:Lang;zone:Zone;short?:boolean;today:string}){
+  const blsCalendarFetched=data.health.some(feed=>feed.source==='BLS Calendar'&&feed.status==='ok')
+  const future=data.calendar.filter(e=>e.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
   const download=(entry:Entry)=>{
     const url=URL.createObjectURL(new Blob([ics(entry)],{type:'text/calendar;charset=utf-8'}))
     const anchor=document.createElement('a');anchor.href=url;anchor.download=entry.id+'-'+entry.date+'.ics';anchor.click()
@@ -107,9 +108,10 @@ function Calendar({items,lang,zone,short=false,today}:{items:Entry[];lang:Lang;z
   return <section className="panel calendar-panel"><PanelHeading title={phrase(lang,'接下來關注','On the calendar')} subtitle={phrase(lang,'經濟日曆','ECONOMIC CALENDAR')}><span className="small-label">{zoneName[zone]}</span></PanelHeading>
     <div className="calendar-list">{future.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);return <div className="calendar-row" key={e.id}>
       <div className="date-block"><strong>{when.date.slice(8)}</strong><span>{new Intl.DateTimeFormat(en(lang)?'en-US':'zh-TW',{month:'short',timeZone:'UTC'}).format(new Date(when.date+'T12:00:00Z'))}</span></div>
-      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}</small></div>
+      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&!blsCalendarFetched&&<> <span>·</span> {phrase(lang,'已核對快照','Verified snapshot')}</>}</small></div>
       {!short&&<button className="icon-button" aria-label={phrase(lang,'下載行事曆','Download calendar file')+' '+e[lang]} onClick={()=>download(e)}><Download size={16}/></button>}
-    </div>})}{!future.length&&<p className="empty">{phrase(lang,'目前沒有已驗證的未來公告時間。','No verified upcoming release dates are available.')}</p>}</div>
+    </div>})}{!future.length&&<p className="empty">{phrase(lang,'目前沒有已驗證的未來公告時間。','No verified upcoming release dates are available.')}</p>}
+    {!short&&!blsCalendarFetched&&future.some(entry=>entry.source==='BLS')&&<p className="small-note">{phrase(lang,'BLS 自動日曆更新目前不可用。上列 BLS 日期來自已核對的時程快照，點開事件可查看官方最新安排。','The BLS calendar feed is currently unavailable. Listed BLS releases use a verified schedule snapshot. Open an event for the official schedule.')}</p>}</div>
     {short&&<a className="text-link calendar-link" href="#calendar">{phrase(lang,'查看完整日曆','View full calendar')} <ArrowRight size={15}/></a>}
   </section>
 }
@@ -223,17 +225,17 @@ function App(){
         <div className="top-controls"><SessionBadge lang={lang} state={session(now)}/><button className="language" type="button" aria-label={translate('切換英文','Switch to Traditional Chinese')} onClick={()=>update({lang:en(lang)?'zh':'en'})}><Globe2 size={16}/><span>{en(lang)?'繁中':'EN'}</span></button><button className="icon-button" aria-label={translate('切換深淺模式','Toggle light or dark mode')} onClick={()=>update({theme:document.documentElement.dataset.theme==='light'?'dark':'light'})}>{theme==='light'?<Moon size={19}/>:<Sun size={19}/>}</button><a className="icon-button top-settings" href="#settings" aria-label={translate('設定','Settings')}><Settings size={19}/></a></div>
       </header>
       <main id="main-content" tabIndex={-1}>
-        <div className="page-heading"><div><h1>{heading}</h1>{supporting&&<p>{supporting}</p>}</div>{data&&<a className="updated" href="#status"><Clock3 size={15}/><span>{data.snapshot?translate('已驗證快照','Verified snapshot'):translate('最近更新','Updated')} <strong>{day(data.asOf,lang,true)}</strong></span></a>}</div>
+        <div className="page-heading"><div><h1>{heading}</h1>{supporting&&<p>{supporting}</p>}</div>{data&&<a className="updated" href="#status"><Clock3 size={15}/><span>{data.snapshot?translate('已驗證快照','Verified snapshot'):translate('最近成功抓取日（美東）','Last successful data fetch (ET)')} <strong>{day(data.asOf,lang,true)}</strong></span></a>}</div>
         {error&&<section className="panel padded" role="alert"><h2>{translate('資料暫時無法載入','Data is temporarily unavailable')}</h2><button className="button" onClick={()=>location.reload()}>{translate('重新載入','Reload')}</button></section>}
         {!data&&!error&&<p role="status" className="empty">{translate('載入市場資料中…','Loading market data…')}</p>}
         {data&&<div className="page-content" key={locationKey}>
-          {page==='overview'&&<><MetricCards data={data} lang={lang}/><div className="split"><Brief data={data} lang={lang}/><Calendar items={data.calendar} lang={lang} zone={zone} short today={today}/></div><Chart rows={data.treasury} lang={lang}/><div className="split lower"><section className="panel event-panel"><PanelHeading title={translate('最近市場事件','Recent market events')}><a className="text-link" href="#timeline">{translate('時間軸','Timeline')} <ArrowRight size={15}/></a></PanelHeading><div className="event-list">{eventsIn(data.events,'1900-01-01',data.asOf,'all','').slice(0,4).map(event=><EventItem key={event.id} event={event} lang={lang}/>)}</div></section><IndexLinks lang={lang}/></div></>}
+          {page==='overview'&&<><MetricCards data={data} lang={lang}/><div className="split"><Brief data={data} lang={lang}/><Calendar data={data} lang={lang} zone={zone} short today={today}/></div><Chart rows={data.treasury} lang={lang}/><div className="split lower"><section className="panel event-panel"><PanelHeading title={translate('最近市場事件','Recent market events')}><a className="text-link" href="#timeline">{translate('時間軸','Timeline')} <ArrowRight size={15}/></a></PanelHeading><div className="event-list">{eventsIn(data.events,'1900-01-01',data.asOf,'all','').slice(0,4).map(event=><EventItem key={event.id} event={event} lang={lang}/>)}</div></section><IndexLinks lang={lang}/></div></>}
           {page==='brief'&&<><Brief data={data} lang={lang} full/><Chart rows={data.treasury} lang={lang}/></>}
           {['timeline','news','fed','inflation','trade','earnings','tech'].includes(page)&&<>{page==='fed'&&<section className="panel padded"><span className="eyebrow">{translate('聯邦基金利率目標區間','FED FUNDS TARGET RANGE')}</span><div className="big-value">{data.metrics.fedLow==null?'—':data.metrics.fedLow.toFixed(2)+'%'} – {data.metrics.fedHigh==null?'—':data.metrics.fedHigh.toFixed(2)+'%'}</div><External url={data.metrics.fedSource??'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'}>{translate('聯準會原始公告','Federal Reserve releases')}</External></section>}
           {page==='inflation'&&<section className="panel padded macro-panel"><div><span className="eyebrow">{translate('整體 CPI 月增率','HEADLINE CPI MoM')}</span><div className="big-value">{data.metrics.cpiMoM?.toFixed(1)??'—'}%</div></div><div><span className="eyebrow">{translate('核心 CPI 月增率','CORE CPI MoM')}</span><div className="big-value">{data.metrics.coreCpiMoM?.toFixed(1)??'—'}%</div></div><div><span className="eyebrow">{translate('整體 CPI 年增率','HEADLINE CPI YoY')}</span><div className="big-value">{data.metrics.cpiYoY==null?'—':data.metrics.cpiYoY.toFixed(1)+'%'}</div></div><p className="muted">{data.metrics.month} · {translate('BLS 官方資料','BLS official observations')}</p></section>}
           <RangeFilter data={data} lang={lang} page={page} search={page==='timeline'?search:''}/></>}
           {page==='rates'&&<><MetricCards data={data} lang={lang}/><Chart rows={data.treasury} lang={lang}/></>}
-          {page==='calendar'&&<Calendar items={data.calendar} lang={lang} zone={zone} today={today}/>}
+          {page==='calendar'&&<Calendar data={data} lang={lang} zone={zone} today={today}/>}
           {page==='watchlist'&&<Watchlist data={data} lang={lang}/>}
           {page==='academy'&&<div className="academy">{academy.map(a=><section className="panel padded" key={a[0]}><div className="icon-tile"><BookOpen size={18}/></div><h2>{en(lang)?a[1]:a[0]}</h2><p>{en(lang)?a[3]:a[2]}</p></section>)}</div>}
           {page==='sectors'&&<section className="panel padded"><h2>{translate('產業即時報價','Sector quotes')}</h2><p className="muted">{translate('本站目前沒有可公開轉載的產業行情。','Publicly redistributable sector pricing is unavailable in this dataset.')}</p><External url="https://www.spglobal.com/spdji/en/index-family/equity/us-equity/sp-sectors/">{translate('前往 S&P 產業指數','Open the S&P sector indexes')}</External></section>}
