@@ -10,6 +10,8 @@ import os
 import re
 import sys
 import tempfile
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree as ET
@@ -43,11 +45,24 @@ class RestrictedRedirect(HTTPRedirectHandler):
 
 def fetch(url):
     request = Request(check_url(url, HOSTS), headers={"User-Agent": "MarketLens AI public research dashboard/1.0"})
-    with build_opener(RestrictedRedirect()).open(request, timeout=18) as response:
-        data = response.read(MAX_BODY + 1)
-    if len(data) > MAX_BODY:
-        raise ValueError("source response too large")
-    return data
+    opener = build_opener(RestrictedRedirect())
+    for attempt in range(3):
+        try:
+            with opener.open(request, timeout=18) as response:
+                data = response.read(MAX_BODY + 1)
+        except HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            retry_after = exc.headers.get("Retry-After", "")
+            time.sleep(min(12, int(retry_after)) if retry_after.isdecimal() else 2 ** attempt)
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+        else:
+            if len(data) > MAX_BODY:
+                raise ValueError("source response too large")
+            return data
 
 
 def parse_day(value):
@@ -297,11 +312,21 @@ def validate(data):
     json.dumps(data, allow_nan=False)
 
 
-def update(seed, today, get=fetch):
+SCOPES = {
+    "full": tuple(source for source, _ in SOURCES),
+    "news": ("Federal Reserve", "Federal Register", "BLS Calendar"),
+    "market": ("U.S. Treasury", "BLS"),
+    "analysis": (),
+}
+
+
+def update(seed, today, get=fetch, scope="full"):
     result = deepcopy(seed)
     health = {row["source"]:row for row in seed["health"]}
     successful = 0
     for source, collector in SOURCES:
+        if source not in SCOPES[scope]:
+            continue
         candidate = deepcopy(result)
         try:
             stamp, fresh = collector(candidate,today,get)
@@ -332,6 +357,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true",help="validate existing data without fetching")
     parser.add_argument("--file",type=Path,default=DATA)
+    parser.add_argument("--scope",choices=SCOPES,default="full")
     options=parser.parse_args()
     seed=json.loads(options.file.read_text(encoding="utf-8"))
     validate(seed)
@@ -339,7 +365,10 @@ def main():
         print("Dataset schema verified")
         return
     today=datetime.now(ZoneInfo("America/New_York")).date()
-    result, successful = update(seed,today)
+    if options.scope == "analysis":
+        print("Data validated. The website rebuild recalculates the rules-based briefing from the last data.")
+        return
+    result, successful = update(seed,today,scope=options.scope)
     save(options.file,result)
     if successful:
         archive=options.file.parent/"archive"
@@ -348,7 +377,7 @@ def main():
         for old in archive.glob("????-??-??.json"):
             if old.stem < (today-timedelta(days=95)).isoformat():
                 old.unlink()
-    print(str(successful)+" of "+str(len(SOURCES))+" collectors succeeded")
+    print(str(successful)+" of "+str(len(SCOPES[options.scope]))+" collectors succeeded")
 
 
 if __name__ == "__main__":
