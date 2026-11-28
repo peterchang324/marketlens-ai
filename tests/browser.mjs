@@ -60,7 +60,7 @@ try {
   await page.reload()
   await page.getByRole('button',{name:'Remove CPI'}).click()
   assert.equal(await page.getByRole('button',{name:'Remove CPI'}).count(),0)
-  await page.locator('.sidebar a[href="#overview"]').click()
+  await page.locator('.sidebar nav a[href="#overview"]').click()
   await page.getByRole('button',{name:'Toggle light or dark mode'}).click()
   await page.getByRole('button',{name:'Switch to Traditional Chinese'}).click()
   for(const width of [1920,1024,768,430,390,320]){
