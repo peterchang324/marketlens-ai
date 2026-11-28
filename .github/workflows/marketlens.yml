@@ -15,10 +15,15 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      tested_sha: ${{ steps.source.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Record the tested source commit
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -46,6 +51,7 @@ jobs:
     timeout-minutes: 18
     permissions:
       contents: write
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -54,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ needs.verify.outputs.tested_sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -64,6 +70,7 @@ jobs:
           python3 pipeline/update.py
           python3 pipeline/update.py --check
       - name: Build deployment
+        id: build
         run: npm run build
       - uses: actions/configure-pages@v5
       - name: Include verified browser screenshots
@@ -74,10 +81,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - name: Wait for Pages artifact registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..6}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts | map(select(.name == "github-pages" and .expired == false)) | length' || true)
+            if [ "$count" = 1 ]; then sleep 8; exit 0; fi
+            sleep 5
+          done
+          echo "::error::GitHub did not register the Pages bundle in time."
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
       - name: Preserve successful data and resolved dependency manifest
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
