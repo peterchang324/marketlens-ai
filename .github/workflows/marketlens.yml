@@ -40,34 +40,19 @@ jobs:
       - name: Record the tested source commit
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Apply tested market updates from the staged package
+      - name: Apply reviewed market data and widget fixes
         run: |
-          if [ ! -f marketlens-market-refresh.zip ]; then exit 0; fi
-          echo 'bd096db45f728673f631d577eb70eb596c6f1c55171667a2f758b54422a3f25b  marketlens-market-refresh.zip' | sha256sum -c -
+          if [ ! -f marketlens-market-final.zip ]; then exit 0; fi
+          echo '8e6924397d0c132763d5b656ba3316284639b0b5fcb8a3e1ffa09decdc478c2d  marketlens-market-final.zip' | sha256sum -c -
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/update.py","pipeline/issuer_reports.json","public/market-widget.html","src/MarketBoard.tsx","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/test_pipeline.py","vite.config.ts"]
-          with ZipFile('marketlens-market-refresh.zip') as archive:
+          paths = ["README.md","docs/methodology.md","docs/zh-TW.md","pipeline/update.py","pipeline/issuer_reports.json","src/MarketBoard.tsx","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/test_pipeline.py","vite.config.ts"]
+          with ZipFile('marketlens-market-final.zip') as archive:
               if sorted(archive.namelist()) != sorted(paths):
-                  raise ValueError('Unexpected paths in the market release')
+                  raise ValueError('Unexpected source paths')
               for name in paths:
                   Path(name).write_bytes(archive.read(name))
-          path = Path('pipeline/update.py')
-          body = path.read_text(encoding='utf-8')
-          for old, new in [["def fetch(url):\n    agent","def fetch(url):\n    host = urlsplit(url).hostname\n    attempts, wait = (1, 6) if host == \"fred.stlouisfed.org\" else (3, 18)\n    agent"],["if urlsplit(url).hostname == \"data.sec.gov\":","if host == \"data.sec.gov\":"],["for attempt in range(3):","for attempt in range(attempts):"],["opener.open(request, timeout=18)","opener.open(request, timeout=wait)"],["attempt == 2","attempt == attempts-1"]]:
-              if old not in body:
-                  raise ValueError('The reviewed collector layout has changed')
-              body = body.replace(old, new)
-          path.write_text(body, encoding='utf-8')
-          test_file = Path('tests/browser.mjs')
-          test = test_file.read_text(encoding='utf-8')
-          start = test.index('const deployed = ')
-          stop = test.index('  const errors=[]', start)
-          test = test[:start] + "const deployed = process.env.MARKETLENS_TEST_URL\nlet base = deployed\nlet browser\nlet server\ntry {\n  if(!deployed) {\n    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ics':'text/calendar; charset=utf-8'}\n    const output=resolve('dist')\n    server=createServer(async (request,response)=>{\n      const pathname=new URL(request.url,'http://localhost').pathname\n      const file=resolve(output,'.'+(pathname==='/'?'/index.html':pathname))\n      if (!file.startsWith(output+'/')) {response.writeHead(404).end();return}\n      try {\n        const body=await readFile(file)\n        response.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)\n      } catch {\n        response.writeHead(404).end('File unavailable')\n      }\n    })\n    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})\n    base='http://127.0.0.1:'+server.address().port+'/'\n  }\n  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})\n  const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true})\n" + test[stop:]
-          test = test.replace("import { tmpdir } from 'node:os'", "import { tmpdir } from 'node:os'\nimport { createServer } from 'node:http'")
-          test = test.replace('  await browser?.close()', '  await browser?.close()\n  server?.close()')
-          test_file.write_text(test, encoding='utf-8')
           PY
       - uses: actions/setup-node@v6
         with:
@@ -123,34 +108,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ needs.verify.outputs.tested_sha }}
-      - name: Apply tested market updates from the staged package
+      - name: Apply reviewed market data and widget fixes
         run: |
-          if [ ! -f marketlens-market-refresh.zip ]; then exit 0; fi
-          echo 'bd096db45f728673f631d577eb70eb596c6f1c55171667a2f758b54422a3f25b  marketlens-market-refresh.zip' | sha256sum -c -
+          if [ ! -f marketlens-market-final.zip ]; then exit 0; fi
+          echo '8e6924397d0c132763d5b656ba3316284639b0b5fcb8a3e1ffa09decdc478c2d  marketlens-market-final.zip' | sha256sum -c -
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/update.py","pipeline/issuer_reports.json","public/market-widget.html","src/MarketBoard.tsx","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/test_pipeline.py","vite.config.ts"]
-          with ZipFile('marketlens-market-refresh.zip') as archive:
+          paths = ["README.md","docs/methodology.md","docs/zh-TW.md","pipeline/update.py","pipeline/issuer_reports.json","src/MarketBoard.tsx","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/test_pipeline.py","vite.config.ts"]
+          with ZipFile('marketlens-market-final.zip') as archive:
               if sorted(archive.namelist()) != sorted(paths):
-                  raise ValueError('Unexpected paths in the market release')
+                  raise ValueError('Unexpected source paths')
               for name in paths:
                   Path(name).write_bytes(archive.read(name))
-          path = Path('pipeline/update.py')
-          body = path.read_text(encoding='utf-8')
-          for old, new in [["def fetch(url):\n    agent","def fetch(url):\n    host = urlsplit(url).hostname\n    attempts, wait = (1, 6) if host == \"fred.stlouisfed.org\" else (3, 18)\n    agent"],["if urlsplit(url).hostname == \"data.sec.gov\":","if host == \"data.sec.gov\":"],["for attempt in range(3):","for attempt in range(attempts):"],["opener.open(request, timeout=18)","opener.open(request, timeout=wait)"],["attempt == 2","attempt == attempts-1"]]:
-              if old not in body:
-                  raise ValueError('The reviewed collector layout has changed')
-              body = body.replace(old, new)
-          path.write_text(body, encoding='utf-8')
-          test_file = Path('tests/browser.mjs')
-          test = test_file.read_text(encoding='utf-8')
-          start = test.index('const deployed = ')
-          stop = test.index('  const errors=[]', start)
-          test = test[:start] + "const deployed = process.env.MARKETLENS_TEST_URL\nlet base = deployed\nlet browser\nlet server\ntry {\n  if(!deployed) {\n    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ics':'text/calendar; charset=utf-8'}\n    const output=resolve('dist')\n    server=createServer(async (request,response)=>{\n      const pathname=new URL(request.url,'http://localhost').pathname\n      const file=resolve(output,'.'+(pathname==='/'?'/index.html':pathname))\n      if (!file.startsWith(output+'/')) {response.writeHead(404).end();return}\n      try {\n        const body=await readFile(file)\n        response.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)\n      } catch {\n        response.writeHead(404).end('File unavailable')\n      }\n    })\n    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})\n    base='http://127.0.0.1:'+server.address().port+'/'\n  }\n  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})\n  const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true})\n" + test[stop:]
-          test = test.replace("import { tmpdir } from 'node:os'", "import { tmpdir } from 'node:os'\nimport { createServer } from 'node:http'")
-          test = test.replace('  await browser?.close()', '  await browser?.close()\n  server?.close()')
-          test_file.write_text(test, encoding='utf-8')
           PY
       - name: Download the verified site
         uses: actions/download-artifact@v4
@@ -181,9 +151,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rsync -a --delete "$RUNNER_TEMP/verified/data/" public/data/
           git add public/data
-          if [ -f marketlens-market-refresh.zip ]; then
-            git add docs/methodology.md docs/zh-TW.md pipeline/update.py pipeline/issuer_reports.json public/market-widget.html src/MarketBoard.tsx src/domain.ts src/main.tsx src/style.css tests/browser.mjs tests/test_pipeline.py vite.config.ts
-            git rm marketlens-market-refresh.zip
+          if [ -f marketlens-market-final.zip ]; then
+            git add README.md docs/methodology.md docs/zh-TW.md pipeline/update.py pipeline/issuer_reports.json src/MarketBoard.tsx src/domain.ts src/main.tsx src/style.css tests/browser.mjs tests/test_pipeline.py vite.config.ts
+            git rm --ignore-unmatch marketlens-market-refresh.zip marketlens-market-final.zip
           fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh verified MarketLens data'
