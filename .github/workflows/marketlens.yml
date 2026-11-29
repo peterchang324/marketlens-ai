@@ -40,20 +40,6 @@ jobs:
       - name: Record the tested source commit
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Apply the reviewed reliability update
-        run: |
-          if [ ! -f marketlens-reliability-refresh.zip ]; then exit 0; fi
-          echo '01755f4b3f19502ae3ae5d916846dbda34fba231684f7b88afd1ff28f612ae19  marketlens-reliability-refresh.zip' | sha256sum -c -
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/official_releases.py","pipeline/update.py","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/domain.test.mjs","tests/test_pipeline.py"]
-          with ZipFile('marketlens-reliability-refresh.zip') as archive:
-              if sorted(archive.namelist()) != sorted(paths):
-                  raise ValueError('Unexpected files in the reviewed release')
-              for name in paths:
-                  Path(name).write_bytes(archive.read(name))
-          PY
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -108,20 +94,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ needs.verify.outputs.tested_sha }}
-      - name: Apply the reviewed reliability update
-        run: |
-          if [ ! -f marketlens-reliability-refresh.zip ]; then exit 0; fi
-          echo '01755f4b3f19502ae3ae5d916846dbda34fba231684f7b88afd1ff28f612ae19  marketlens-reliability-refresh.zip' | sha256sum -c -
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/official_releases.py","pipeline/update.py","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/domain.test.mjs","tests/test_pipeline.py"]
-          with ZipFile('marketlens-reliability-refresh.zip') as archive:
-              if sorted(archive.namelist()) != sorted(paths):
-                  raise ValueError('Unexpected files in the reviewed release')
-              for name in paths:
-                  Path(name).write_bytes(archive.read(name))
-          PY
       - name: Download the verified site
         uses: actions/download-artifact@v4
         with:
@@ -145,18 +117,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
-      - name: Preserve successful data and resolved dependency manifest
+      - name: Preserve the published data snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rsync -a --delete "$RUNNER_TEMP/verified/data/" public/data/
           git add public/data
-          if [ -f marketlens-reliability-refresh.zip ]; then
-            git add docs/methodology.md docs/zh-TW.md pipeline/official_releases.py pipeline/update.py src/domain.ts src/main.tsx src/style.css tests/browser.mjs tests/domain.test.mjs tests/test_pipeline.py
-            git rm marketlens-reliability-refresh.zip
-          fi
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Save verified MarketLens changes and data'
+          git commit -m 'Refresh verified MarketLens data'
           if ! git push origin HEAD:main; then
             echo "::warning::Main moved during deployment. A subsequent run will publish the latest source."
           fi
