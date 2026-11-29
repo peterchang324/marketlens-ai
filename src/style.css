@@ -57,6 +57,7 @@ kbd{border:1px solid var(--line);padding:1px 5px;border-radius:4px;font-size:11p
 .language{width:auto;padding:0 8px;gap:6px;font-size:12px;font-weight:720}
 .icon-button:hover,.language:hover{border-color:var(--line);background:var(--raised);color:var(--text)}
 .mobile-menu,.mobile-nav,.backdrop{display:none}
+.drawer-close{align-self:flex-end;margin-bottom:8px}
 .skip{position:absolute;left:10px;top:-200px;background:var(--surface);padding:10px;z-index:50}.skip:focus{top:10px}
 main{width:min(100%,1510px);margin:0 auto;padding:26px max(25px,3vw) 0;outline:none}
 .page-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
@@ -113,7 +114,7 @@ main{width:min(100%,1510px);margin:0 auto;padding:26px max(25px,3vw) 0;outline:n
 .plot svg{display:block;width:100%;height:clamp(165px,24vw,285px)}
 .plot-label{fill:var(--muted);font-size:10px;font-family:ui-monospace,monospace}
 .chart-gridline{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
-.chart-guide{stroke:var(--muted);stroke-dasharray:4}
+.chart-guide{stroke:var(--muted);stroke-dasharray:4;pointer-events:none}
 .chart-tooltip{position:absolute;pointer-events:none;right:12%;top:9%;padding:8px 12px;display:grid;gap:1px;border:1px solid var(--strong-line);border-radius:8px;background:var(--surface);box-shadow:var(--shadow);font-size:12px}
 .chart-footer{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:0 19px 10px}
 .chart-footer a,.event-body a,.padded a,.brief-logic a,.watch-results a{display:inline-flex;gap:6px;align-items:center;color:var(--accent);font-size:12px}

@@ -3,7 +3,7 @@ export type YieldRow = [date: string, y2: number|null, y10: number|null, y30: nu
 export type Kind = 'macro'|'fed'|'rates'|'trade'|'inflation'|'earnings'|'tech'
 export type Event = { id:string; date:string; kind:Kind; en:string; zh:string; factEn:string; factZh:string;
   logicEn:string; logicZh:string; source:string; url:string; stage:string|null; tickers:string[]; publishedAt?:string; financials?:{periodEnd:string; revenueUsd:number; dilutedEpsUsd:number} }
-export type Entry = { id:string; date:string; time:string; kind:Kind; en:string; zh:string; source:string; url:string }
+export type Entry = { id:string; date:string; time:string; kind:Kind; en:string; zh:string; source:string; url:string; verification?:'feed' }
 export type FeedHealth = {source:string; status:'ok'|'snapshot'|'stale'|'unavailable'|'rate_limited'; date:string; checkedAt?:string; lastSuccessfulAt?:string}
 export type Dataset = {schema:1; asOf:string; snapshot:boolean; checkedAt?:string; lastSuccessfulAt?:string; treasury:YieldRow[]; events:Event[]; calendar:Entry[];
   metrics:{cpiMoM:number|null; coreCpiMoM:number|null; unemployment:number|null; fedLow:number|null; fedHigh:number|null;
@@ -54,7 +54,11 @@ export function eventsIn(events:Event[],from:string,to:string,kind:Kind|'all',q:
   }).sort((a,b)=>b.date.localeCompare(a.date))
 }
 export function safeURL(url:string) { try { return new URL(url).protocol==='https:'?url:undefined } catch { return undefined } }
-export function exchangeDate(now:Date) { return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now) }
+export function dateInZone(now:Date,timeZone:string) {
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now)
+  return ['year','month','day'].map(type=>parts.find(part=>part.type===type)?.value).join('-')
+}
+export function exchangeDate(now:Date) { return dateInZone(now,'America/New_York') }
 const closed = new Set('2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' '))
 const early = new Set(['2026-11-27','2026-12-24','2027-11-26'])
 export function session(now:Date) {
@@ -80,13 +84,23 @@ export function releaseInstant(entry:Pick<Entry,'date'|'time'>) {
   const first=new Date(wall.getTime()-offset(wall)*60000)
   return new Date(wall.getTime()-offset(first)*60000)
 }
-export function ics(entry:Entry) {
-  const escaped=(s:string)=>s.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;').replaceAll('\n','\\n')
+export function ics(entry:Entry,lang:Lang='en') {
+  const escaped=(s:string)=>s.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;').replace(/\r\n|\r|\n/g,'\\n')
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MarketLens AI//Calendar//EN','BEGIN:VEVENT',
     'UID:'+entry.id+'-'+entry.date+'@marketlens.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
     'DTSTART:'+releaseInstant(entry).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
-    'SUMMARY:'+escaped(entry.en),'URL:'+entry.url,'END:VEVENT','END:VCALENDAR','']
-  return lines.join('\r\n')
+    'SUMMARY:'+escaped(entry[lang]),'URL:'+entry.url,'END:VEVENT','END:VCALENDAR','']
+  const encoder=new TextEncoder()
+  return lines.map(line=>{
+    let folded='', width=0
+    for(const letter of line){
+      const bytes=encoder.encode(letter).length
+      if(width+bytes>75){folded+='\r\n ';width=1}
+      folded+=letter
+      width+=bytes
+    }
+    return folded
+  }).join('\r\n')
 }
 
 export function treasuryPeriod(rows:YieldRow[],from:string,to:string) {

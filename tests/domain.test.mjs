@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { bp, chartPointIndex, eventsIn, ics, releaseInstant, safeURL, session, shift, treasuryPeriod } from '../src/domain.ts'
+import { bp, chartPointIndex, dateInZone, eventsIn, ics, releaseInstant, safeURL, session, shift, treasuryPeriod } from '../src/domain.ts'
 
 const data = JSON.parse(readFileSync(new URL('../public/data/market.json',import.meta.url)))
 test('Treasury basis points, spread and zero',()=>{
@@ -29,6 +29,16 @@ test('calendar exports UTC, respecting Eastern standard time and daylight time',
   assert.equal(releaseInstant({date:'2026-07-13',time:'08:30'}).toISOString(),'2026-07-13T12:30:00.000Z')
   assert.match(ics(event),/URL:https:\/\/www.bls.gov\/schedule\//)
   assert.equal(safeURL('javascript:alert(1)'),undefined)
+})
+
+test('calendar keeps local dates stable and folds multilingual content by bytes',()=>{
+  const instant=new Date('2026-12-04T22:00:00Z')
+  assert.equal(dateInZone(instant,'Asia/Taipei'),'2026-12-05')
+  assert.equal(dateInZone(instant,'America/New_York'),'2026-12-04')
+  const title='就業資料'.repeat(12)
+  const body=ics({id:'jobs',date:'2026-12-04',time:'08:30',zh:title,url:'https://www.bls.gov/schedule/'},'zh')
+  assert.ok(body.split('\r\n').every(line=>Buffer.byteLength(line)<=75))
+  assert.ok(body.replaceAll('\r\n ','').includes('SUMMARY:'+title))
 })
 
 test('chart index uses SVG plot space and clamps beyond the grid',()=>{

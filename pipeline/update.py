@@ -18,9 +18,9 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from .official_releases import BEA_RELEASES, SEC_FACTS, ISSUERS, bea_release, bea_gdp, bea_pce, sec_latest_quarter
+    from .official_releases import BEA_GDP, BEA_RELEASES, SEC_FACTS, ISSUERS, ReleaseRows, bea_release, bea_gdp, bea_gdp_product, bea_pce, sec_latest_quarter
 else:
-    from official_releases import BEA_RELEASES, SEC_FACTS, ISSUERS, bea_release, bea_gdp, bea_pce, sec_latest_quarter
+    from official_releases import BEA_GDP, BEA_RELEASES, SEC_FACTS, ISSUERS, ReleaseRows, bea_release, bea_gdp, bea_gdp_product, bea_pce, sec_latest_quarter
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public/data/market.json"
@@ -28,6 +28,13 @@ TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest
 BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 FED = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 BLS_ICS = "https://www.bls.gov/schedule/news_release/bls.ics"
+BLS_CALENDAR = "https://www.bls.gov/schedule/{year}/{month:02}_sched_list.htm"
+BLS_EVENTS = (
+    ("Consumer Price Index", "消費者物價指數", "inflation"),
+    ("Employment Situation", "美國就業報告", "macro"),
+    ("Producer Price Index", "生產者物價指數", "inflation"),
+    ("Job Openings and Labor Turnover", "JOLTS 職缺報告", "macro"),
+)
 FR = "https://www.federalregister.gov/api/v1/documents.json"
 HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov"}
 OBSERVATIONS = {"cpi": "CUSR0000SA0", "core": "CUSR0000SA0L1E", "unadjusted": "CUUR0000SA0", "core_unadjusted": "CUUR0000SA0L1E", "unemployment": "LNS14000000"}
@@ -149,6 +156,8 @@ def bls_update(data, today, get):
     past = prior_month(month)
     year_ago = prior_month(month, 1)
     unemployment_month = latest(series["unemployment"])
+    if month < data["metrics"]["month"] or unemployment_month < data["metrics"].get("unemploymentMonth", ""):
+        raise ValueError("BLS release older than the stored reference month")
     data["metrics"].update(
         month=month, unemploymentMonth=unemployment_month,
         cpiMoM=round_rate(series["cpi"].get(month), series["cpi"].get(past)),
@@ -156,8 +165,6 @@ def bls_update(data, today, get):
         cpiYoY=round_rate(series["unadjusted"].get(month), series["unadjusted"].get(year_ago)),
         coreCpiYoY=round_rate(series["core_unadjusted"].get(month), series["core_unadjusted"].get(year_ago)),
         unemployment=series["unemployment"][unemployment_month])
-    if month == "2026-10":
-        data["metrics"].update(cpiYoY=None, coreCpiYoY=None)
     return month, (today-date.fromisoformat(month+"-01")).days <= 75
 
 
@@ -248,17 +255,20 @@ def trade_update(data, today, get):
     return max((e["date"] for e in out),default=today.isoformat()), True
 
 
+def bls_entry(title, instant, url):
+    stamp = instant.date().isoformat()
+    for name, zh, kind in BLS_EVENTS:
+        if title.startswith(name):
+            return dict(id="bls-"+name.split()[0].lower()+"-"+stamp, date=stamp, time=instant.strftime("%H:%M"),
+                        kind=kind, en=title, zh=zh, source="BLS", url=url, verification="feed")
+    return None
+
+
 def parse_calendar(raw, today):
     text = re.sub(r"\r?\n[ \t]", "", raw.decode("utf-8-sig"))
     groups = re.findall(r"BEGIN:VEVENT\r?\n(.*?)\r?\nEND:VEVENT",text,re.S)
     if not groups:
         raise ValueError("unrecognized BLS calendar")
-    names = [
-        ("Consumer Price Index","消費者物價指數","inflation"),
-        ("Employment Situation","美國就業報告","macro"),
-        ("Producer Price Index","生產者物價指數","inflation"),
-        ("Job Openings and Labor Turnover","JOLTS 職缺報告","macro"),
-    ]
     out = []
     for group in groups:
         start = re.search(r"^DTSTART(?:;TZID=America/New_York)?:(\d{8}T\d{6}Z?)\s*$",group,re.M)
@@ -268,23 +278,61 @@ def parse_calendar(raw, today):
         instant = datetime.strptime(start[1].removesuffix("Z"),"%Y%m%dT%H%M%S")
         if start[1].endswith("Z"):
             instant=instant.replace(tzinfo=ZoneInfo("UTC")).astimezone(ZoneInfo("America/New_York"))
-        stamp=instant.date().isoformat()
         if not today <= instant.date() <= today+timedelta(days=180):
             continue
-        for title, zh, kind in names:
-            if summary[1].startswith(title):
-                out.append(dict(id="bls-"+title.split()[0].lower()+"-"+stamp,date=stamp,time=instant.strftime("%H:%M"),
-                                kind=kind,en=title,zh=zh,source="BLS",url="https://www.bls.gov/schedule/news_release/"))
-                break
+        entry = bls_entry(summary[1], instant, "https://www.bls.gov/schedule/news_release/")
+        if entry:
+            out.append(entry)
     return out
 
 
-def calendar_update(data,today,get):
-    items=parse_calendar(get(BLS_ICS),today)
+def parse_bls_schedule(raw, month, url):
+    table = ReleaseRows()
+    table.feed(raw.decode("utf-8"))
+    items = []
+    for row, _ in table.rows:
+        fields = re.fullmatch(r"[A-Za-z]+, ([A-Za-z]+ \d{1,2}, \d{4}) (\d{1,2}:\d{2} [AP]M) (.+)", row)
+        if not fields:
+            continue
+        instant = datetime.strptime(fields[1]+" "+fields[2], "%B %d, %Y %I:%M %p")
+        if instant.date().replace(day=1) != month:
+            continue
+        entry = bls_entry(fields[3], instant, url)
+        if entry:
+            items.append(entry)
+    return items
+
+
+def calendar_update(data, today, get):
+    download_error = None
+    try:
+        items = parse_calendar(get(BLS_ICS), today)
+    except (OSError, ValueError) as exc:
+        download_error = exc
+        items = []
+    covered = set()
+    if items:
+        covered = {item["date"][:7] for item in items}
+    else:
+        month = today.replace(day=1)
+        for _ in range(3):
+            url = BLS_CALENDAR.format(year=month.year, month=month.month)
+            try:
+                releases = parse_bls_schedule(get(url), month, url)
+            except (OSError, ValueError):
+                releases = []
+            if releases:
+                covered.add(month.strftime("%Y-%m"))
+                items.extend(item for item in releases if item["date"] >= today.isoformat())
+            month = (month+timedelta(days=32)).replace(day=1)
     if not items:
+        if download_error is not None:
+            raise download_error
         raise ValueError("no matching upcoming BLS release")
-    data["calendar"] = sorted([e for e in data["calendar"] if e["source"]!="BLS"]+items,key=lambda e:(e["date"],e["time"]))
-    return today.isoformat(), True
+    retained = [e for e in data["calendar"] if e["source"] != "BLS" or e["date"][:7] not in covered]
+    by_id = {e["id"]: e for e in retained+items}
+    data["calendar"] = sorted(by_id.values(), key=lambda e:(e["date"], e["time"]))
+    return max(item["date"] for item in items), True
 
 
 def merge_events(data, entries, today, refresh=False):
@@ -299,11 +347,15 @@ def merge_events(data, entries, today, refresh=False):
 def bea_update(series):
     def collect(data, today, get):
         stamp, title, url = bea_release(get(BEA_RELEASES), series, today)
-        raw = get(url)
         cutoff = (today-timedelta(days=100 if series == "GDP" else 70)).isoformat()
         metrics = data["metrics"]
+        if stamp < metrics.get("gdpRelease" if series == "GDP" else "pceRelease", ""):
+            raise ValueError("BEA release older than the stored release")
         if series == "GDP":
-            value, period = bea_gdp(raw, title)
+            try:
+                value, period = bea_gdp(get(url), title)
+            except (OSError, ValueError):
+                value, period = bea_gdp_product(get(BEA_GDP), title, stamp)
             metrics.update(gdpAnnualized=value, gdpPeriod=period, gdpRelease=stamp, gdpUrl=url)
             summary_en = f"BEA reported {period} real GDP growth of {value:+.1f}% at an annual rate."
             summary_zh = f"BEA 公布 {period} 實質 GDP 年化成長 {value:+.1f}%。"
@@ -311,7 +363,7 @@ def bea_update(series):
             logic_en = "A growth release can change expectations for demand, profits and policy. Revisions can change the interpretation."
             logic_zh = "成長數據可能改變需求、企業獲利及貨幣政策預期。後續修正可能影響解讀。"
         else:
-            period, (monthly, core_monthly, annual, core_annual) = bea_pce(raw, title)
+            period, (monthly, core_monthly, annual, core_annual) = bea_pce(get(url), title)
             metrics.update(pceMonth=period, pceRelease=stamp, pceUrl=url, pcePriceMoM=monthly,
                            corePcePriceMoM=core_monthly, pcePriceYoY=annual, corePcePriceYoY=core_annual)
             summary_en = f"The PCE price index for {period} moved {monthly:+.1f}% month over month and {annual:+.1f}% year over year. Core PCE was {core_annual:+.1f}% year over year."
@@ -449,6 +501,8 @@ def validate_entries(entries, kind, as_of):
             value = row.get("time")
             if not isinstance(value, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value):
                 raise ValueError("invalid Eastern release time")
+            if row.get("verification") not in (None, "feed"):
+                raise ValueError("invalid calendar verification method")
             continue
         if row["date"] > as_of:
             raise ValueError("future event")

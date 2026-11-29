@@ -1,14 +1,8 @@
 {
   "schema": 1,
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "snapshot": false,
   "treasury": [
-    [
-      "2025-10-29",
-      3.59,
-      4.08,
-      4.61
-    ],
     [
       "2025-10-30",
       3.61,
@@ -1638,7 +1632,7 @@
     "gdpAnnualized": 4.3,
     "gdpPeriod": "2026Q3",
     "gdpRelease": "2026-11-25",
-    "gdpUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/",
+    "gdpUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
     "pceMonth": "2026-10",
     "pceRelease": "2026-11-25",
     "pceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
@@ -1648,21 +1642,6 @@
     "corePcePriceYoY": 3.3
   },
   "events": [
-    {
-      "id": "gdp-2026q3",
-      "date": "2026-11-25",
-      "kind": "macro",
-      "en": "U.S. real GDP grew at a 4.3% annualized pace",
-      "zh": "美國第三季實質 GDP 年化成長 4.3%",
-      "factEn": "The BEA’s second estimate put third-quarter annualized growth at 4.3%, versus 2.2% in the second quarter. Investment and consumption contributed.",
-      "factZh": "BEA 第二次估值顯示，第三季實質 GDP 年化增速為 4.3%，第二季為 2.2%。投資與消費都有貢獻。",
-      "logicEn": "Stronger demand can support earnings. If price pressure persists, it may also keep rate expectations higher. The release alone cannot identify the cause of an asset move.",
-      "logicZh": "需求強勁可能支撐企業獲利。如果物價壓力持續，市場也可能預期利率維持較高。單憑這份公告無法判斷資產漲跌原因。",
-      "source": "BEA",
-      "url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
-      "stage": null,
-      "tickers": []
-    },
     {
       "id": "section301-capacity",
       "date": "2026-11-25",
@@ -1690,6 +1669,21 @@
       "logicZh": "持續物價壓力可能影響政策預期。分開看整體與核心指數，有助辨認短期成分。",
       "source": "BEA",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "bea-gdp-2026-11-25",
+      "date": "2026-11-25",
+      "kind": "macro",
+      "en": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "zh": "美國實質 GDP · 2026Q3",
+      "factEn": "BEA reported 2026Q3 real GDP growth of +4.3% at an annual rate.",
+      "factZh": "BEA 公布 2026Q3 實質 GDP 年化成長 +4.3%。",
+      "logicEn": "A growth release can change expectations for demand, profits and policy. Revisions can change the interpretation.",
+      "logicZh": "成長數據可能改變需求、企業獲利及貨幣政策預期。後續修正可能影響解讀。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
       "stage": null,
       "tickers": []
     },
@@ -2086,22 +2080,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-28T07:02:17Z",
-      "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-28T22:10:16Z",
-      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-28T07:02:17Z",
-      "lastSuccessfulAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "BEA",
@@ -2122,53 +2116,54 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-28T22:10:16Z",
-      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T22:10:16Z"
+      "checkedAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "BEA GDP",
-      "status": "unavailable",
-      "date": "—",
-      "checkedAt": "2026-11-28T22:10:16Z"
+      "status": "ok",
+      "date": "2026-11-25",
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-28T22:10:16Z",
-      "lastSuccessfulAt": "2026-11-28T22:10:16Z"
+      "checkedAt": "2026-11-29T21:28:15Z",
+      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "SEC NVDA",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "SEC MSFT",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "SEC AAPL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-28T07:02:17Z"
+      "checkedAt": "2026-11-29T21:28:15Z"
     }
   ],
-  "checkedAt": "2026-11-28T22:10:16Z",
-  "lastSuccessfulAt": "2026-11-28T22:10:16Z"
+  "checkedAt": "2026-11-29T21:28:15Z",
+  "lastSuccessfulAt": "2026-11-29T21:28:15Z"
 }

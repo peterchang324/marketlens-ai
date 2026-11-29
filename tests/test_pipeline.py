@@ -86,6 +86,25 @@ class PipelineTests(unittest.TestCase):
         result=update.parse_calendar(fixture,date(2026,11,27))
         self.assertEqual((result[0]["date"],result[0]["time"]),("2026-12-04","08:30"))
 
+    def test_bls_official_schedule_fallback_retains_unchecked_months(self):
+        from urllib.error import HTTPError
+
+        today = date(2026, 11, 29)
+        december = update.BLS_CALENDAR.format(year=2026, month=12)
+        later = dict(self.seed["calendar"][0], id="later", source="BLS", date="2027-01-12")
+        self.seed["calendar"].append(later)
+        markup = b'<table><tr><td>Friday, December 04, 2026</td><td>08:30 AM</td><td>Employment Situation for November 2026</td></tr></table>'
+
+        def fetch(url):
+            if url == december:
+                return markup
+            raise HTTPError(url,403,"Forbidden",None,None)
+
+        self.assertEqual(update.calendar_update(self.seed,today,fetch),("2026-12-04",True))
+        release = next(item for item in self.seed["calendar"] if item["id"]=="bls-employment-2026-12-04")
+        self.assertEqual((release["url"],release["verification"],release["time"]),(december,"feed","08:30"))
+        self.assertIn(later,self.seed["calendar"])
+
     def test_bea_uses_price_index_and_keeps_the_reference_period(self):
         from pipeline.official_releases import bea_release, bea_gdp, bea_pce
         today = date(2026, 11, 28)
@@ -98,6 +117,21 @@ class PipelineTests(unittest.TestCase):
         <p>From the same month one year ago, the PCE price index for October increased 3.8 percent. Excluding food and energy, the PCE price index increased 3.3 percent from one year ago.</p>'''
         self.assertEqual(bea_pce(release, title), ("2026-10", [0.3, 0.3, 3.8, 3.3]))
         self.assertEqual(bea_gdp(b'<p>Real gross domestic product (GDP) decreased at an annual rate of <b>0.5 percent</b></p>', "GDP (Second Estimate), 3rd Quarter 2026"), (-0.5, "2026Q3"))
+        title = "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026"
+        self.assertEqual(bea_gdp(b'<p>Real gross domestic product (<abbr>GDP</abbr>) increased at an annual rate of 4.3 percent.</p>', title), (4.3, "2026Q3"))
+        table = b'<table><tr><th>Real GDP</th><td>3.4</td><td>4.3</td></tr><tr><th>Current-dollar GDP</th><td>5.6</td><td>6.2</td></tr></table>'
+        self.assertEqual(bea_gdp(table, title), (4.3, "2026Q3"))
+        with self.assertRaisesRegex(ValueError, "headline and core"):
+            bea_pce(release.replace(b" Excluding food and energy, the PCE price index also increased 0.3 percent.",b""), "Personal Income and Outlays, October 2026")
+
+    def test_bea_gdp_product_uses_same_published_quarter(self):
+        from pipeline.official_releases import bea_gdp_product
+
+        title = "GDP (Second Estimate), 3rd Quarter 2026"
+        raw = b'<h1>GDP</h1><p>Q3 2026 (2nd) <b>+4.3%</b> Q2 2026 +2.2%</p><p>Current release: November 25, 2026</p>'
+        self.assertEqual(bea_gdp_product(raw,title,"2026-11-25"), (4.3,"2026Q3"))
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            bea_gdp_product(raw,title,"2026-12-23")
 
     def test_sec_values_use_the_same_accession_and_period(self):
         from pipeline.official_releases import sec_latest_quarter

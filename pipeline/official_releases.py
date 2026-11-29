@@ -9,6 +9,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 BEA_RELEASES = "https://www.bea.gov/news/current-releases"
+BEA_GDP = "https://www.bea.gov/data/gdp/gross-domestic-product"
 SEC_FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK"
 ISSUERS = {"NVDA": ("0001045810", "NVIDIA"), "MSFT": ("0000789019", "Microsoft"),
            "AAPL": ("0000320193", "Apple"), "GOOGL": ("0001652044", "Alphabet")}
@@ -75,14 +76,40 @@ def signed_percent(match):
     return (-1 if match[1].lower() in ("decreased", "fell") else 1) * float(match[2])
 
 
-def bea_gdp(raw, title):
-    text = clean_html(raw)
-    value = re.search(r"Real gross domestic product\s*\(GDP\)\s+(?:(increased|decreased|rose|fell) at an annual rate of ([\d.]+) percent|(was unchanged))", text, re.I)
+def gdp_quarter(title):
     period = re.search(r"(?:([1-4])(?:st|nd|rd|th)|\b(first|second|third|fourth)) quarter\s+(\d{4})", title, re.I)
-    if not value or not period:
-        raise ValueError("expected GDP annualized growth and reference quarter")
+    if not period:
+        raise ValueError("expected GDP reference quarter")
     n = period[1] or str(("first", "second", "third", "fourth").index(period[2].lower())+1)
-    return (0.0 if value[3] else signed_percent(value)), period[3]+"Q"+n
+    return period[3]+"Q"+n
+
+
+def bea_gdp(raw, title):
+    quarter = gdp_quarter(title)
+    text = clean_html(raw)
+    value = re.search(r"Real gross domestic product\s*(?:\(\s*GDP\s*\))?\s+(?:(increased|decreased|rose|fell) at an annual rate of (\d+(?:\.\d+)?)\s*percent|(was unchanged))", text, re.I)
+    if value:
+        return (0.0 if value[3] else signed_percent(value)), quarter
+    estimates = ReleaseRows()
+    estimates.feed(raw.decode("utf-8"))
+    for row, _ in estimates.rows:
+        value = re.fullmatch(r"Real GDP(?: [+-]?\d+(?:\.\d+)?){0,2} ([+-]?\d+(?:\.\d+)?)", row.replace("−", "-"), re.I)
+        if value:
+            return float(value[1]), quarter
+    raise ValueError("expected real GDP annualized growth in the release")
+
+
+def bea_gdp_product(raw, title, release_date):
+    text = clean_html(raw)
+    published = re.search(r"Current release:\s*([A-Z][a-z]+ \d{1,2}, \d{4})", text)
+    if not published or datetime.strptime(published[1], "%B %d, %Y").date().isoformat() != release_date:
+        raise ValueError("BEA GDP product page does not match the current release date")
+    quarter = gdp_quarter(title)
+    label = re.escape(quarter[4:]+" "+quarter[:4])
+    estimate = re.search(label+r"(?:\s+\([^()]{1,30}\))?\s+([+-]?\d+(?:\.\d+)?)\s*%", text.replace("−", "-"))
+    if not estimate:
+        raise ValueError("BEA GDP product page does not contain the expected quarter estimate")
+    return float(estimate[1]), quarter
 
 
 def bea_pce(raw, title):
@@ -92,11 +119,10 @@ def bea_pce(raw, title):
         raise ValueError("expected PCE reference month")
     periods = ("From the preceding month", "From the same month one year ago")
     results = []
-    for marker in periods:
-        inside = text.find(marker)
-        if inside < 0:
-            raise ValueError("expected an explicit PCE comparison period")
-        segment = text[inside:inside+400]
+    start, end = (text.find(marker) for marker in periods)
+    if not 0 <= start < end:
+        raise ValueError("expected explicit monthly and yearly PCE comparisons")
+    for segment in (text[start:min(start+400, end)], text[end:end+400]):
         pattern = r"(?:the )?PCE price index(?: for [A-Z][a-z]+)?\s+(?:also\s+)?(increased|decreased|rose|fell|was unchanged)(?:\s+([\d.]+) percent)?"
         matches = list(re.finditer(pattern, segment, re.I))
         second_context = re.search(r"Excluding food and energy.{0,120}", segment, re.I)

@@ -1,15 +1,15 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, MouseEvent, ReactNode } from 'react'
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, BookOpen, CalendarDays,
-  Check, ChevronDown, CircleHelp, Clock3, Cpu, Download, ExternalLink, FileText, Globe2,
+  ChevronDown, CircleHelp, Clock3, Cpu, Download, ExternalLink, FileText, Globe2,
   LayoutDashboard, ListFilter, Menu, Moon, Newspaper, Scale, Search, Settings, ShieldCheck,
   Star, Sun, TrendingUp, X, Zap
 } from 'lucide-react'
 import { Chart } from './Chart'
 import { DailyBrief, PeriodAnalysis } from './Research'
-import { bp, day, eventsIn, exchangeDate, ics, indexLinks, labels, nyseURL, phrase, releaseInstant, safeURL, session, shift, sign, treasuryURL } from './domain'
+import { bp, dateInZone, day, eventsIn, exchangeDate, ics, indexLinks, labels, nyseURL, phrase, releaseInstant, safeURL, session, shift, sign, treasuryURL } from './domain'
 import type { Dataset, Entry, Event, Kind, Lang } from './domain'
 import './style.css'
 
@@ -38,15 +38,36 @@ type Zone='America/New_York'|'America/Chicago'|'Asia/Taipei'|'UTC'
 type LanguageSetting={lang:Lang;theme:Theme;zone:Zone}
 const initial:LanguageSetting={lang:'zh',theme:'dark',zone:'America/New_York'}
 const zoneName:Record<Zone,string>={'America/New_York':'ET','America/Chicago':'CT','Asia/Taipei':'Taipei','UTC':'UTC'}
-const pageFromHash=()=>navigation.find(x=>x.id===location.hash.slice(1))?.id??'overview'
+function readRoute(hash:string){
+  const [path,query]=hash.slice(1).split('?',2)
+  const page=navigation.find(item=>item.id===path)?.id??'overview'
+  const search=page==='timeline'?(new URLSearchParams(query).get('q')??'').trim().slice(0,160):''
+  return {page,search}
+}
 const storage={
-  read<T,>(key:string, fallback:T):T {try {const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}},
+  read(key:string):unknown {try {return JSON.parse(localStorage.getItem(key)??'null')}catch{return null}},
   save(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value))}catch{/* session state is still available */}}
+}
+function storedPrefs():LanguageSetting{
+  const value=storage.read('ml-prefs')
+  if(!value||typeof value!=='object')return initial
+  const {lang,theme,zone}=value as Partial<LanguageSetting>
+  return {
+    lang:lang==='en'?'en':'zh',
+    theme:theme==='light'||theme==='system'?theme:'dark',
+    zone:typeof zone==='string'&&Object.hasOwn(zoneName,zone)?zone:initial.zone,
+  }
+}
+function storedWatchlist():string[]{
+  const value=storage.read('ml-watch')
+  if(!Array.isArray(value))return ['NVDA']
+  const terms=value.filter((term):term is string=>typeof term==='string'&&Boolean(term.trim())).map(term=>term.trim().slice(0,45))
+  return [...new Map(terms.map(term=>[term.toLowerCase(),term])).values()].slice(0,30)
 }
 const localDayTime=(entry:Entry,zone:Zone,lang:Lang)=>{
   const date=releaseInstant(entry)
   const stamp=new Intl.DateTimeFormat(lang==='zh'?'zh-TW':'en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date)
-  return {stamp,date:new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
+  return {stamp,date:dateInZone(date,zone)}
 }
 const en=(lang:Lang)=>lang==='en'
 const L=(lang:Lang,pair:readonly [string,string])=>pair[en(lang)?1:0]
@@ -92,7 +113,7 @@ function RangeFilter({data,lang,page,search,today}:{data:Dataset;lang:Lang;page:
       {range==='custom'&&<div className="filters custom-date"><label>{phrase(lang,'開始','From')}<input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label><label>{phrase(lang,'結束','To')}<input type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>{!valid&&<span role="alert">{phrase(lang,'確認開始與結束日期','Check the start and end dates')}</span>}</div>}
       <div className="event-list">
         {firstEvent&&<p className="small-note">{phrase(lang,'事件索引（已收錄日期，可能有間隔）','Event index (recorded dates, not continuous coverage)')} · {firstEvent} – {lastEvent}</p>}
-        {!found.length?<p className="empty">{outside?phrase(lang,'這段期間超出目前收錄的事件日期。','The selected period is outside the recorded event dates.'):phrase(lang,'目前收錄的事件中沒有符合條件的結果。','No matching events in the current index.')}</p>:view==='table'?
+        {valid&&!found.length?<p className="empty">{outside?phrase(lang,'這段期間超出目前收錄的事件日期。','The selected period is outside the recorded event dates.'):phrase(lang,'目前收錄的事件中沒有符合條件的結果。','No matching events in the current index.')}</p>:found.length>0&&view==='table'?
           <div className="event-table-wrap"><table className="event-table"><thead><tr><th>{phrase(lang,'日期','Date')}</th><th>{phrase(lang,'事件','Event')}</th><th>{phrase(lang,'來源','Source')}</th></tr></thead><tbody>{found.map(event=><tr key={event.id}><td>{event.date}</td><td>{event[lang]}</td><td><External url={event.url}>{event.source}</External></td></tr>)}</tbody></table></div>:
           found.map(event=><EventItem key={event.id} event={event} lang={lang}/>)}
       </div>
@@ -125,7 +146,7 @@ function Calendar({data,lang,zone,short=false,now}:{data:Dataset;lang:Lang;zone:
   const until=next?Math.max(0,Math.floor((releaseInstant(next).getTime()-now.getTime())/60000)):null
   const nextEta=until==null?'':phrase(lang,`${Math.floor(until/1440)} 天 ${Math.floor(until%1440/60)} 小時 ${until%60} 分`,`${Math.floor(until/1440)}d ${Math.floor(until%1440/60)}h ${until%60}m`)
   const download=(entry:Entry)=>{
-    const url=URL.createObjectURL(new Blob([ics(entry)],{type:'text/calendar;charset=utf-8'}))
+    const url=URL.createObjectURL(new Blob([ics(entry,lang)],{type:'text/calendar;charset=utf-8'}))
     const anchor=document.createElement('a');anchor.href=url;anchor.download=entry.id+'-'+entry.date+'.ics';anchor.click()
     window.setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
@@ -134,7 +155,7 @@ function Calendar({data,lang,zone,short=false,now}:{data:Dataset;lang:Lang;zone:
     {!short&&next&&<p className="calendar-next muted">{phrase(lang,'下個已排定公告','Next scheduled release')} · {next[lang]} · {nextEta}</p>}
     <div className="calendar-list">{shown.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);return <div className="calendar-row" key={e.id}>
       <div className="date-block"><strong>{when.date.slice(8)}</strong><span>{new Intl.DateTimeFormat(en(lang)?'en-US':'zh-TW',{month:'short',timeZone:'UTC'}).format(new Date(when.date+'T12:00:00Z'))}</span></div>
-      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&!blsCalendarFetched&&<> <span>·</span> {phrase(lang,'已核對快照','Verified snapshot')}</>}</small></div>
+      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&(!blsCalendarFetched||e.verification!=='feed')&&<> <span>·</span> {phrase(lang,'已核對快照','Verified snapshot')}</>}</small></div>
       {!short&&<button className="icon-button" aria-label={phrase(lang,'下載行事曆','Download calendar file')+' '+e[lang]} onClick={()=>download(e)}><Download size={16}/></button>}
     </div>})}{!shown.length&&<p className="empty">{phrase(lang,'此範圍無已核對的未來公告。','No verified upcoming releases in this range.')}</p>}
     {!short&&!blsCalendarFetched&&future.some(entry=>entry.source==='BLS')&&<p className="small-note">{phrase(lang,'BLS 自動日曆更新目前不可用。上列 BLS 日期來自已核對的時程快照，點開事件可查看官方最新安排。','The BLS calendar feed is currently unavailable. Listed BLS releases use a verified schedule snapshot. Open an event for the official schedule.')}</p>}</div>
@@ -212,24 +233,29 @@ const academy=[
   ['什麼是空頭回補？','What is short covering?','Short Covering（空頭回補）是空頭投資人買回資產以平倉。若要判斷回補是否推動價格，需要部位、借券或成交等證據。','Short sellers buy an asset to close positions. Identifying it as a market driver requires evidence such as positioning, borrowing or trade flows.']
 ]
 function Watchlist({data,lang}:{data:Dataset;lang:Lang}){
-  const [items,setItems]=useState(()=>storage.read('ml-watch',['NVDA']))
+  const [items,setItems]=useState(storedWatchlist)
   const [entry,setEntry]=useState('')
   function save(next:string[]){setItems(next);storage.save('ml-watch',next)}
   const add=(e:FormEvent)=>{e.preventDefault();const value=entry.trim();if(value&&!items.some(item=>item.toLowerCase()===value.toLowerCase())&&items.length<30){save([...items,value]);setEntry('')}}
   return <section className="panel padded"><h2>{phrase(lang,'自選主題與股票','Tracked topics and tickers')}</h2><form className="watch-form" onSubmit={add}><input aria-label={phrase(lang,'股票代碼或主題','Ticker or topic')} placeholder={phrase(lang,'例如 NVDA 或關稅','e.g. NVDA or tariffs')} maxLength={45} required value={entry} onChange={e=>setEntry(e.target.value)}/><button className="button primary">{phrase(lang,'加入','Add')}</button></form>
-    {items.map((term,i)=><div className="watch-entry" key={term}><strong>{term}</strong><button className="icon-button" type="button" disabled={i===0} aria-label={phrase(lang,'往上移動','Move up')+' '+term} onClick={()=>{const next=[...items];[next[i-1],next[i]]=[next[i]!,next[i-1]!];save(next)}}>↑</button><button className="icon-button" type="button" aria-label={phrase(lang,'移除','Remove')+' '+term} onClick={()=>save(items.filter(x=>x!==term))}><X size={16}/></button><div className="watch-results">{eventsIn(data.events,'1900-01-01',data.asOf,'all',term).slice(0,3).map(e=><External url={e.url} key={e.id}>{e[lang]}</External>)}{!eventsIn(data.events,'1900-01-01',data.asOf,'all',term).length&&<small>{phrase(lang,'目前資料沒有相符事件。','No matching events in the current dataset.')}</small>}</div></div>)}
+    {items.map((term,i)=>{
+      const matches=eventsIn(data.events,'1900-01-01',data.asOf,'all',term).slice(0,3)
+      return <div className="watch-entry" key={term}><strong>{term}</strong><button className="icon-button" type="button" disabled={i===0} aria-label={phrase(lang,'往上移動','Move up')+' '+term} onClick={()=>{const next=[...items];[next[i-1],next[i]]=[next[i]!,next[i-1]!];save(next)}}>↑</button><button className="icon-button" type="button" aria-label={phrase(lang,'移除','Remove')+' '+term} onClick={()=>save(items.filter(x=>x!==term))}><X size={16}/></button><div className="watch-results">{matches.map(e=><External url={e.url} key={e.id}>{e[lang]}</External>)}{!matches.length&&<small>{phrase(lang,'目前資料沒有相符事件。','No matching events in the current dataset.')}</small>}</div></div>
+    })}
   </section>
 }
 function App(){
   const [data,setData]=useState<Dataset|null>(null)
   const [error,setError]=useState(false)
-  const [page,setPage]=useState<Page>(pageFromHash)
-  const [prefs,setPrefs]=useState<LanguageSetting>(()=>({...initial,...storage.read('ml-prefs',initial)}))
-  const [search,setSearch]=useState('')
-  const [draft,setDraft]=useState('')
+  const [{page,search},setRoute]=useState(()=>readRoute(location.hash))
+  const [prefs,setPrefs]=useState(storedPrefs)
+  const [draft,setDraft]=useState(search)
   const [drawer,setDrawer]=useState(false)
   const [now,setNow]=useState(()=>new Date())
   const searchRef=useRef<HTMLInputElement>(null)
+  const menuButton=useRef<HTMLButtonElement>(null)
+  const menuTrigger=useRef<HTMLButtonElement|null>(null)
+  const restoreFocus=useRef(false)
   const {lang,theme,zone}=prefs
   const translate=(zh:string,english:string)=>phrase(lang,zh,english)
   const locationKey=page
@@ -239,16 +265,31 @@ function App(){
     <label>{translate('日曆時區','Calendar time zone')}<select value={zone} onChange={e=>update({zone:e.target.value as Zone})}>{Object.entries(zoneName).map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>
   </div>
   function update(partial:Partial<LanguageSetting>){setPrefs(old=>({...old,...partial}))}
+  function openMenu(event:MouseEvent<HTMLButtonElement>){menuTrigger.current=event.currentTarget;setDrawer(true)}
+  function closeMenu(){restoreFocus.current=true;setDrawer(false)}
   useEffect(()=>{
-    let active=true
-    fetch(import.meta.env.BASE_URL+'data/market.json').then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then((value:Dataset)=>{if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury)||!Array.isArray(value.calendar)||!Array.isArray(value.health)||!value.metrics)throw new Error('Data schema');if(active)setData(value)}).catch(()=>{if(active)setError(true)})
+    const controller=new AbortController()
+    fetch(import.meta.env.BASE_URL+'data/market.json',{cache:'no-cache',signal:controller.signal}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then((value:Dataset)=>{if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury)||!Array.isArray(value.calendar)||!Array.isArray(value.health)||!value.metrics)throw new Error('Data schema');setData(value)}).catch(()=>{if(!controller.signal.aborted)setError(true)})
     const timer=window.setInterval(()=>setNow(new Date()),60_000)
-    const onHash=()=>{setPage(pageFromHash());setDrawer(false);window.scrollTo(0,0)}
-    const onKey=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchRef.current?.focus()}if(e.key==='Escape')setDrawer(false)}
+    const onHash=()=>{const route=readRoute(location.hash);setRoute(route);setDraft(route.search);setDrawer(false);window.scrollTo(0,0)}
+    const onKey=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchRef.current?.focus()}}
     window.addEventListener('hashchange',onHash)
     window.addEventListener('keydown',onKey)
-    return ()=>{active=false;clearInterval(timer);window.removeEventListener('hashchange',onHash);window.removeEventListener('keydown',onKey)}
+    return ()=>{controller.abort();clearInterval(timer);window.removeEventListener('hashchange',onHash);window.removeEventListener('keydown',onKey)}
   },[])
+  useEffect(()=>{
+    if(!drawer){
+      if(restoreFocus.current){menuTrigger.current?.focus();restoreFocus.current=false}
+      return
+    }
+    menuButton.current?.focus()
+    const mobile=window.matchMedia('(max-width: 860px)')
+    const onResize=()=>{if(!mobile.matches)setDrawer(false)}
+    const onEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();closeMenu()}}
+    mobile.addEventListener('change',onResize)
+    window.addEventListener('keydown',onEscape)
+    return ()=>{mobile.removeEventListener('change',onResize);window.removeEventListener('keydown',onEscape)}
+  },[drawer])
   useEffect(()=>{
     const media=window.matchMedia('(prefers-color-scheme: light)')
     const change=()=>{document.documentElement.dataset.theme=theme==='system'?media.matches?'light':'dark':theme}
@@ -257,17 +298,18 @@ function App(){
     storage.save('ml-prefs',prefs)
     return ()=>media.removeEventListener('change',change)
   },[prefs,theme,lang])
-  const goSearch=(e:FormEvent)=>{e.preventDefault();setSearch(draft.trim());location.hash='timeline'}
-  const clearSearch=()=>{setSearch('');setDraft('')}
+  const goSearch=(e:FormEvent)=>{e.preventDefault();const term=draft.trim();setDraft(term);location.hash=term?'timeline?'+new URLSearchParams({q:term}):'timeline'}
+  const clearSearch=()=>{setDraft('');if(search)location.hash='timeline'}
   const current=navigation.find(item=>item.id===page)!
-  const navLink=(item:typeof navigation[number],mobile=false)=><a key={item.id} href={'#'+item.id} aria-current={page===item.id?'page':undefined} onClick={()=>{clearSearch();if(mobile)setDrawer(false)}}><item.icon size={mobile?19:17}/><span>{item[lang]}</span></a>
+  const navLink=(item:typeof navigation[number],mobile=false)=><a key={item.id} href={'#'+item.id} aria-current={page===item.id?'page':undefined} onClick={()=>{setDraft('');setDrawer(false)}}><item.icon size={mobile?19:17}/><span>{item[lang]}</span></a>
   const heading=page==='overview'?translate('美國市場總覽','U.S. market overview'):current[lang]
   const supporting=page==='overview'?translate('追蹤美國市場、經濟數據與重要政策。','Track U.S. markets, economic releases and policy.'):page==='timeline'?translate('用日期、類別和關鍵字查找事件。','Explore events by date, category and keyword.'):null
   return <div className="shell">
-    <a className="skip" href="#main-content" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus()}}>{translate('跳至主要內容','Skip to content')}</a>
-    {drawer&&<button className="backdrop" aria-label={translate('關閉選單','Close menu')} onClick={()=>setDrawer(false)}/>}
-    <aside className={'sidebar'+(drawer?' visible':'')}>
-      <a className="brand" href="#overview" onClick={clearSearch}><img src={import.meta.env.BASE_URL+'mark.svg'} width="34" height="34" alt=""/><span>MarketLens <b>AI</b><small>{translate('美國市場情報','U.S. MARKET INTELLIGENCE')}</small></span></a>
+    <a className="skip" inert={drawer} href="#main-content" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus()}}>{translate('跳至主要內容','Skip to content')}</a>
+    {drawer&&<div className="backdrop" aria-hidden="true" onClick={closeMenu}/>}
+    <aside id="site-sidebar" className={'sidebar'+(drawer?' visible':'')} role={drawer?'dialog':undefined} aria-modal={drawer||undefined} aria-label={drawer?translate('主選單','Main menu'):undefined}>
+      {drawer&&<button ref={menuButton} className="icon-button drawer-close" aria-label={translate('關閉選單','Close menu')} onClick={closeMenu}><X size={21}/></button>}
+      <a className="brand" href="#overview" onClick={()=>setDrawer(false)}><img src={import.meta.env.BASE_URL+'mark.svg'} width="34" height="34" alt=""/><span>MarketLens <b>AI</b><small>{translate('美國市場情報','U.S. MARKET INTELLIGENCE')}</small></span></a>
       <nav aria-label={translate('主選單','Main menu')}>
         <div className="nav-group"><div>{translate('市場動態','MARKET DESK')}</div>{navigation.slice(0,5).map(item=>navLink(item))}</div>
         <div className="nav-group"><div>{translate('研究專區','RESEARCH')}</div>{navigation.slice(5,12).map(item=>navLink(item))}</div>
@@ -275,9 +317,9 @@ function App(){
       </nav>
       <a className="sidebar-foot" href="#status"><ShieldCheck size={17}/><span>{translate('資料與系統狀態','Data & system status')}</span><ArrowUpRight size={13}/></a>
     </aside>
-    <div className="content-shell">
-      <header className="topbar"><button className="icon-button mobile-menu" aria-label={translate('開啟選單','Open menu')} onClick={()=>setDrawer(true)}><Menu size={22}/></button>
-        <form className="search" role="search" onSubmit={goSearch}><Search size={17}/><input ref={searchRef} aria-label={translate('搜尋市場事件','Search market events')} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={translate('搜尋新聞、事件、股票代碼…','Search news, events or tickers…')}/>{draft?<button type="button" aria-label={translate('清除搜尋','Clear search')} onClick={clearSearch}><X size={15}/></button>:<kbd>⌘ K</kbd>}</form>
+    <div className="content-shell" inert={drawer}>
+      <header className="topbar"><button className="icon-button mobile-menu" aria-label={translate('開啟選單','Open menu')} aria-controls="site-sidebar" aria-expanded={drawer} onClick={openMenu}><Menu size={22}/></button>
+        <form className="search" role="search" onSubmit={goSearch}><Search size={17}/><input ref={searchRef} aria-label={translate('搜尋市場事件','Search market events')} value={draft} maxLength={160} onChange={e=>setDraft(e.target.value)} placeholder={translate('搜尋新聞、事件、股票代碼…','Search news, events or tickers…')}/>{draft||search?<button type="button" aria-label={translate('清除搜尋','Clear search')} onClick={clearSearch}><X size={15}/></button>:<kbd>⌘ K</kbd>}</form>
         <div className="top-controls"><SessionBadge lang={lang} state={session(now)}/><button className="language" type="button" aria-label={translate('切換英文','Switch to Traditional Chinese')} onClick={()=>update({lang:en(lang)?'zh':'en'})}><Globe2 size={16}/><span>{en(lang)?'繁中':'EN'}</span></button><button className="icon-button" aria-label={translate('切換深淺模式','Toggle light or dark mode')} onClick={()=>update({theme:document.documentElement.dataset.theme==='light'?'dark':'light'})}>{theme==='light'?<Moon size={19}/>:<Sun size={19}/>}</button><a className="icon-button top-settings" href="#settings" aria-label={translate('設定','Settings')}><Settings size={19}/></a></div>
       </header>
       <main id="main-content" tabIndex={-1}>
@@ -302,7 +344,7 @@ function App(){
         <footer className="footer"><span>MarketLens AI</span><span>{translate('獨立市場研究工具 · 官方來源與方法','Independent market research · Official sources and methodology')}</span><a href="#sources" aria-label={translate('分析方法','Methodology')}><CircleHelp size={17}/></a></footer>
       </main>
     </div>
-    <nav className="mobile-nav" aria-label={translate('行動版導覽','Mobile navigation')}>{[navigation[0],navigation[2],navigation[3],navigation[4]].map(item=>navLink(item,true))}<button onClick={()=>setDrawer(true)}><Menu size={19}/><span>{translate('更多','More')}</span></button></nav>
+    <nav className="mobile-nav" inert={drawer} aria-label={translate('行動版導覽','Mobile navigation')}>{[navigation[0],navigation[2],navigation[3],navigation[4]].map(item=>navLink(item,true))}<button aria-controls="site-sidebar" aria-expanded={drawer} onClick={openMenu}><Menu size={19}/><span>{translate('更多','More')}</span></button></nav>
   </div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
