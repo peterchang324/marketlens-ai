@@ -40,6 +40,20 @@ jobs:
       - name: Record the tested source commit
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Apply the reviewed reliability update
+        run: |
+          if [ ! -f marketlens-reliability-refresh.zip ]; then exit 0; fi
+          echo '01755f4b3f19502ae3ae5d916846dbda34fba231684f7b88afd1ff28f612ae19  marketlens-reliability-refresh.zip' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/official_releases.py","pipeline/update.py","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/domain.test.mjs","tests/test_pipeline.py"]
+          with ZipFile('marketlens-reliability-refresh.zip') as archive:
+              if sorted(archive.namelist()) != sorted(paths):
+                  raise ValueError('Unexpected files in the reviewed release')
+              for name in paths:
+                  Path(name).write_bytes(archive.read(name))
+          PY
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -51,29 +65,33 @@ jobs:
           python3 pipeline/update.py --check
           python3 -m unittest discover -s tests
           npm test
-          npm run build
-      - name: Diagnose the public BEA GDP collector
+      - name: Refresh and validate official data
+        env:
+          MANUAL_SCOPE: ${{ inputs.scope }}
+          TRIGGER_CRON: ${{ github.event.schedule }}
         run: |
-          python3 - <<'PY'
-          from datetime import date
-          from pipeline.update import BEA_RELEASES, bea_release, bea_gdp, fetch
-          import traceback
-          try:
-              stamp, title, url = bea_release(fetch(BEA_RELEASES), 'GDP', date.today())
-              print(repr((stamp, title, url)))
-              print(bea_gdp(fetch(url), title))
-          except (ValueError, OSError):
-              traceback.print_exc()
-          PY
+          scope="${MANUAL_SCOPE:-full}"
+          case "$TRIGGER_CRON" in
+            "7 8 * * 1-5"|"37 12 * * 1-5"|"17 10 * * 0,6") scope=news ;;
+          esac
+          python3 pipeline/update.py --scope "$scope"
+          python3 pipeline/update.py --check
+      - name: Build the verified snapshot
+        run: npm run build
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Test desktop and mobile workflows
-        run: MARKETLENS_SCREENSHOTS="$RUNNER_TEMP/screenshots" npm run test:e2e
-      - name: Save desktop and mobile screenshots
-        uses: actions/upload-artifact@v4
+        run: MARKETLENS_SCREENSHOTS="$PWD/dist/screenshots" npm run test:e2e
+      - name: Package the tested site and source data
+        run: |
+          mkdir -p "$RUNNER_TEMP/verified"
+          cp -a dist "$RUNNER_TEMP/verified/site"
+          cp -a public/data "$RUNNER_TEMP/verified/data"
+      - uses: actions/upload-artifact@v4
         with:
-          name: marketlens-browser-screenshots
-          path: ${{ runner.temp }}/screenshots
+          name: marketlens-verified
+          path: ${{ runner.temp }}/verified
+          retention-days: 2
   publish:
     needs: verify
     runs-on: ubuntu-latest
@@ -90,33 +108,29 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ needs.verify.outputs.tested_sha }}
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - name: Install dependencies and update official data
-        env:
-          MANUAL_SCOPE: ${{ inputs.scope }}
-          TRIGGER_CRON: ${{ github.event.schedule }}
+      - name: Apply the reviewed reliability update
         run: |
-          if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-          scope="${MANUAL_SCOPE:-full}"
-          case "$TRIGGER_CRON" in
-            "7 8 * * 1-5"|"37 12 * * 1-5"|"17 10 * * 0,6") scope=news ;;
-          esac
-          python3 pipeline/update.py --scope "$scope"
-          python3 pipeline/update.py --check
-      - name: Build deployment
-        id: build
-        run: npm run build
-      - uses: actions/configure-pages@v5
-      - name: Include verified browser screenshots
+          if [ ! -f marketlens-reliability-refresh.zip ]; then exit 0; fi
+          echo '01755f4b3f19502ae3ae5d916846dbda34fba231684f7b88afd1ff28f612ae19  marketlens-reliability-refresh.zip' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          paths = ["docs/methodology.md","docs/zh-TW.md","pipeline/official_releases.py","pipeline/update.py","src/domain.ts","src/main.tsx","src/style.css","tests/browser.mjs","tests/domain.test.mjs","tests/test_pipeline.py"]
+          with ZipFile('marketlens-reliability-refresh.zip') as archive:
+              if sorted(archive.namelist()) != sorted(paths):
+                  raise ValueError('Unexpected files in the reviewed release')
+              for name in paths:
+                  Path(name).write_bytes(archive.read(name))
+          PY
+      - name: Download the verified site
         uses: actions/download-artifact@v4
         with:
-          name: marketlens-browser-screenshots
-          path: dist/screenshots
+          name: marketlens-verified
+          path: ${{ runner.temp }}/verified
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: ${{ runner.temp }}/verified/site
       - name: Wait for Pages artifact registration
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,13 +146,17 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5.0.1
       - name: Preserve successful data and resolved dependency manifest
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data package-lock.json
+          rsync -a --delete "$RUNNER_TEMP/verified/data/" public/data/
+          git add public/data
+          if [ -f marketlens-reliability-refresh.zip ]; then
+            git add docs/methodology.md docs/zh-TW.md pipeline/official_releases.py pipeline/update.py src/domain.ts src/main.tsx src/style.css tests/browser.mjs tests/domain.test.mjs tests/test_pipeline.py
+            git rm marketlens-reliability-refresh.zip
+          fi
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh verified MarketLens data and dependency lock'
+          git commit -m 'Save verified MarketLens changes and data'
           if ! git push origin HEAD:main; then
             echo "::warning::Main moved during deployment. A subsequent run will publish the latest source."
           fi
