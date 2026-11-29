@@ -114,7 +114,7 @@
     [
       "2025-11-26",
       3.45,
-      4,
+      4.0,
       4.64
     ],
     [
@@ -797,7 +797,7 @@
     ],
     [
       "2026-05-12",
-      4,
+      4.0,
       4.46,
       5.03
     ],
@@ -809,7 +809,7 @@
     ],
     [
       "2026-05-14",
-      4,
+      4.0,
       4.47,
       5.02
     ],
@@ -857,7 +857,7 @@
     ],
     [
       "2026-05-27",
-      4,
+      4.0,
       4.48,
       5.01
     ],
@@ -1314,7 +1314,7 @@
     [
       "2026-09-15",
       4.67,
-      5,
+      5.0,
       5.36
     ],
     [
@@ -1476,13 +1476,13 @@
     [
       "2026-10-23",
       4.69,
-      5,
+      5.0,
       5.33
     ],
     [
       "2026-10-26",
       4.68,
-      5,
+      5.0,
       5.31
     ],
     [
@@ -1623,7 +1623,7 @@
     "coreCpiMoM": 0.3,
     "unemployment": 4.1,
     "fedLow": 3.75,
-    "fedHigh": 4,
+    "fedHigh": 4.0,
     "month": "2026-10",
     "cpiYoY": null,
     "unemploymentMonth": "2026-10",
@@ -2170,22 +2170,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA",
@@ -2206,54 +2206,54 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC NVDA",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC MSFT",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC AAPL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     }
   ],
-  "checkedAt": "2026-11-29T21:28:15Z",
-  "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+  "checkedAt": "2026-11-29T21:31:59Z",
+  "lastSuccessfulAt": "2026-11-29T21:31:59Z"
 }

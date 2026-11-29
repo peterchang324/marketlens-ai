@@ -2073,6 +2073,96 @@
       "zh": "個人所得與支出",
       "source": "BEA",
       "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bea-gdp-2026-12-23",
+      "date": "2026-12-23",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Real GDP, third estimate for 2026 Q3",
+      "zh": "實質 GDP 第三次估計 · 2026 第三季",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bls-job-2027-01-05",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, November 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-01-08",
+      "date": "2027-01-08",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, December 2026",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-01-13",
+      "date": "2027-01-13",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, December 2026",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-01-14",
+      "date": "2027-01-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, December 2026",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-job-2027-02-02",
+      "date": "2027-02-02",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, December 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-02-05",
+      "date": "2027-02-05",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, January 2027",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-02-11",
+      "date": "2027-02-11",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, January 2027",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-02-12",
+      "date": "2027-02-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, January 2027",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
     }
   ],
   "health": [
@@ -2080,22 +2170,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA",
@@ -2116,54 +2206,54 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:28:15Z",
-      "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z",
+      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC NVDA",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC MSFT",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC AAPL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:28:15Z"
+      "checkedAt": "2026-11-29T21:31:59Z"
     }
   ],
-  "checkedAt": "2026-11-29T21:28:15Z",
-  "lastSuccessfulAt": "2026-11-29T21:28:15Z"
+  "checkedAt": "2026-11-29T21:31:59Z",
+  "lastSuccessfulAt": "2026-11-29T21:31:59Z"
 }
