@@ -53,6 +53,13 @@ jobs:
                   raise ValueError('Unexpected paths in the market release')
               for name in paths:
                   Path(name).write_bytes(archive.read(name))
+          path = Path('pipeline/update.py')
+          body = path.read_text(encoding='utf-8')
+          for old, new in [["def fetch(url):\n    agent","def fetch(url):\n    host = urlsplit(url).hostname\n    attempts, wait = (1, 6) if host == \"fred.stlouisfed.org\" else (3, 18)\n    agent"],["if urlsplit(url).hostname == \"data.sec.gov\":","if host == \"data.sec.gov\":"],["for attempt in range(3):","for attempt in range(attempts):"],["opener.open(request, timeout=18)","opener.open(request, timeout=wait)"],["attempt == 2","attempt == attempts-1"]]:
+              if old not in body:
+                  raise ValueError('The reviewed collector layout has changed')
+              body = body.replace(old, new)
+          path.write_text(body, encoding='utf-8')
           PY
       - uses: actions/setup-node@v6
         with:
@@ -74,7 +81,7 @@ jobs:
           case "$TRIGGER_CRON" in
             "7 8 * * 1-5"|"37 12 * * 1-5"|"17 10 * * 0,6") scope=news ;;
           esac
-          python3 pipeline/update.py --scope "$scope"
+          python3 -u pipeline/update.py --scope "$scope"
           python3 pipeline/update.py --check
       - name: Build the verified snapshot
         run: npm run build
@@ -121,6 +128,13 @@ jobs:
                   raise ValueError('Unexpected paths in the market release')
               for name in paths:
                   Path(name).write_bytes(archive.read(name))
+          path = Path('pipeline/update.py')
+          body = path.read_text(encoding='utf-8')
+          for old, new in [["def fetch(url):\n    agent","def fetch(url):\n    host = urlsplit(url).hostname\n    attempts, wait = (1, 6) if host == \"fred.stlouisfed.org\" else (3, 18)\n    agent"],["if urlsplit(url).hostname == \"data.sec.gov\":","if host == \"data.sec.gov\":"],["for attempt in range(3):","for attempt in range(attempts):"],["opener.open(request, timeout=18)","opener.open(request, timeout=wait)"],["attempt == 2","attempt == attempts-1"]]:
+              if old not in body:
+                  raise ValueError('The reviewed collector layout has changed')
+              body = body.replace(old, new)
+          path.write_text(body, encoding='utf-8')
           PY
       - name: Download the verified site
         uses: actions/download-artifact@v4
