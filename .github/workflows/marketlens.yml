@@ -60,6 +60,14 @@ jobs:
                   raise ValueError('The reviewed collector layout has changed')
               body = body.replace(old, new)
           path.write_text(body, encoding='utf-8')
+          test_file = Path('tests/browser.mjs')
+          test = test_file.read_text(encoding='utf-8')
+          start = test.index('const deployed = ')
+          stop = test.index('  const errors=[]', start)
+          test = test[:start] + "const deployed = process.env.MARKETLENS_TEST_URL\nlet base = deployed\nlet browser\nlet server\ntry {\n  if(!deployed) {\n    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ics':'text/calendar; charset=utf-8'}\n    const output=resolve('dist')\n    server=createServer(async (request,response)=>{\n      const pathname=new URL(request.url,'http://localhost').pathname\n      const file=resolve(output,'.'+(pathname==='/'?'/index.html':pathname))\n      if (!file.startsWith(output+'/')) {response.writeHead(404).end();return}\n      try {\n        const body=await readFile(file)\n        response.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)\n      } catch {\n        response.writeHead(404).end('File unavailable')\n      }\n    })\n    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})\n    base='http://127.0.0.1:'+server.address().port+'/'\n  }\n  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})\n  const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true})\n" + test[stop:]
+          test = test.replace("import { tmpdir } from 'node:os'", "import { tmpdir } from 'node:os'\nimport { createServer } from 'node:http'")
+          test = test.replace('  await browser?.close()', '  await browser?.close()\n  server?.close()')
+          test_file.write_text(test, encoding='utf-8')
           PY
       - uses: actions/setup-node@v6
         with:
@@ -135,6 +143,14 @@ jobs:
                   raise ValueError('The reviewed collector layout has changed')
               body = body.replace(old, new)
           path.write_text(body, encoding='utf-8')
+          test_file = Path('tests/browser.mjs')
+          test = test_file.read_text(encoding='utf-8')
+          start = test.index('const deployed = ')
+          stop = test.index('  const errors=[]', start)
+          test = test[:start] + "const deployed = process.env.MARKETLENS_TEST_URL\nlet base = deployed\nlet browser\nlet server\ntry {\n  if(!deployed) {\n    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ics':'text/calendar; charset=utf-8'}\n    const output=resolve('dist')\n    server=createServer(async (request,response)=>{\n      const pathname=new URL(request.url,'http://localhost').pathname\n      const file=resolve(output,'.'+(pathname==='/'?'/index.html':pathname))\n      if (!file.startsWith(output+'/')) {response.writeHead(404).end();return}\n      try {\n        const body=await readFile(file)\n        response.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)\n      } catch {\n        response.writeHead(404).end('File unavailable')\n      }\n    })\n    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})\n    base='http://127.0.0.1:'+server.address().port+'/'\n  }\n  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})\n  const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true})\n" + test[stop:]
+          test = test.replace("import { tmpdir } from 'node:os'", "import { tmpdir } from 'node:os'\nimport { createServer } from 'node:http'")
+          test = test.replace('  await browser?.close()', '  await browser?.close()\n  server?.close()')
+          test_file.write_text(test, encoding='utf-8')
           PY
       - name: Download the verified site
         uses: actions/download-artifact@v4
