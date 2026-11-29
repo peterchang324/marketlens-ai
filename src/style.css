@@ -177,6 +177,15 @@ input,select{border-radius:7px;border:1px solid var(--line);background:var(--bg)
 .driver-detail small{color:var(--muted)}.driver-detail p,.brief-logic p{font-size:13px}
 .brief-upcoming,.marker-list{padding-left:20px;margin:6px 0;color:var(--soft);font-size:13px}
 .export-brief{display:inline-flex;gap:6px;align-items:center;margin-top:9px}
+.market-board{overflow:hidden}
+.market-board .panel-head{align-items:flex-start;gap:12px}
+.market-detail{margin:5px 0 0}
+.market-attribution{margin:6px 14px;text-align:right}
+.market-source{flex-shrink:0;white-space:nowrap}
+.market-frame{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--surface)}
+.quote-frame{height:330px}
+.heatmap-frame{height:clamp(480px,66vh,740px)}
+@media(max-width:650px){.market-board .panel-head{flex-wrap:wrap}.quote-frame{height:300px}.heatmap-frame{height:540px}}
 .period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .period-grid>div{border:1px solid var(--line);padding:9px;border-radius:8px;display:grid;gap:3px}
 .period-grid strong{font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}

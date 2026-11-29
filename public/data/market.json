@@ -114,7 +114,7 @@
     [
       "2025-11-26",
       3.45,
-      4,
+      4.0,
       4.64
     ],
     [
@@ -797,7 +797,7 @@
     ],
     [
       "2026-05-12",
-      4,
+      4.0,
       4.46,
       5.03
     ],
@@ -809,7 +809,7 @@
     ],
     [
       "2026-05-14",
-      4,
+      4.0,
       4.47,
       5.02
     ],
@@ -857,7 +857,7 @@
     ],
     [
       "2026-05-27",
-      4,
+      4.0,
       4.48,
       5.01
     ],
@@ -1314,7 +1314,7 @@
     [
       "2026-09-15",
       4.67,
-      5,
+      5.0,
       5.36
     ],
     [
@@ -1476,13 +1476,13 @@
     [
       "2026-10-23",
       4.69,
-      5,
+      5.0,
       5.33
     ],
     [
       "2026-10-26",
       4.68,
-      5,
+      5.0,
       5.31
     ],
     [
@@ -1623,7 +1623,7 @@
     "coreCpiMoM": 0.3,
     "unemployment": 4.1,
     "fedLow": 3.75,
-    "fedHigh": 4,
+    "fedHigh": 4.0,
     "month": "2026-10",
     "cpiYoY": null,
     "unemploymentMonth": "2026-10",
@@ -1719,17 +1719,17 @@
       "tickers": []
     },
     {
-      "id": "nvda-2027q3",
+      "id": "issuer-nvda-2026-10-25",
       "date": "2026-11-17",
       "kind": "earnings",
-      "en": "NVIDIA reports $115.8 billion in quarterly revenue",
-      "zh": "NVIDIA 季度營收達 1,158 億美元",
-      "factEn": "NVIDIA reported fiscal third-quarter revenue of $115.8 billion. Data Center contributed $107.6 billion. The quarter ended October 25, 2026.",
-      "factZh": "NVIDIA 公布截至 2026 年 10 月 25 日的會計年度第三季營收為 1,158 億美元，資料中心營收為 1,076 億美元。",
-      "logicEn": "Data center sales provide evidence about AI infrastructure demand. A market reaction depends on prior expectations, guidance and valuations.",
-      "logicZh": "資料中心營收是觀察 AI 基礎建設需求的指標之一。股價反應還取決於先前預期、財測與估值。",
+      "en": "NVIDIA quarterly results",
+      "zh": "NVIDIA 公布季度財報",
+      "factEn": "Quarter ended 2026-10-25: revenue USD 115.8 billion and diluted GAAP EPS USD 2.70.",
+      "factZh": "季度截止 2026-10-25。營收 1,158.00 億美元，GAAP（美國一般公認會計原則）稀釋每股盈餘 2.70 美元。",
+      "logicEn": "Compare the issuer's report with prior market expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
       "source": "NVIDIA",
-      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
       "stage": null,
       "tickers": [
         "NVDA"
@@ -1796,6 +1796,23 @@
       "tickers": []
     },
     {
+      "id": "issuer-aapl-2026-09-26",
+      "date": "2026-11-02",
+      "kind": "earnings",
+      "en": "Apple quarterly results",
+      "zh": "Apple 公布季度財報",
+      "factEn": "Quarter ended 2026-09-26: revenue USD 114.5 billion and diluted GAAP EPS USD 2.10.",
+      "factZh": "季度截止 2026-09-26。營收 1,145.00 億美元，GAAP（美國一般公認會計原則）稀釋每股盈餘 2.10 美元。",
+      "logicEn": "Compare the issuer's report with prior market expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "stage": null,
+      "tickers": [
+        "AAPL"
+      ]
+    },
+    {
       "id": "fomc-2026-10",
       "date": "2026-10-28",
       "kind": "fed",
@@ -1810,6 +1827,40 @@
       "stage": "effective",
       "tickers": [],
       "publishedAt": "2026-10-28T18:00:00Z"
+    },
+    {
+      "id": "issuer-msft-2026-09-30",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Microsoft quarterly results",
+      "zh": "Microsoft 公布季度財報",
+      "factEn": "Quarter ended 2026-09-30: revenue USD 92.279 billion and diluted GAAP EPS USD 4.92.",
+      "factZh": "季度截止 2026-09-30。營收 922.79 億美元，GAAP（美國一般公認會計原則）稀釋每股盈餘 4.92 美元。",
+      "logicEn": "Compare the issuer's report with prior market expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+      "stage": null,
+      "tickers": [
+        "MSFT"
+      ]
+    },
+    {
+      "id": "issuer-googl-2026-09-30",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Alphabet quarterly results",
+      "zh": "Alphabet 公布季度財報",
+      "factEn": "Quarter ended 2026-09-30: revenue USD 127.577 billion and diluted GAAP EPS USD 2.12.",
+      "factZh": "季度截止 2026-09-30。營收 1,275.77 億美元，GAAP（美國一般公認會計原則）稀釋每股盈餘 2.12 美元。",
+      "logicEn": "Compare the issuer's report with prior market expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Alphabet",
+      "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Third-Quarter-2026-Results-2026-FCcqxfIfmh/default.aspx",
+      "stage": null,
+      "tickers": [
+        "GOOGL"
+      ]
     },
     {
       "id": "fed-2026-10-07-minutes",
@@ -2570,22 +2621,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "BEA",
@@ -2606,54 +2657,59 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-29T21:31:59Z",
-      "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z",
+      "lastSuccessfulAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "SEC NVDA",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "SEC MSFT",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "SEC AAPL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-29T21:31:59Z"
+      "checkedAt": "2026-11-29T22:07:21Z"
+    },
+    {
+      "source": "Issuer earnings",
+      "status": "snapshot",
+      "date": "2026-11-17"
     }
   ],
-  "checkedAt": "2026-11-29T21:31:59Z",
-  "lastSuccessfulAt": "2026-11-29T21:31:59Z"
+  "checkedAt": "2026-11-29T22:07:21Z",
+  "lastSuccessfulAt": "2026-11-29T22:07:21Z"
 }

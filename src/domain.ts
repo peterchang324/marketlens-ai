@@ -3,7 +3,7 @@ export type YieldRow = [date: string, y2: number|null, y10: number|null, y30: nu
 export type Kind = 'macro'|'fed'|'rates'|'trade'|'inflation'|'earnings'|'tech'
 export type Event = { id:string; date:string; kind:Kind; en:string; zh:string; factEn:string; factZh:string;
   logicEn:string; logicZh:string; source:string; url:string; stage:string|null; tickers:string[]; publishedAt?:string; financials?:{periodEnd:string; revenueUsd:number; dilutedEpsUsd:number} }
-export type Entry = { id:string; date:string; time:string; kind:Kind; en:string; zh:string; source:string; url:string; verification?:'feed' }
+export type Entry = { id:string; date:string; time:string; kind:Kind; en:string; zh:string; source:string; url:string; verification?:'feed'|'fred' }
 export type FeedHealth = {source:string; status:'ok'|'snapshot'|'stale'|'unavailable'|'rate_limited'; date:string; checkedAt?:string; lastSuccessfulAt?:string}
 export type Dataset = {schema:1; asOf:string; snapshot:boolean; checkedAt?:string; lastSuccessfulAt?:string; treasury:YieldRow[]; events:Event[]; calendar:Entry[];
   metrics:{cpiMoM:number|null; coreCpiMoM:number|null; unemployment:number|null; fedLow:number|null; fedHigh:number|null;
@@ -84,10 +84,14 @@ export function releaseInstant(entry:Pick<Entry,'date'|'time'>) {
   const first=new Date(wall.getTime()-offset(wall)*60000)
   return new Date(wall.getTime()-offset(first)*60000)
 }
-export function ics(entry:Entry,lang:Lang='en') {
+export function calendarFile(entry:Entry,lang:Lang) {
+  const name=entry.id.endsWith(entry.date)?entry.id:entry.id+'-'+entry.date
+  return 'calendar/'+lang+'/'+name+'.ics'
+}
+export function ics(entry:Entry,lang:Lang='en',generated=new Date()) {
   const escaped=(s:string)=>s.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;').replace(/\r\n|\r|\n/g,'\\n')
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MarketLens AI//Calendar//EN','BEGIN:VEVENT',
-    'UID:'+entry.id+'-'+entry.date+'@marketlens.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+    'UID:'+entry.id+'-'+entry.date+'@marketlens.local','DTSTAMP:'+generated.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
     'DTSTART:'+releaseInstant(entry).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
     'SUMMARY:'+escaped(entry[lang]),'URL:'+entry.url,'END:VEVENT','END:VCALENDAR','']
   const encoder=new TextEncoder()

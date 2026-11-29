@@ -18,6 +18,7 @@ MarketLens AI is a bilingual research dashboard for U.S. financial markets and m
 - Upcoming events in Eastern, Central, Taipei or UTC time, with countdowns, date filters and per-event calendar export.
 - Traditional Chinese and English, light/dark/system themes, and a browser-local watchlist.
 - A source registry, data-health view, five educational explainers and official links to equities, volatility, sectors, foreign exchange and commodities.
+- [S&P 500 and stock heatmap](https://peterchang324.github.io/marketlens-ai/#sectors) embeds the SPY ETF chart and the sector-grouped S&P 500 component heatmap. A link opens the SPX index quote at TradingView. Free embedded quotes can be delayed.
 
 The historical starter snapshot is dated November 27, 2026. The dashboard separates observation dates, release dates and feed check times. Data status reports the stored coverage and last recorded check or success per feed.
 
@@ -67,7 +68,7 @@ To fetch current source data, run `python3 pipeline/update.py` with internet acc
 
 ## Coverage limits
 
-Equity and sector prices stay at their official providers. Market sentiment, equity rebound attribution, consensus expectations and market-implied policy odds need additional licensed or verified inputs. The daily briefing uses deterministic rules. See [methodology](docs/methodology.md) for coverage.
+The market page displays provider widgets. The stored research dataset uses public official sources and verified issuer releases. Market sentiment, equity rebound attribution, consensus expectations and market-implied policy odds need additional licensed or verified inputs. The daily briefing uses deterministic rules. See [methodology](docs/methodology.md) for coverage.
 
 
 ### Launch acceptance
@@ -77,5 +78,5 @@ Equity and sector prices stay at their official providers. Market sentiment, equ
 | Automated checks | Seven browser widths from 320 to 1920 px, chart-date alignment, custom-period counts, chart marker keyboard interaction, Markdown download, watchlist persistence and calendar zones. Unit checks cover calculations, time zones, release parsing and source-specific fallback. |
 | Data status | The dashboard shows actual provider attempts and successes. A correction audit trail and full error history are still open. |
 | Scheduled operation | Eastern Time schedules and manual scopes are configured. Check the Actions history for observed run origins and provider responses. |
-| Pending data rights or inputs | In-site equity and sector quotes, heatmaps, equity price-move or rebound attribution, breadth and sentiment measures, earnings consensus comparisons and rate-implied probabilities. |
+| Pending data rights or inputs | Guaranteed real-time equities data, stored price series for equity move attribution, breadth and sentiment measures, earnings consensus comparisons and rate-implied probabilities. |
 | Pending implementation | Gemini, live AI Q&A, daily-brief PDF, PWA offline mode, systematic news clustering and a formal accessibility audit. |

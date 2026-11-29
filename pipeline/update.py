@@ -24,11 +24,14 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public/data/market.json"
+ISSUER_REPORTS = Path(__file__).with_name("issuer_reports.json")
 TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
 BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 FED = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 BLS_ICS = "https://www.bls.gov/schedule/news_release/bls.ics"
 BLS_CALENDAR = "https://www.bls.gov/schedule/{year}/{month:02}_sched_list.htm"
+FRED_CALENDAR = "https://fred.stlouisfed.org/releases/calendar"
+FRED_RELEASES = (10, 50, 46, 192)
 BLS_EVENTS = (
     ("Consumer Price Index", "消費者物價指數", "inflation"),
     ("Employment Situation", "美國就業報告", "macro"),
@@ -36,7 +39,7 @@ BLS_EVENTS = (
     ("Job Openings and Labor Turnover", "JOLTS 職缺報告", "macro"),
 )
 FR = "https://www.federalregister.gov/api/v1/documents.json"
-HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov"}
+HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov", "fred.stlouisfed.org"}
 OBSERVATIONS = {"cpi": "CUSR0000SA0", "core": "CUSR0000SA0L1E", "unadjusted": "CUUR0000SA0", "core_unadjusted": "CUUR0000SA0L1E", "unemployment": "LNS14000000"}
 MAX_BODY = 5_000_000
 
@@ -56,22 +59,24 @@ class RestrictedRedirect(HTTPRedirectHandler):
 
 
 def fetch(url):
+    host = urlsplit(url).hostname
+    attempts, wait = (1, 6) if host == "fred.stlouisfed.org" else (3, 18)
     agent = "MarketLens AI public research dashboard/1.0"
-    if urlsplit(url).hostname == "data.sec.gov":
+    if host == "data.sec.gov":
         agent += " https://github.com/peterchang324/marketlens-ai/issues"
     request = Request(check_url(url, HOSTS), headers={"User-Agent": agent})
     opener = build_opener(RestrictedRedirect())
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
-            with opener.open(request, timeout=18) as response:
+            with opener.open(request, timeout=wait) as response:
                 data = response.read(MAX_BODY + 1)
         except HTTPError as exc:
-            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == attempts-1:
                 raise
             retry_after = exc.headers.get("Retry-After", "")
             time.sleep(min(12, int(retry_after)) if retry_after.isdecimal() else 2 ** attempt)
         except (URLError, TimeoutError):
-            if attempt == 2:
+            if attempt == attempts-1:
                 raise
             time.sleep(2 ** attempt)
         else:
@@ -303,6 +308,47 @@ def parse_bls_schedule(raw, month, url):
     return items
 
 
+def parse_fred_schedule(raw, title, url, today, until):
+    table = ReleaseRows()
+    html = raw.decode("utf-8")
+    if "US Central Time" not in html:
+        raise ValueError("FRED calendar timezone is missing")
+    table.feed(html)
+    current_day = None
+    items = []
+    for row, _ in table.rows:
+        date_row = re.match(r"^[A-Za-z]+ ([A-Za-z]+ \d{1,2}, \d{4})(?:\s|$)", row)
+        if date_row:
+            current_day = datetime.strptime(date_row[1], "%B %d, %Y").date()
+            continue
+        clock = re.match(r"^(\d{1,2}:\d{2} [ap]m) "+re.escape(title)+r"\b", row, re.I)
+        if not clock or current_day is None or not today <= current_day <= until:
+            continue
+        central = datetime.combine(current_day, datetime.strptime(clock[1], "%I:%M %p").time(), ZoneInfo("America/Chicago"))
+        entry = bls_entry(title, central.astimezone(ZoneInfo("America/New_York")), url)
+        if entry:
+            entry["verification"] = "fred"
+            items.append(entry)
+    return items
+
+
+def fred_calendar(today, get):
+    until = today + timedelta(days=180)
+    items = []
+    for year in range(today.year, until.year+1):
+        for rid, (title, _, _) in zip(FRED_RELEASES, BLS_EVENTS):
+            url = FRED_CALENDAR + "?" + urlencode({"rid": rid, "y": year})
+            try:
+                items.extend(parse_fred_schedule(get(url), title, url, today, until))
+            except HTTPError:
+                continue
+            except (URLError, TimeoutError):
+                return items
+            except (OSError, ValueError):
+                continue
+    return items
+
+
 def calendar_update(data, today, get):
     download_error = None
     try:
@@ -326,10 +372,15 @@ def calendar_update(data, today, get):
                 items.extend(item for item in releases if item["date"] >= today.isoformat())
             month = (month+timedelta(days=32)).replace(day=1)
     if not items:
+        items = fred_calendar(today, get)
+    if not items:
         if download_error is not None:
             raise download_error
         raise ValueError("no matching upcoming BLS release")
-    retained = [e for e in data["calendar"] if e["source"] != "BLS" or e["date"][:7] not in covered]
+    fetched_days = {(entry["date"], entry["zh"]) for entry in items}
+    aliases = {"CPI 消費者物價指數": "消費者物價指數", "PPI 生產者物價指數": "生產者物價指數"}
+    retained = [e for e in data["calendar"] if e["source"] != "BLS" or (
+        e["date"][:7] not in covered and (e["date"], aliases.get(e["zh"], e["zh"])) not in fetched_days)]
     by_id = {e["id"]: e for e in retained+items}
     data["calendar"] = sorted(by_id.values(), key=lambda e:(e["date"], e["time"]))
     return max(item["date"] for item in items), True
@@ -400,6 +451,33 @@ def sec_update(symbol):
     return collect
 
 
+def add_reviewed_earnings(data, today):
+    reports = json.loads(ISSUER_REPORTS.read_text(encoding="utf-8"))
+    release_dates = []
+    for symbol, report in reports.items():
+        stamp, period = date.fromisoformat(report["published"]), date.fromisoformat(report["periodEnd"])
+        if not period <= stamp <= today or (today-stamp).days > 125:
+            continue
+        if any(e.get("financials", {}).get("periodEnd", "") >= report["periodEnd"]
+               and symbol in e["tickers"] for e in data["events"]):
+            continue
+        name, revenue, eps = report["issuer"], report["revenueBillions"], report["dilutedEps"]
+        event = dict(
+            id=f"issuer-{symbol.lower()}-{period.isoformat()}", date=stamp.isoformat(), kind="earnings",
+            en=f"{name} quarterly results", zh=f"{name} 公布季度財報",
+            factEn=f"Quarter ended {period}: revenue USD {revenue} billion and diluted GAAP EPS USD {eps:.2f}.",
+            factZh=f"季度截止 {period}。營收 {float(revenue)*10:,.2f} 億美元，GAAP（美國一般公認會計原則）稀釋每股盈餘 {eps:.2f} 美元。",
+            logicEn="Compare the issuer's report with prior market expectations before interpreting market reactions.",
+            logicZh="解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+            source=name, url=report["url"], stage=None, tickers=[symbol],
+        )
+        data["events"] = [e for e in data["events"] if not (
+            symbol in e["tickers"] and e["date"] == stamp.isoformat() and e["source"] == name)]
+        merge_events(data, [event], today, refresh=True)
+        release_dates.append(stamp.isoformat())
+    return max(release_dates, default=None)
+
+
 SOURCES = (("U.S. Treasury", treasury_update), ("BLS", bls_update), ("Federal Reserve", fed_update),
            ("Federal Register", trade_update), ("BLS Calendar", calendar_update),
            ("BEA GDP", bea_update("GDP")), ("BEA PCE", bea_update("PCE")),
@@ -411,7 +489,8 @@ POLICY_STAGES = {None, "rumor", "proposed", "announced", "scheduled", "effective
                  "suspended", "exempted", "withdrawn", "under_litigation", "undetermined"}
 HEALTH_STATES = {"ok", "snapshot", "stale", "unavailable", "rate_limited"}
 PUBLIC_SOURCE_HOSTS = HOSTS | {"bea.gov", "www.bea.gov", "www.ustr.gov", "ustr.gov",
-                              "nvidianews.nvidia.com", "www.sec.gov", "data.sec.gov"}
+                              "nvidianews.nvidia.com", "www.sec.gov", "data.sec.gov",
+                              "www.apple.com", "www.microsoft.com", "abc.xyz"}
 
 
 def require_text(value, path):
@@ -501,8 +580,10 @@ def validate_entries(entries, kind, as_of):
             value = row.get("time")
             if not isinstance(value, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value):
                 raise ValueError("invalid Eastern release time")
-            if row.get("verification") not in (None, "feed"):
+            if row.get("verification") not in (None, "feed", "fred"):
                 raise ValueError("invalid calendar verification method")
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", row["id"]):
+                raise ValueError("invalid calendar release ID")
             continue
         if row["date"] > as_of:
             raise ValueError("future event")
@@ -621,6 +702,12 @@ def update(seed, today, get=fetch, scope="full", now=None):
             successful += 1
             health[source] = current
             print(source + " verified through " + stamp)
+    if scope == "full" and successful:
+        latest_issuer_date = add_reviewed_earnings(result, today)
+        if latest_issuer_date:
+            result["asOf"] = max(result["asOf"], latest_issuer_date)
+            health["Issuer earnings"] = {"source": "Issuer earnings", "status": "snapshot", "date": latest_issuer_date}
+            print("Reviewed issuer earnings available through " + latest_issuer_date)
     result["health"] = list(health.values())
     if SCOPES[scope]:
         result["checkedAt"] = checked_at

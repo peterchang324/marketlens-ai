@@ -8,8 +8,9 @@ import {
   Star, Sun, TrendingUp, X, Zap
 } from 'lucide-react'
 import { Chart } from './Chart'
+import { MarketBoard } from './MarketBoard'
 import { DailyBrief, PeriodAnalysis } from './Research'
-import { bp, dateInZone, day, eventsIn, exchangeDate, ics, indexLinks, labels, nyseURL, phrase, releaseInstant, safeURL, session, shift, sign, treasuryURL } from './domain'
+import { bp, calendarFile, dateInZone, day, eventsIn, exchangeDate, indexLinks, labels, nyseURL, phrase, releaseInstant, safeURL, session, shift, sign, treasuryURL } from './domain'
 import type { Dataset, Entry, Event, Kind, Lang } from './domain'
 import './style.css'
 
@@ -25,7 +26,7 @@ const navigation = [
   {id:'trade',zh:'關稅與貿易',en:'Tariffs & trade',icon:Globe2},
   {id:'earnings',zh:'企業財報',en:'Earnings',icon:FileText},
   {id:'tech',zh:'AI 與科技',en:'AI & technology',icon:Cpu},
-  {id:'sectors',zh:'產業表現',en:'Sectors',icon:BarChart3},
+  {id:'sectors',zh:'S&P 500 與熱力圖',en:'S&P 500 & heatmap',icon:BarChart3},
   {id:'watchlist',zh:'自選觀察清單',en:'Watchlist',icon:Star},
   {id:'academy',zh:'經濟知識',en:'Economics academy',icon:BookOpen},
   {id:'sources',zh:'來源與分析方法',en:'Sources & methodology',icon:ShieldCheck},
@@ -82,7 +83,7 @@ function SessionBadge({lang,state}:{lang:Lang;state:string}){
   return <a className={'session '+state} href={nyseURL} target="_blank" rel="noreferrer"><i/>{state==='unknown'?phrase(lang,'交易狀態未知','Session unknown'):state==='open'?phrase(lang,'美股開盤','NYSE open'):phrase(lang,'美股休市','NYSE closed')}</a>
 }
 function RangeFilter({data,lang,page,search,today}:{data:Dataset;lang:Lang;page:Page;search:string;today:string}){
-  const [range,setRange]=useState(search?'all':'30')
+  const [range,setRange]=useState(search?'all':page==='earnings'?'90':'30')
   const [from,setFrom]=useState(shift(today,-29))
   const [to,setTo]=useState(today)
   const [kind,setKind]=useState<Kind|'all'>('all')
@@ -122,7 +123,7 @@ function RangeFilter({data,lang,page,search,today}:{data:Dataset;lang:Lang;page:
   </>
 }
 function EventItem({event,lang}:{event:Event;lang:Lang}){
-  const official=event.source!=='NVIDIA'&&event.source!=='SEC EDGAR'
+  const official=event.kind!=='earnings'
   return <details className="event">
     <summary><span className="event-date">{day(event.date,lang)}</span><span className="event-title"><span className={'tag '+event.kind}>{L(lang,labels[event.kind])}</span><strong>{event[lang]}</strong></span><ChevronDown size={17} aria-hidden="true"/></summary>
     <div className="event-body">
@@ -145,18 +146,13 @@ function Calendar({data,lang,zone,short=false,now}:{data:Dataset;lang:Lang;zone:
   const next=future[0]
   const until=next?Math.max(0,Math.floor((releaseInstant(next).getTime()-now.getTime())/60000)):null
   const nextEta=until==null?'':phrase(lang,`${Math.floor(until/1440)} 天 ${Math.floor(until%1440/60)} 小時 ${until%60} 分`,`${Math.floor(until/1440)}d ${Math.floor(until%1440/60)}h ${until%60}m`)
-  const download=(entry:Entry)=>{
-    const url=URL.createObjectURL(new Blob([ics(entry,lang)],{type:'text/calendar;charset=utf-8'}))
-    const anchor=document.createElement('a');anchor.href=url;anchor.download=entry.id+'-'+entry.date+'.ics';anchor.click()
-    window.setTimeout(()=>URL.revokeObjectURL(url),1000)
-  }
   return <section className="panel calendar-panel"><PanelHeading title={phrase(lang,'接下來關注','On the calendar')} subtitle={phrase(lang,'經濟日曆','ECONOMIC CALENDAR')}><span className="small-label">{zoneName[zone]}</span></PanelHeading>
     {!short&&<div className="filters"><div className="segmented" aria-label={phrase(lang,'日曆期間','Calendar period')}>{[0,7,14,30].map(days=><button key={days} aria-pressed={daysAhead===days} onClick={()=>setDaysAhead(days)}>{days?days+phrase(lang,'天','D'):phrase(lang,'全部','All')}</button>)}</div></div>}
     {!short&&next&&<p className="calendar-next muted">{phrase(lang,'下個已排定公告','Next scheduled release')} · {next[lang]} · {nextEta}</p>}
-    <div className="calendar-list">{shown.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);return <div className="calendar-row" key={e.id}>
+    <div className="calendar-list">{shown.slice(0,short?3:undefined).map(e=>{const when=localDayTime(e,zone,lang);const method=e.verification==='fred'?'FRED':e.verification==='feed'&&blsCalendarFetched?'':phrase(lang,'已核對快照','Verified snapshot');return <div className="calendar-row" key={e.id}>
       <div className="date-block"><strong>{when.date.slice(8)}</strong><span>{new Intl.DateTimeFormat(en(lang)?'en-US':'zh-TW',{month:'short',timeZone:'UTC'}).format(new Date(when.date+'T12:00:00Z'))}</span></div>
-      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&(!blsCalendarFetched||e.verification!=='feed')&&<> <span>·</span> {phrase(lang,'已核對快照','Verified snapshot')}</>}</small></div>
-      {!short&&<button className="icon-button" aria-label={phrase(lang,'下載行事曆','Download calendar file')+' '+e[lang]} onClick={()=>download(e)}><Download size={16}/></button>}
+      <div><External url={e.url}>{e[lang]}</External><small>{when.stamp} {zoneName[zone]} <span>·</span> {e.source}{e.source==='BLS'&&method&&<> <span>·</span> {method}</>}</small></div>
+      {!short&&<a className="icon-button" aria-label={phrase(lang,'下載行事曆','Download calendar file')+' '+e[lang]} href={import.meta.env.BASE_URL+calendarFile(e,lang)} download><Download size={16}/></a>}
     </div>})}{!shown.length&&<p className="empty">{phrase(lang,'此範圍無已核對的未來公告。','No verified upcoming releases in this range.')}</p>}
     {!short&&!blsCalendarFetched&&future.some(entry=>entry.source==='BLS')&&<p className="small-note">{phrase(lang,'BLS 自動日曆更新目前不可用。上列 BLS 日期來自已核對的時程快照，點開事件可查看官方最新安排。','The BLS calendar feed is currently unavailable. Listed BLS releases use a verified schedule snapshot. Open an event for the official schedule.')}</p>}</div>
     {short&&<a className="text-link calendar-link" href="#calendar">{phrase(lang,'查看完整日曆','View full calendar')} <ArrowRight size={15}/></a>}
@@ -336,7 +332,7 @@ function App(){
           {page==='calendar'&&<Calendar data={data} lang={lang} zone={zone} now={now}/>}
           {page==='watchlist'&&<Watchlist data={data} lang={lang}/>}
           {page==='academy'&&<div className="academy">{academy.map(a=><section className="panel padded" key={a[0]}><div className="icon-tile"><BookOpen size={18}/></div><h2>{en(lang)?a[1]:a[0]}</h2><p>{en(lang)?a[3]:a[2]}</p></section>)}</div>}
-          {page==='sectors'&&<section className="panel padded"><h2>{translate('產業即時報價','Sector quotes')}</h2><p className="muted">{translate('本站目前沒有可公開轉載的產業行情。','Publicly redistributable sector pricing is unavailable in this dataset.')}</p><External url="https://www.spglobal.com/spdji/en/index-family/equity/us-equity/sp-sectors/">{translate('前往 S&P 產業指數','Open the S&P sector indexes')}</External></section>}
+          {page==='sectors'&&<MarketBoard lang={lang} theme={theme==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):theme}/>}
           {page==='sources'&&<><section className="panel padded"><h2>{translate('分析方法','Methodology')}</h2><p>{translate('公債利差以同一觀察日的 10 年期減 2 年期，1 個百分點等於 100 個基點。每日變動以相鄰兩筆官方觀察比較。事件以原始公告日期排列。','The Treasury curve spread subtracts the 2-year yield from the 10-year yield on the same observation date. One percentage point equals 100 basis points. Daily changes use consecutive official observations. Events use original publication dates.')}</p><p>{translate('公告與公司財報可用來確認具體事件。經濟傳導是條件式推論，市場漲跌的因果需要獨立證據。','Original releases and filings establish events. Economic mechanisms are conditional interpretations. Market causality requires separate evidence.')}</p><External url={treasuryURL}>U.S. Treasury</External> <External url="https://www.bls.gov/bls/api_features.htm">BLS</External> <External url="https://www.federalreserve.gov/feeds/feeds.htm">Federal Reserve</External> <External url="https://www.bea.gov/news/schedule">BEA</External> <External url="https://ustr.gov/">USTR</External></section><IndexLinks lang={lang} full/></>}
           {page==='status'&&<StatusPanel data={data} lang={lang} zone={zone}/>}
           {page==='settings'&&<section className="panel padded"><h2>{translate('顯示偏好','Display preferences')}</h2>{focusSetting}</section>}

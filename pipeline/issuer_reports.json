@@ -1,0 +1,34 @@
+{
+  "NVDA": {
+    "issuer": "NVIDIA",
+    "published": "2026-11-17",
+    "periodEnd": "2026-10-25",
+    "revenueBillions": "115.8",
+    "dilutedEps": 2.70,
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  "MSFT": {
+    "issuer": "Microsoft",
+    "published": "2026-10-28",
+    "periodEnd": "2026-09-30",
+    "revenueBillions": "92.279",
+    "dilutedEps": 4.92,
+    "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+  },
+  "AAPL": {
+    "issuer": "Apple",
+    "published": "2026-11-02",
+    "periodEnd": "2026-09-26",
+    "revenueBillions": "114.5",
+    "dilutedEps": 2.10,
+    "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+  },
+  "GOOGL": {
+    "issuer": "Alphabet",
+    "published": "2026-10-28",
+    "periodEnd": "2026-09-30",
+    "revenueBillions": "127.577",
+    "dilutedEps": 2.12,
+    "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Third-Quarter-2026-Results-2026-FCcqxfIfmh/default.aspx"
+  }
+}

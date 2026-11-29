@@ -105,6 +105,31 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual((release["url"],release["verification"],release["time"]),(december,"feed","08:30"))
         self.assertIn(later,self.seed["calendar"])
 
+    def test_fred_calendar_fallback_uses_central_time_and_deduplicates(self):
+        from urllib.error import HTTPError
+
+        today = date(2026, 11, 29)
+        markup = b'<table><tr><td>Thursday December 10, 2026</td></tr><tr><td>7:30 am</td><td><a href="/release?rid=10">Consumer Price Index</a></td></tr></table><p>All times are US Central Time.</p>'
+
+        def fetch(url):
+            if url == update.FRED_CALENDAR+"?rid=10&y=2026":
+                return markup
+            raise HTTPError(url,403,"Forbidden",None,None)
+
+        self.assertEqual(update.calendar_update(self.seed,today,fetch),("2026-12-10",True))
+        releases=[e for e in self.seed["calendar"] if e["date"]=="2026-12-10" and "Price Index" in e["en"]]
+        self.assertEqual([(e["time"],e["verification"]) for e in releases],[("08:30","fred")])
+
+    def test_reviewed_company_releases_stay_distinct_from_sec_filing_data(self):
+        today = date(2026, 11, 29)
+        self.assertEqual(update.add_reviewed_earnings(self.seed,today),"2026-11-17")
+        reports = [e for e in self.seed["events"] if e["id"].startswith("issuer-")]
+        self.assertEqual({e["tickers"][0] for e in reports},{"NVDA","AAPL","MSFT","GOOGL"})
+        self.assertNotIn("financials", reports[0])
+        update.add_reviewed_earnings(self.seed,today)
+        self.assertEqual(len([e for e in self.seed["events"] if e["id"].startswith("issuer-")]),4)
+        update.validate(self.seed)
+
     def test_bea_uses_price_index_and_keeps_the_reference_period(self):
         from pipeline.official_releases import bea_release, bea_gdp, bea_pce
         today = date(2026, 11, 28)

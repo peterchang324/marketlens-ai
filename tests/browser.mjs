@@ -1,26 +1,34 @@
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
+import { createServer } from 'node:http'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 
 const deployed = process.env.MARKETLENS_TEST_URL
-const base = deployed || 'https://marketlens-preview.test/'
+let base = deployed
 let browser
+let server
 try {
-  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})
-  const page=await browser.newPage({viewport:{width:1440,height:1000}})
   if(!deployed) {
-    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'}
+    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ics':'text/calendar; charset=utf-8'}
     const output=resolve('dist')
-    await page.route(base+'**', async route=>{
-      const pathname=new URL(route.request().url()).pathname
+    server=createServer(async (request,response)=>{
+      const pathname=new URL(request.url,'http://localhost').pathname
       const file=resolve(output,'.'+(pathname==='/'?'/index.html':pathname))
-      if (!file.startsWith(output+'/')) { await route.abort(); return }
-      try { await route.fulfill({contentType:types[extname(file)]||'application/octet-stream',body:await readFile(file)}) }
-      catch { await route.fulfill({status:404,body:'File unavailable'}) }
+      if (!file.startsWith(output+'/')) {response.writeHead(404).end();return}
+      try {
+        const body=await readFile(file)
+        response.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)
+      } catch {
+        response.writeHead(404).end('File unavailable')
+      }
     })
+    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})
+    base='http://127.0.0.1:'+server.address().port+'/'
   }
+  browser=await chromium.launch({executablePath:process.env.MARKETLENS_CHROME||undefined})
+  const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   const dataResponse=page.waitForResponse(response=>new URL(response.url()).pathname.endsWith('/data/market.json')&&response.ok())
@@ -130,8 +138,43 @@ try {
   await page.getByLabel('日曆時區').selectOption('Asia/Taipei')
   await page.locator('.mobile-nav a[href="#calendar"]').click()
   await page.getByText('Taipei',{exact:true}).waitFor()
+  const calendarLink=page.getByRole('link',{name:/^下載行事曆/}).first()
+  if(await calendarLink.count()){
+    const path=await calendarLink.getAttribute('href')
+    assert.match(path,/calendar\/zh\/.*\.ics$/)
+    const [calendar]=await Promise.all([page.waitForEvent('download',{timeout:10000}),calendarLink.click()])
+    const content=await readFile(await calendar.path(),'utf8')
+    assert.match(calendar.suggestedFilename(),/\.ics$/)
+    assert.match(content,/BEGIN:VCALENDAR\r\n/)
+    assert.match(content,/DTSTART:\d{8}T\d{6}Z\r\n/)
+    assert.match(content,/SUMMARY:.*[\u3400-\u9fff]/u)
+    console.log('Downloaded calendar verified: '+calendar.suggestedFilename())
+  }
+  await page.setViewportSize({width:1440,height:1000})
+  await page.locator('.sidebar a[href="#sectors"]').click()
+  await page.getByRole('heading',{name:/SPY 行情/}).waitFor()
+  await page.getByRole('heading',{name:'S&P 500 成分股熱力圖'}).waitFor()
+  const quote=page.frameLocator('.quote-frame')
+  const heatmap=page.frameLocator('.heatmap-frame')
+  for(const [selector,widget] of [['.quote-frame','symbol-overview'],['.heatmap-frame','stock-heatmap']]){
+    const src=new URL(await page.locator(selector).getAttribute('src'))
+    assert.equal(src.origin,'https://www.tradingview-widget.com')
+    assert.equal(src.pathname,'/embed-widget/'+widget+'/')
+  }
+  await Promise.all([
+    quote.getByText('USD',{exact:true}).first().waitFor({timeout:12000}).catch(()=>{}),
+    heatmap.getByText('NVDA',{exact:true}).first().waitFor({timeout:12000}).catch(()=>{}),
+  ])
+  for(const [name,frame] of [['quote',quote],['heatmap',heatmap]]){
+    const label=await frame.locator('body').innerText({timeout:3000}).catch(()=>'')
+    console.log(`TradingView ${name}: ${label.replace(/\s+/g,' ').slice(0,330)||'provider did not render'}`)
+  }
+  await page.screenshot({path:join(dir,'market-heatmap.png'),animations:'disabled',fullPage:true})
+  await page.setViewportSize({width:390,height:844})
+  await noOverflow()
   assert.deepEqual(errors,[])
   console.log('Browser workflows passed at 1920, 1440, 1024, 768, 430, 390 and 320 px. Screenshots: '+dir)
 } finally {
   await browser?.close()
+  server?.close()
 }
