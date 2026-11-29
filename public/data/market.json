@@ -114,7 +114,7 @@
     [
       "2025-11-26",
       3.45,
-      4.0,
+      4,
       4.64
     ],
     [
@@ -797,7 +797,7 @@
     ],
     [
       "2026-05-12",
-      4.0,
+      4,
       4.46,
       5.03
     ],
@@ -809,7 +809,7 @@
     ],
     [
       "2026-05-14",
-      4.0,
+      4,
       4.47,
       5.02
     ],
@@ -857,7 +857,7 @@
     ],
     [
       "2026-05-27",
-      4.0,
+      4,
       4.48,
       5.01
     ],
@@ -1314,7 +1314,7 @@
     [
       "2026-09-15",
       4.67,
-      5.0,
+      5,
       5.36
     ],
     [
@@ -1476,13 +1476,13 @@
     [
       "2026-10-23",
       4.69,
-      5.0,
+      5,
       5.33
     ],
     [
       "2026-10-26",
       4.68,
-      5.0,
+      5,
       5.31
     ],
     [
@@ -1623,7 +1623,7 @@
     "coreCpiMoM": 0.3,
     "unemployment": 4.1,
     "fedLow": 3.75,
-    "fedHigh": 4.0,
+    "fedHigh": 4,
     "month": "2026-10",
     "cpiYoY": null,
     "unemploymentMonth": "2026-10",
@@ -2073,6 +2073,96 @@
       "zh": "個人所得與支出",
       "source": "BEA",
       "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bea-gdp-2026-12-23",
+      "date": "2026-12-23",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Real GDP, third estimate for 2026 Q3",
+      "zh": "實質 GDP 第三次估計 · 2026 第三季",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bls-job-2027-01-05",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, November 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-01-08",
+      "date": "2027-01-08",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, December 2026",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-01-13",
+      "date": "2027-01-13",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, December 2026",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-01-14",
+      "date": "2027-01-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, December 2026",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-job-2027-02-02",
+      "date": "2027-02-02",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, December 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-02-05",
+      "date": "2027-02-05",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, January 2027",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-02-11",
+      "date": "2027-02-11",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, January 2027",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-02-12",
+      "date": "2027-02-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, January 2027",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
     }
   ],
   "health": [
