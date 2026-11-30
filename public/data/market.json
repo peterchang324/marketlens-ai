@@ -1,14 +1,8 @@
 {
   "schema": 1,
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "snapshot": false,
   "treasury": [
-    [
-      "2025-10-30",
-      3.61,
-      4.11,
-      4.65
-    ],
     [
       "2025-10-31",
       3.6,
@@ -1643,6 +1637,21 @@
   },
   "events": [
     {
+      "id": "fr-2026-24231",
+      "date": "2026-11-30",
+      "kind": "trade",
+      "en": "Request for Comments Concerning Proposed Modification of Section 301 Action on Brazil's Acts, Policies, and Practices Related to Digital Trade and Electronic Payment Services; Unfair, Preferential Tariffs; Anti-Corruption Enforcement; Intellectual Property Protection; E",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24231",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
       "id": "section301-capacity",
       "date": "2026-11-25",
       "kind": "trade",
@@ -2749,22 +2758,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "BEA",
@@ -2784,87 +2793,87 @@
     {
       "source": "Federal Register",
       "status": "ok",
-      "date": "2026-11-18",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "date": "2026-11-30",
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "SEC NVDA",
       "status": "ok",
       "date": "2026-08-26",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "SEC MSFT",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "SEC AAPL",
       "status": "ok",
       "date": "2026-07-31",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "ok",
       "date": "2026-10-29",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-11-30T03:30:36Z",
-      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+      "checkedAt": "2026-11-30T20:19:00Z",
+      "lastSuccessfulAt": "2026-11-30T20:19:00Z"
     }
   ],
-  "checkedAt": "2026-11-30T03:30:36Z",
-  "lastSuccessfulAt": "2026-11-30T03:30:36Z"
+  "checkedAt": "2026-11-30T20:19:00Z",
+  "lastSuccessfulAt": "2026-11-30T20:19:00Z"
 }
