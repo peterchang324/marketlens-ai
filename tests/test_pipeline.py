@@ -130,6 +130,63 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len([e for e in self.seed["events"] if e["id"].startswith("issuer-")]),4)
         update.validate(self.seed)
 
+    def test_issuer_report_updates_when_sec_returns_forbidden(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from pipeline.issuer_releases import RELEASE_INDEXES
+
+        symbol = "NVDA"
+        index = RELEASE_INDEXES[symbol]
+        path = "/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2028"
+        official = "https://nvidianews.nvidia.com" + path
+        today = date(2027, 5, 30)
+
+        def get(url):
+            if url == index:
+                return f'<a href="https://example.com{path}">Unofficial</a><a href="{path}">Results</a>'.encode()
+            if url == official:
+                return b'<h1>NVIDIA Announces Financial Results for First Quarter Fiscal 2028</h1><time>May 26, 2027</time><p>NVIDIA today reported revenue for the first quarter ended April 25, 2027, of $120.4 billion. GAAP and non-GAAP earnings per diluted share were $2.83 and $2.81, respectively.</p>'
+            raise HTTPError(url, 403, "Forbidden", None, None)
+
+        collectors = (("SEC NVDA", update.sec_update(symbol)), ("NVDA investor relations", update.issuer_update(symbol)))
+        with patch.object(update, "SOURCES", collectors):
+            result, successful = update.update(self.seed, today, get)
+        self.assertEqual(successful, 1)
+        item = next(e for e in result["events"] if e["id"] == "issuer-nvda-2027-04-25")
+        self.assertEqual(item["url"], official)
+        self.assertEqual(item["financials"]["dilutedEpsUsd"], 2.83)
+        self.assertEqual(item["financials"]["revenueUsd"], 120_400_000_000)
+        sources = {row["source"]: row["status"] for row in result["health"]}
+        self.assertEqual(sources["SEC NVDA"], "unavailable")
+        self.assertEqual(sources["NVDA investor relations"], "ok")
+        self.assertNotIn("Issuer earnings", sources)
+
+    def test_issuer_parsers_pick_current_gaap_values_and_quarter(self):
+        from subprocess import CompletedProcess
+        from unittest.mock import patch
+        from pipeline.issuer_releases import ALPHABET_REPORTS, alphabet_release, html_release, issuer_quarter
+
+        apple = b'<div>PRESS RELEASE November 2, 2026</div><p>fourth quarter ended September 26, 2026. The company posted quarterly revenue of $114.5 billion. Diluted earnings per share was $2.10.</p>'
+        microsoft = '<p>REDMOND, Wash. — October 28, 2026 — financial results for the quarter ended September 30, 2026.</p><p>Revenue was $92.3 billion. Diluted earnings per share was $4.92 on a GAAP basis and $4.89 on a non-GAAP basis.</p><table><tr><td>Total revenue</td><td>92,279</td><td>77,673</td></tr></table>'.encode()
+        self.assertEqual(html_release("AAPL", apple), ("November 2, 2026", "September 26, 2026", 114_500_000_000, 2.1))
+        self.assertEqual(html_release("MSFT", microsoft), ("October 28, 2026", "September 30, 2026", 92_279_000_000, 4.92))
+        alphabet = '''MOUNTAIN VIEW, Calif. – October 28, 2026 – Alphabet Inc. announced results for the
+quarter ended September 30, 2026.
+                                            Quarter Ended September 30,
+                                                2025              2026
+Revenues                                    $ 102,346         $ 127,577
+Diluted net income per common share         $ 2.87            $ 2.12
+'''.encode()
+        with patch("pipeline.issuer_releases.subprocess.run", return_value=CompletedProcess([], 0, alphabet)):
+            self.assertEqual(alphabet_release(b"%PDF-fixture"), ("October 28, 2026", "September 30, 2026", 127_577_000_000, 2.12))
+            doc = {"DocumentCategory": "news", "DocumentTitle": "Earnings Release", "DocumentPath": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/q3-earnings-release.pdf"}
+            report = {"ReportDate": "09/30/2026 00:00:00", "Documents": [doc]}
+            pages = {ALPHABET_REPORTS: json.dumps({"GetFinancialReportListResult": [report]}).encode(), doc["DocumentPath"]: b"%PDF-fixture"}
+            fact = issuer_quarter("GOOGL", date(2026, 11, 29), pages.__getitem__)
+            self.assertEqual((fact["periodEnd"], fact["url"]), ("2026-09-30", doc["DocumentPath"]))
+            with self.assertRaisesRegex(ValueError, "not a PDF"):
+                alphabet_release(b"<html>error</html>")
+
     def test_bea_uses_price_index_and_keeps_the_reference_period(self):
         from pipeline.official_releases import bea_release, bea_gdp, bea_pce
         today = date(2026, 11, 28)

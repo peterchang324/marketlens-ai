@@ -18,8 +18,10 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 if __package__:
+    from .issuer_releases import ISSUER_HOSTS, issuer_quarter
     from .official_releases import BEA_GDP, BEA_RELEASES, SEC_FACTS, ISSUERS, ReleaseRows, bea_release, bea_gdp, bea_gdp_product, bea_pce, sec_latest_quarter
 else:
+    from issuer_releases import ISSUER_HOSTS, issuer_quarter
     from official_releases import BEA_GDP, BEA_RELEASES, SEC_FACTS, ISSUERS, ReleaseRows, bea_release, bea_gdp, bea_gdp_product, bea_pce, sec_latest_quarter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +41,7 @@ BLS_EVENTS = (
     ("Job Openings and Labor Turnover", "JOLTS 職缺報告", "macro"),
 )
 FR = "https://www.federalregister.gov/api/v1/documents.json"
-HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov", "fred.stlouisfed.org"}
+HOSTS = {"home.treasury.gov", "api.bls.gov", "www.bls.gov", "www.federalreserve.gov", "www.federalregister.gov", "www.bea.gov", "bea.gov", "data.sec.gov", "fred.stlouisfed.org"} | ISSUER_HOSTS
 OBSERVATIONS = {"cpi": "CUSR0000SA0", "core": "CUSR0000SA0L1E", "unadjusted": "CUUR0000SA0", "core_unadjusted": "CUUR0000SA0L1E", "unemployment": "LNS14000000"}
 MAX_BODY = 5_000_000
 
@@ -61,15 +63,22 @@ class RestrictedRedirect(HTTPRedirectHandler):
 def fetch(url):
     host = urlsplit(url).hostname
     attempts, wait = (1, 6) if host == "fred.stlouisfed.org" else (3, 18)
+    if host in ISSUER_HOSTS:
+        attempts, wait = (2, 8)
     agent = "MarketLens AI public research dashboard/1.0"
+    limit = MAX_BODY
     if host == "data.sec.gov":
-        agent += " https://github.com/peterchang324/marketlens-ai/issues"
+        contact = os.environ.get("MARKETLENS_SEC_CONTACT", "").strip()
+        if contact and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact):
+            raise ValueError("invalid SEC contact email")
+        agent += " " + (contact or "https://github.com/peterchang324/marketlens-ai/issues")
+        limit = 20_000_000
     request = Request(check_url(url, HOSTS), headers={"User-Agent": agent})
     opener = build_opener(RestrictedRedirect())
     for attempt in range(attempts):
         try:
             with opener.open(request, timeout=wait) as response:
-                data = response.read(MAX_BODY + 1)
+                data = response.read(limit + 1)
         except HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == attempts-1:
                 raise
@@ -80,7 +89,7 @@ def fetch(url):
                 raise
             time.sleep(2 ** attempt)
         else:
-            if len(data) > MAX_BODY:
+            if len(data) > limit:
                 raise ValueError("source response too large")
             return data
 
@@ -451,6 +460,32 @@ def sec_update(symbol):
     return collect
 
 
+def issuer_update(symbol):
+    _, name = ISSUERS[symbol]
+
+    def collect(data, today, get):
+        fact = issuer_quarter(symbol, today, get)
+        stamp, period = fact["published"], fact["periodEnd"]
+        if any(f.get("published") and f["periodEnd"] > period for event in data["events"]
+               if symbol in event["tickers"] and (f := event.get("financials"))):
+            raise ValueError("issuer index returned an older quarter")
+        if not any(e.get("financials", {}).get("filed") and e["financials"]["periodEnd"] >= period
+                   for e in data["events"] if symbol in e["tickers"]):
+            usd, eps = fact["revenueUsd"], fact["dilutedEpsUsd"]
+            event = dict(id=f"issuer-{symbol.lower()}-{period}", date=stamp, kind="earnings",
+                         en=f"{name} quarterly results", zh=f"{name} 公布季度財報",
+                         factEn=f"Quarter ended {period}: reported revenue USD {usd/1e9:,.2f} billion and GAAP diluted EPS USD {eps:.2f}. This is the announcement date.",
+                         factZh=f"季度截止 {period}。公司公布營收 {usd/1e8:,.2f} 億美元，稀釋每股盈餘 {eps:.2f} 美元（GAAP）。事件日期為公司公告日。",
+                         logicEn="Compare the issuer's report with prior expectations before interpreting market reactions.",
+                         logicZh="解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+                         source=name, url=fact["url"], stage=None, tickers=[symbol], financials=fact)
+            data["events"] = [e for e in data["events"] if e["id"] != event["id"]]
+            merge_events(data, [event], today, refresh=True)
+        print(f"{symbol} issuer quarter {period}: revenue USD {fact['revenueUsd']:,}, diluted EPS USD {fact['dilutedEpsUsd']:.2f}")
+        return stamp, (today-date.fromisoformat(stamp)).days <= 125
+    return collect
+
+
 def add_reviewed_earnings(data, today):
     reports = json.loads(ISSUER_REPORTS.read_text(encoding="utf-8"))
     release_dates = []
@@ -481,7 +516,8 @@ def add_reviewed_earnings(data, today):
 SOURCES = (("U.S. Treasury", treasury_update), ("BLS", bls_update), ("Federal Reserve", fed_update),
            ("Federal Register", trade_update), ("BLS Calendar", calendar_update),
            ("BEA GDP", bea_update("GDP")), ("BEA PCE", bea_update("PCE")),
-           *((f"SEC {symbol}", sec_update(symbol)) for symbol in ISSUERS))
+           *((f"SEC {symbol}", sec_update(symbol)) for symbol in ISSUERS),
+           *((f"{symbol} investor relations", issuer_update(symbol)) for symbol in ISSUERS))
 
 
 EVENT_KINDS = {"macro", "fed", "rates", "trade", "inflation", "earnings", "tech"}
@@ -597,14 +633,18 @@ def validate_entries(entries, kind, as_of):
         if "financials" in row:
             f = row["financials"]
             if not isinstance(f, dict):
-                raise ValueError("invalid SEC facts")
+                raise ValueError("invalid earnings facts")
             period_end = require_date(f.get("periodEnd"), "financials.periodEnd")
-            if f.get("filed") != row["date"] or period_end.isoformat() > row["date"] or f.get("url") != row["url"]:
-                raise ValueError("SEC facts do not match the filing")
+            sec = f.get("filed") is not None
+            expected = "filed" if sec else "published"
+            if (f.get(expected) != row["date"] or period_end.isoformat() > row["date"] or f.get("url") != row["url"]
+                    or row["kind"] != "earnings" or (sec and row["source"] != "SEC EDGAR")
+                    or (not sec and (len(tickers) != 1 or ISSUERS.get(tickers[0], (None, None))[1] != row["source"]))):
+                raise ValueError("earnings facts do not match the original report")
             require_number(f.get("revenueUsd"), "financials.revenueUsd", 0, 1e15)
             require_number(f.get("dilutedEpsUsd"), "financials.dilutedEpsUsd", -1e6, 1e6)
             if f.get("revenueUsd") is None or f.get("dilutedEpsUsd") is None:
-                raise ValueError("missing SEC numeric fact")
+                raise ValueError("missing earnings numeric fact")
         if "publishedAt" in row:
             stamp = require_utc(row["publishedAt"], "events.publishedAt")
             if stamp.astimezone(ZoneInfo("America/New_York")).date().isoformat() != row["date"]:
@@ -696,6 +736,8 @@ def update(seed, today, get=fetch, scope="full", now=None):
             state = "rate_limited" if isinstance(exc, HTTPError) and exc.code == 429 else "stale" if last != "—" else "unavailable"
             health[source] = {**previous, "source": source, "status": state, "date": last, "checkedAt": checked_at}
             reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            if source.endswith(" investor relations") and type(exc) is ValueError:
+                reason += f": {exc}"
             print(f"{source} unavailable ({reason}); retained the last valid data if present", file=sys.stderr)
         else:
             result = candidate
@@ -708,6 +750,8 @@ def update(seed, today, get=fetch, scope="full", now=None):
             result["asOf"] = max(result["asOf"], latest_issuer_date)
             health["Issuer earnings"] = {"source": "Issuer earnings", "status": "snapshot", "date": latest_issuer_date}
             print("Reviewed issuer earnings available through " + latest_issuer_date)
+        else:
+            health.pop("Issuer earnings", None)
     result["health"] = list(health.values())
     if SCOPES[scope]:
         result["checkedAt"] = checked_at

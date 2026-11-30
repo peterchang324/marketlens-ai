@@ -50,7 +50,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-To fetch current source data, run `python3 pipeline/update.py` with internet access. The update preserves the last valid response for failed sources. Set `MARKETLENS_SCREENSHOTS` to a directory to keep local Playwright screenshots. The update stores up to 95 days of dated snapshots and roughly a year of observations/events. The live dashboard loads only the current JSON.
+To fetch current source data, run `python3 pipeline/update.py` with internet access. Full updates use Poppler's `pdftotext` to read the official earnings PDF linked from Alphabet's financial reports feed. Set `MARKETLENS_SEC_CONTACT` to a monitored contact email for [SEC's required request identification](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data). On GitHub, use a repository Actions secret of that name. The update preserves the last valid response for failed sources. Set `MARKETLENS_SCREENSHOTS` to a directory to keep local Playwright screenshots. The update stores up to 95 days of dated snapshots and roughly a year of observations/events. The live dashboard loads only the current JSON.
 
 ## Deployment and operation
 

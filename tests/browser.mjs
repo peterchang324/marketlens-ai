@@ -170,6 +170,9 @@ try {
     console.log(`TradingView ${name}: ${label.replace(/\s+/g,' ').slice(0,330)||'provider did not render'}`)
   }
   await page.screenshot({path:join(dir,'market-heatmap.png'),animations:'disabled',fullPage:true})
+  await page.locator('.sidebar nav a[href="#earnings"]').click()
+  await page.getByRole('heading',{name:'企業財報',exact:true}).waitFor()
+  await page.screenshot({path:join(dir,'earnings.png'),animations:'disabled'})
   await page.setViewportSize({width:390,height:844})
   await noOverflow()
   assert.deepEqual(errors,[])
