@@ -141,6 +141,7 @@ class PipelineTests(unittest.TestCase):
         path = "/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2028"
         official = "https://nvidianews.nvidia.com" + path
         today = date(2027, 5, 30)
+        self.seed["health"] = [row for row in self.seed["health"] if row["source"] != "SEC NVDA"]
 
         def get(url):
             if url == index:
