@@ -255,6 +255,14 @@ function App(){
   const {lang,theme,zone}=prefs
   const translate=(zh:string,english:string)=>phrase(lang,zh,english)
   const locationKey=page
+  const lastSync=data?.lastSuccessfulAt ? new Date(data.lastSuccessfulAt) : null
+  const syncedToday=lastSync!==null && exchangeDate(lastSync)===exchangeDate(now)
+  const syncTime=lastSync ? new Intl.DateTimeFormat(lang==='zh'?'zh-TW':'en-US',{
+    timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short',
+  }).format(lastSync) : data ? day(data.asOf,lang,true) : ''
+  const syncLabel=data?.snapshot ? translate('已驗證快照','Verified snapshot') : syncedToday
+    ? translate('今日已同步（美東）','Synced today (ET)')
+    : translate('尚待今日同步（美東）','Awaiting today’s sync (ET)')
   const focusSetting=<div className="settings-fields">
     <label>{translate('顯示語言','Language')}<select value={lang} onChange={e=>update({lang:e.target.value as Lang})}><option value="zh">繁體中文</option><option value="en">English</option></select></label>
     <label>{translate('佈景主題','Appearance')}<select value={theme} onChange={e=>update({theme:e.target.value as Theme})}><option value="dark">{translate('深色','Dark')}</option><option value="light">{translate('淺色','Light')}</option><option value="system">{translate('跟隨系統','System')}</option></select></label>
@@ -264,14 +272,40 @@ function App(){
   function openMenu(event:MouseEvent<HTMLButtonElement>){menuTrigger.current=event.currentTarget;setDrawer(true)}
   function closeMenu(){restoreFocus.current=true;setDrawer(false)}
   useEffect(()=>{
-    const controller=new AbortController()
-    fetch(import.meta.env.BASE_URL+'data/market.json',{cache:'no-cache',signal:controller.signal}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then((value:Dataset)=>{if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury)||!Array.isArray(value.calendar)||!Array.isArray(value.health)||!value.metrics)throw new Error('Data schema');setData(value)}).catch(()=>{if(!controller.signal.aborted)setError(true)})
+    let inFlight:AbortController|null=null
+    const load=async()=>{
+      if(inFlight)return
+      const request=new AbortController()
+      inFlight=request
+      try{
+        const response=await fetch(import.meta.env.BASE_URL+'data/market.json',{cache:'no-cache',signal:request.signal})
+        if(!response.ok)throw new Error('HTTP '+response.status)
+        const value:Dataset=await response.json()
+        if(value.schema!==1||!Array.isArray(value.events)||!Array.isArray(value.treasury)||!Array.isArray(value.calendar)||!Array.isArray(value.health)||!value.metrics)throw new Error('Data schema')
+        if(!request.signal.aborted){setData(value);setError(false)}
+      }catch{
+        if(!request.signal.aborted)setError(true)
+      }finally{
+        inFlight=null
+      }
+    }
+    const refreshVisible=()=>{
+      if(!document.hidden){setNow(new Date());void load()}
+    }
+    void load()
+    const refreshTimer=window.setInterval(refreshVisible,5*60_000)
     const timer=window.setInterval(()=>setNow(new Date()),60_000)
     const onHash=()=>{const route=readRoute(location.hash);setRoute(route);setDraft(route.search);setDrawer(false);window.scrollTo(0,0)}
     const onKey=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchRef.current?.focus()}}
     window.addEventListener('hashchange',onHash)
     window.addEventListener('keydown',onKey)
-    return ()=>{controller.abort();clearInterval(timer);window.removeEventListener('hashchange',onHash);window.removeEventListener('keydown',onKey)}
+    window.addEventListener('focus',refreshVisible)
+    document.addEventListener('visibilitychange',refreshVisible)
+    return ()=>{
+      inFlight?.abort();clearInterval(timer);clearInterval(refreshTimer)
+      window.removeEventListener('hashchange',onHash);window.removeEventListener('keydown',onKey)
+      window.removeEventListener('focus',refreshVisible);document.removeEventListener('visibilitychange',refreshVisible)
+    }
   },[])
   useEffect(()=>{
     if(!drawer){
@@ -319,7 +353,7 @@ function App(){
         <div className="top-controls"><SessionBadge lang={lang} state={session(now)}/><button className="language" type="button" aria-label={translate('切換英文','Switch to Traditional Chinese')} onClick={()=>update({lang:en(lang)?'zh':'en'})}><Globe2 size={16}/><span>{en(lang)?'繁中':'EN'}</span></button><button className="icon-button" aria-label={translate('切換深淺模式','Toggle light or dark mode')} onClick={()=>update({theme:document.documentElement.dataset.theme==='light'?'dark':'light'})}>{theme==='light'?<Moon size={19}/>:<Sun size={19}/>}</button><a className="icon-button top-settings" href="#settings" aria-label={translate('設定','Settings')}><Settings size={19}/></a></div>
       </header>
       <main id="main-content" tabIndex={-1}>
-        <div className="page-heading"><div><h1>{heading}</h1>{supporting&&<p>{supporting}</p>}</div>{data&&<a className="updated" href="#status"><Clock3 size={15}/><span>{data.snapshot?translate('已驗證快照','Verified snapshot'):translate('最近成功抓取日（美東）','Last successful data fetch (ET)')} <strong>{day(data.asOf,lang,true)}</strong></span></a>}</div>
+        <div className="page-heading"><div><h1>{heading}</h1>{supporting&&<p>{supporting}</p>}</div>{data&&<a className="updated" href="#status"><Clock3 size={15}/><span>{syncLabel} <strong><time dateTime={data.lastSuccessfulAt??data.asOf}>{syncTime}</time></strong></span></a>}</div>
         {error&&<section className="panel padded" role="alert"><h2>{translate('資料暫時無法載入','Data is temporarily unavailable')}</h2><button className="button" onClick={()=>location.reload()}>{translate('重新載入','Reload')}</button></section>}
         {!data&&!error&&<p role="status" className="empty">{translate('載入市場資料中…','Loading market data…')}</p>}
         {data&&<div className="page-content" key={locationKey}>
