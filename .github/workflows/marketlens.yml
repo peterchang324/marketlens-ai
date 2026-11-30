@@ -42,13 +42,13 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Apply the reviewed earnings collectors
         run: |
-          if [ ! -f marketlens-earnings-live.zip ]; then exit 0; fi
-          echo '5d28e136beedace71b495a7cce39353cfeeec281e55c21423cfc062fac8d39b0  marketlens-earnings-live.zip' | sha256sum -c -
+          if [ ! -f docs/marketlens-earnings-browser.zip ]; then exit 0; fi
+          echo 'c1c5120786601a15e36e5dd859c1865fc82edf93fb559bde64d74f3f61a86852  docs/marketlens-earnings-browser.zip' | sha256sum -c -
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          paths = ["README.md","docs/methodology.md","pipeline/issuer_releases.py","pipeline/update.py","tests/test_pipeline.py","tests/browser.mjs"]
-          with ZipFile('marketlens-earnings-live.zip') as archive:
+          paths = ["README.md","docs/methodology.md","pipeline/issuer_releases.py","pipeline/update.py","tests/test_pipeline.py","tests/browser.mjs","pipeline/render_issuer.mjs"]
+          with ZipFile('docs/marketlens-earnings-browser.zip') as archive:
               if sorted(archive.namelist()) != sorted(paths):
                   raise ValueError('Unexpected source files')
               for name in paths:
@@ -65,6 +65,8 @@ jobs:
           python3 pipeline/update.py --check
           python3 -m unittest discover -s tests
           npm test
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
       - name: Install Alphabet PDF reader if needed
         run: command -v pdftotext >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q poppler-utils; }
       - name: Refresh and validate official data
@@ -81,7 +83,7 @@ jobs:
           python3 pipeline/update.py --check
       - name: Confirm current financials came from all four issuer sources
         run: |
-          if [ ! -f marketlens-earnings-live.zip ]; then exit 0; fi
+          if [ ! -f docs/marketlens-earnings-browser.zip ]; then exit 0; fi
           python3 - <<'PY'
           import json
           data = json.load(open('public/data/market.json'))
@@ -94,8 +96,6 @@ jobs:
           PY
       - name: Build the verified snapshot
         run: npm run build
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
       - name: Test desktop and mobile workflows
         run: MARKETLENS_SCREENSHOTS="$PWD/dist/screenshots" npm run test:e2e
       - name: Package the tested site and source data
@@ -126,13 +126,13 @@ jobs:
           ref: ${{ needs.verify.outputs.tested_sha }}
       - name: Apply the reviewed earnings collectors
         run: |
-          if [ ! -f marketlens-earnings-live.zip ]; then exit 0; fi
-          echo '5d28e136beedace71b495a7cce39353cfeeec281e55c21423cfc062fac8d39b0  marketlens-earnings-live.zip' | sha256sum -c -
+          if [ ! -f docs/marketlens-earnings-browser.zip ]; then exit 0; fi
+          echo 'c1c5120786601a15e36e5dd859c1865fc82edf93fb559bde64d74f3f61a86852  docs/marketlens-earnings-browser.zip' | sha256sum -c -
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          paths = ["README.md","docs/methodology.md","pipeline/issuer_releases.py","pipeline/update.py","tests/test_pipeline.py","tests/browser.mjs"]
-          with ZipFile('marketlens-earnings-live.zip') as archive:
+          paths = ["README.md","docs/methodology.md","pipeline/issuer_releases.py","pipeline/update.py","tests/test_pipeline.py","tests/browser.mjs","pipeline/render_issuer.mjs"]
+          with ZipFile('docs/marketlens-earnings-browser.zip') as archive:
               if sorted(archive.namelist()) != sorted(paths):
                   raise ValueError('Unexpected source files')
               for name in paths:
@@ -167,9 +167,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rsync -a --delete "$RUNNER_TEMP/verified/data/" public/data/
           git add public/data
-          if [ -f marketlens-earnings-live.zip ]; then
-            git add README.md docs/methodology.md pipeline/issuer_releases.py pipeline/update.py tests/test_pipeline.py tests/browser.mjs
-            git rm marketlens-earnings-live.zip
+          if [ -f docs/marketlens-earnings-browser.zip ]; then
+            git add README.md docs/methodology.md pipeline/issuer_releases.py pipeline/update.py tests/test_pipeline.py tests/browser.mjs pipeline/render_issuer.mjs
+            git rm marketlens-earnings-live.zip docs/marketlens-earnings-browser.zip
           fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh verified MarketLens data'
