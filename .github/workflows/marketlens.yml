@@ -4,15 +4,15 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'README.md']
   schedule:
-    - cron: '7 8 * * 1-5'
+    - cron: '13 7 * * *'
       timezone: America/New_York
-    - cron: '7 9 * * 1-5'
+    - cron: '43 10 * * 1-5'
       timezone: America/New_York
-    - cron: '37 12 * * 1-5'
+    - cron: '23 13 * * 1-5'
       timezone: America/New_York
-    - cron: '37 16 * * 1-5'
+    - cron: '53 16 * * 1-5'
       timezone: America/New_York
-    - cron: '17 10 * * 0,6'
+    - cron: '19 18 * * *'
       timezone: America/New_York
   workflow_dispatch:
     inputs:
@@ -61,7 +61,7 @@ jobs:
         run: |
           scope="${MANUAL_SCOPE:-full}"
           case "$TRIGGER_CRON" in
-            "7 8 * * 1-5"|"37 12 * * 1-5"|"17 10 * * 0,6") scope=news ;;
+            "13 7 * * *"|"23 13 * * 1-5") scope=news ;;
           esac
           python3 -u pipeline/update.py --scope "$scope"
           python3 pipeline/update.py --check
