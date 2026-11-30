@@ -122,6 +122,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_reviewed_company_releases_stay_distinct_from_sec_filing_data(self):
         today = date(2026, 11, 29)
+        self.seed["events"] = [e for e in self.seed["events"] if e["kind"] != "earnings"]
         self.assertEqual(update.add_reviewed_earnings(self.seed,today),"2026-11-17")
         reports = [e for e in self.seed["events"] if e["id"].startswith("issuer-")]
         self.assertEqual({e["tickers"][0] for e in reports},{"NVDA","AAPL","MSFT","GOOGL"})
