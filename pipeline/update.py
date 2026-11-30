@@ -69,9 +69,9 @@ def fetch(url):
     limit = MAX_BODY
     if host == "data.sec.gov":
         contact = os.environ.get("MARKETLENS_SEC_CONTACT", "").strip()
-        if contact and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact):
-            raise ValueError("invalid SEC contact email")
-        agent += " " + (contact or "https://github.com/peterchang324/marketlens-ai/issues")
+        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact):
+            raise ValueError("configure MARKETLENS_SEC_CONTACT with a monitored contact email")
+        agent += " " + contact
         limit = 20_000_000
     request = Request(check_url(url, HOSTS), headers={"User-Agent": agent})
     opener = build_opener(RestrictedRedirect())
@@ -736,7 +736,7 @@ def update(seed, today, get=fetch, scope="full", now=None):
             state = "rate_limited" if isinstance(exc, HTTPError) and exc.code == 429 else "stale" if last != "—" else "unavailable"
             health[source] = {**previous, "source": source, "status": state, "date": last, "checkedAt": checked_at}
             reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
-            if source.endswith(" investor relations") and type(exc) is ValueError:
+            if (source.startswith("SEC ") or source.endswith(" investor relations")) and type(exc) is ValueError:
                 reason += f": {exc}"
             print(f"{source} unavailable ({reason}); retained the last valid data if present", file=sys.stderr)
         else:
