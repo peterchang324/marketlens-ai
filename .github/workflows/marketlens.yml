@@ -43,42 +43,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Identify the SEC rejection from the hosted runner
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        env:
-          MARKETLENS_SEC_CONTACT: ${{ secrets.MARKETLENS_SEC_CONTACT }}
-        run: |
-          python3 - <<'PY'
-          import os, re, time
-          from urllib.error import HTTPError, URLError
-          from urllib.request import Request, urlopen
-
-          contact = os.environ.get('MARKETLENS_SEC_CONTACT', '').strip()
-          agent = 'MarketLens AI public research dashboard/1.0 ' + (contact or 'https://github.com/peterchang324/marketlens-ai/issues')
-          print('SEC monitored contact configured:', bool(contact))
-          for name, url in (
-              ('EDGAR company facts', 'https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json'),
-              ('EDGAR filings directory', 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/0001652044-26-000080-index.html'),
-          ):
-              req = Request(url, headers={'User-Agent': agent})
-              try:
-                  with urlopen(req, timeout=8) as response:
-                      print(name, 'HTTP', response.status, response.headers.get('Content-Type', ''))
-              except HTTPError as error:
-                  html = error.read(10000).decode(errors='replace')
-                  title = re.search(r'<title[^>]*>([^<]+)</title>', html, re.I)
-                  headers = {k: error.headers.get(k) for k in ('Server','Content-Type','Retry-After','X-Mitmproxy-Blocked-Reason') if error.headers.get(k)}
-                  markers = [label for label in ('Undeclared Automated Tool','Rate Threshold Exceeded','Access Denied','network of automated tools','requires a valid identity','automated access is restricted') if label.lower() in html.lower()]
-                  excerpt = re.sub(r'<[^>]+>', ' ', html)
-                  excerpt = re.sub(r'\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b', '[address]', excerpt)
-                  if contact:
-                      excerpt = excerpt.replace(contact, '[contact]')
-                  excerpt = ' '.join(excerpt.split())
-                  print(name, 'HTTP', error.code, headers, 'title=', title[1][:130] if title else None, 'markers=', markers, 'body=', excerpt[:360])
-              except (URLError, TimeoutError) as error:
-                  print(name, type(error).__name__, str(error)[:130])
-              time.sleep(1)
-          PY
       - name: Install pinned dependencies
         run: |
           if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
