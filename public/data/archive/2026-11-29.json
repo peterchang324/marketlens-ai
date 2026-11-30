@@ -1827,6 +1827,31 @@
       }
     },
     {
+      "id": "sec-googl-0001652044-26-000084",
+      "date": "2026-10-29",
+      "kind": "earnings",
+      "en": "Alphabet SEC quarterly filing",
+      "zh": "Alphabet 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-09-30: GAAP revenue USD 127.58 billion, diluted EPS USD 2.12. This is the filing date.",
+      "factZh": "季度截止 2026-09-30。GAAP 營收 1,275.77 億美元，稀釋每股盈餘 2.12 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.html",
+      "stage": null,
+      "tickers": [
+        "GOOGL"
+      ],
+      "financials": {
+        "filed": "2026-10-29",
+        "periodEnd": "2026-09-30",
+        "accession": "0001652044-26-000084",
+        "revenueUsd": 127577000000,
+        "dilutedEpsUsd": 2.12,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.html"
+      }
+    },
+    {
       "id": "fomc-2026-10",
       "date": "2026-10-28",
       "kind": "fed",
@@ -1888,6 +1913,31 @@
         "revenueUsd": 127577000000,
         "dilutedEpsUsd": 2.12,
         "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf"
+      }
+    },
+    {
+      "id": "sec-msft-0001193125-26-436133",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Microsoft SEC quarterly filing",
+      "zh": "Microsoft 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-09-30: GAAP revenue USD 92.28 billion, diluted EPS USD 4.92. This is the filing date.",
+      "factZh": "季度截止 2026-09-30。GAAP 營收 922.79 億美元，稀釋每股盈餘 4.92 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+      "stage": null,
+      "tickers": [
+        "MSFT"
+      ],
+      "financials": {
+        "filed": "2026-10-28",
+        "periodEnd": "2026-09-30",
+        "accession": "0001193125-26-436133",
+        "revenueUsd": 92279000000,
+        "dilutedEpsUsd": 4.92,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
       }
     },
     {
@@ -2013,6 +2063,31 @@
       "tickers": []
     },
     {
+      "id": "sec-nvda-0001045810-26-000075",
+      "date": "2026-08-26",
+      "kind": "earnings",
+      "en": "NVIDIA SEC quarterly filing",
+      "zh": "NVIDIA 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-07-26: GAAP revenue USD 96.22 billion, diluted EPS USD 2.46. This is the filing date.",
+      "factZh": "季度截止 2026-07-26。GAAP 營收 962.21 億美元，稀釋每股盈餘 2.46 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.html",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "financials": {
+        "filed": "2026-08-26",
+        "periodEnd": "2026-07-26",
+        "accession": "0001045810-26-000075",
+        "revenueUsd": 96221000000,
+        "dilutedEpsUsd": 2.46,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.html"
+      }
+    },
+    {
       "id": "fed-2026-08-19-minutes",
       "date": "2026-08-19",
       "kind": "fed",
@@ -2042,6 +2117,31 @@
       "url": "https://www.federalregister.gov/documents/2026/08/18/2026-16841/request-for-comments-and-notice-of-public-hearing-concerning-chinas-compliance-with-wto-commitments",
       "stage": "undetermined",
       "tickers": []
+    },
+    {
+      "id": "sec-aapl-0000320193-26-000020",
+      "date": "2026-07-31",
+      "kind": "earnings",
+      "en": "Apple SEC quarterly filing",
+      "zh": "Apple 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-06-27: GAAP revenue USD 109.42 billion, diluted EPS USD 2.02. This is the filing date.",
+      "factZh": "季度截止 2026-06-27。GAAP 營收 1,094.17 億美元，稀釋每股盈餘 2.02 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.html",
+      "stage": null,
+      "tickers": [
+        "AAPL"
+      ],
+      "financials": {
+        "filed": "2026-07-31",
+        "periodEnd": "2026-06-27",
+        "accession": "0000320193-26-000020",
+        "revenueUsd": 109417000000,
+        "dilutedEpsUsd": 2.02,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.html"
+      }
     },
     {
       "id": "fed-2026-07-29-statement",
@@ -2649,22 +2749,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-11-27",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "BEA",
@@ -2685,82 +2785,86 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "SEC NVDA",
-      "status": "unavailable",
-      "date": "—",
-      "checkedAt": "2026-11-30T03:00:02Z"
+      "status": "ok",
+      "date": "2026-08-26",
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "SEC MSFT",
-      "status": "unavailable",
-      "date": "—",
-      "checkedAt": "2026-11-30T03:00:02Z"
+      "status": "ok",
+      "date": "2026-10-28",
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "SEC AAPL",
-      "status": "unavailable",
-      "date": "—",
-      "checkedAt": "2026-11-30T03:00:02Z"
+      "status": "ok",
+      "date": "2026-07-31",
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "SEC GOOGL",
-      "status": "unavailable",
-      "date": "—",
-      "checkedAt": "2026-11-30T03:00:02Z"
+      "status": "ok",
+      "date": "2026-10-29",
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-11-30T03:00:02Z",
-      "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+      "checkedAt": "2026-11-30T03:30:36Z",
+      "lastSuccessfulAt": "2026-11-30T03:30:36Z"
     }
   ],
-  "checkedAt": "2026-11-30T03:00:02Z",
-  "lastSuccessfulAt": "2026-11-30T03:00:02Z"
+  "checkedAt": "2026-11-30T03:30:36Z",
+  "lastSuccessfulAt": "2026-11-30T03:30:36Z"
 }
