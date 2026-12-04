@@ -1,14 +1,8 @@
 {
   "schema": 1,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "snapshot": false,
   "treasury": [
-    [
-      "2025-11-03",
-      3.6,
-      4.13,
-      4.69
-    ],
     [
       "2025-11-04",
       3.58,
@@ -1610,6 +1604,24 @@
       4.74,
       4.93,
       5.31
+    ],
+    [
+      "2026-12-01",
+      4.84,
+      5.06,
+      5.41
+    ],
+    [
+      "2026-12-02",
+      4.86,
+      5.07,
+      5.42
+    ],
+    [
+      "2026-12-03",
+      4.86,
+      5.08,
+      5.42
     ]
   ],
   "metrics": {
@@ -1636,6 +1648,21 @@
     "corePcePriceYoY": 3.3
   },
   "events": [
+    {
+      "id": "fr-2026-24600",
+      "date": "2026-12-04",
+      "kind": "trade",
+      "en": "Technical Corrections to the Harmonized Tariff Schedule of the United States",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24600",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24600/technical-corrections-to-the-harmonized-tariff-schedule-of-the-united-states",
+      "stage": "undetermined",
+      "tickers": []
+    },
     {
       "id": "fr-2026-24559",
       "date": "2026-12-03",
@@ -2966,24 +2993,24 @@
   "health": [
     {
       "source": "U.S. Treasury",
-      "status": "stale",
-      "date": "2026-11-30",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-01T11:48:54Z"
+      "status": "ok",
+      "date": "2026-12-03",
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-11-18",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "BEA",
@@ -3003,87 +3030,87 @@
     {
       "source": "Federal Register",
       "status": "ok",
-      "date": "2026-12-03",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "date": "2026-12-04",
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "SEC NVDA",
       "status": "ok",
       "date": "2026-08-26",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "SEC MSFT",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "SEC AAPL",
-      "status": "ok",
+      "status": "stale",
       "date": "2026-07-31",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "ok",
       "date": "2026-10-29",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-03T22:07:12Z",
-      "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+      "checkedAt": "2026-12-04T10:50:27Z",
+      "lastSuccessfulAt": "2026-12-04T10:50:27Z"
     }
   ],
-  "checkedAt": "2026-12-03T22:07:12Z",
-  "lastSuccessfulAt": "2026-12-03T22:07:12Z"
+  "checkedAt": "2026-12-04T10:50:27Z",
+  "lastSuccessfulAt": "2026-12-04T10:50:27Z"
 }
