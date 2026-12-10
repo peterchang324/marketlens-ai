@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-10",
   "snapshot": false,
   "treasury": [
     [
@@ -1616,6 +1616,12 @@
       4.83,
       5.01,
       5.38
+    ],
+    [
+      "2026-12-09",
+      4.78,
+      4.92,
+      5.31
     ]
   ],
   "metrics": {
@@ -1657,6 +1663,31 @@
       "stage": null,
       "tickers": [],
       "publishedAt": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "sec-nvda-0001045810-26-000101",
+      "date": "2026-12-09",
+      "kind": "earnings",
+      "en": "NVIDIA SEC quarterly filing",
+      "zh": "NVIDIA 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-10-25: GAAP revenue USD 115.84 billion, diluted EPS USD 2.70. This is the filing date.",
+      "factZh": "季度截止 2026-10-25。GAAP 營收 1,158.44 億美元，稀釋每股盈餘 2.70 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "financials": {
+        "filed": "2026-12-09",
+        "periodEnd": "2026-10-25",
+        "accession": "0001045810-26-000101",
+        "revenueUsd": 115844000000,
+        "dilutedEpsUsd": 2.7,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html"
+      }
     },
     {
       "id": "fr-2026-24600",
@@ -3004,23 +3035,23 @@
     {
       "source": "U.S. Treasury",
       "status": "ok",
-      "date": "2026-12-08",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-10T02:57:09Z",
-      "lastSuccessfulAt": "2026-12-10T02:57:09Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-10",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "BEA",
@@ -3041,86 +3072,86 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-12-04",
-      "checkedAt": "2026-12-10T02:57:09Z",
-      "lastSuccessfulAt": "2026-12-10T02:57:09Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-10T02:57:09Z"
+      "checkedAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-10T02:57:09Z",
-      "lastSuccessfulAt": "2026-12-10T02:57:09Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-10T02:57:09Z",
-      "lastSuccessfulAt": "2026-12-10T02:57:09Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "SEC NVDA",
       "status": "ok",
-      "date": "2026-08-26",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "SEC MSFT",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "SEC AAPL",
       "status": "stale",
       "date": "2026-07-31",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "ok",
       "date": "2026-10-29",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-09T07:41:26Z",
-      "lastSuccessfulAt": "2026-12-09T07:41:26Z"
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
     }
   ],
-  "checkedAt": "2026-12-10T02:57:09Z",
-  "lastSuccessfulAt": "2026-12-10T02:57:09Z"
+  "checkedAt": "2026-12-10T05:57:48Z",
+  "lastSuccessfulAt": "2026-12-10T05:57:48Z"
 }

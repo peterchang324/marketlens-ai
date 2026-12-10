@@ -1,0 +1,3157 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-10",
+  "snapshot": false,
+  "treasury": [
+    [
+      "2025-11-10",
+      3.58,
+      4.13,
+      4.71
+    ],
+    [
+      "2025-11-12",
+      3.56,
+      4.08,
+      4.67
+    ],
+    [
+      "2025-11-13",
+      3.58,
+      4.11,
+      4.7
+    ],
+    [
+      "2025-11-14",
+      3.62,
+      4.14,
+      4.74
+    ],
+    [
+      "2025-11-17",
+      3.6,
+      4.13,
+      4.73
+    ],
+    [
+      "2025-11-18",
+      3.58,
+      4.12,
+      4.74
+    ],
+    [
+      "2025-11-19",
+      3.58,
+      4.13,
+      4.75
+    ],
+    [
+      "2025-11-20",
+      3.55,
+      4.1,
+      4.73
+    ],
+    [
+      "2025-11-21",
+      3.51,
+      4.06,
+      4.71
+    ],
+    [
+      "2025-11-24",
+      3.46,
+      4.04,
+      4.68
+    ],
+    [
+      "2025-11-25",
+      3.43,
+      4.01,
+      4.67
+    ],
+    [
+      "2025-11-26",
+      3.45,
+      4.0,
+      4.64
+    ],
+    [
+      "2025-11-28",
+      3.47,
+      4.02,
+      4.67
+    ],
+    [
+      "2025-12-01",
+      3.54,
+      4.09,
+      4.74
+    ],
+    [
+      "2025-12-02",
+      3.51,
+      4.09,
+      4.74
+    ],
+    [
+      "2025-12-03",
+      3.49,
+      4.06,
+      4.73
+    ],
+    [
+      "2025-12-04",
+      3.52,
+      4.11,
+      4.76
+    ],
+    [
+      "2025-12-05",
+      3.56,
+      4.14,
+      4.79
+    ],
+    [
+      "2025-12-08",
+      3.57,
+      4.17,
+      4.81
+    ],
+    [
+      "2025-12-09",
+      3.61,
+      4.18,
+      4.8
+    ],
+    [
+      "2025-12-10",
+      3.54,
+      4.13,
+      4.78
+    ],
+    [
+      "2025-12-11",
+      3.52,
+      4.14,
+      4.79
+    ],
+    [
+      "2025-12-12",
+      3.52,
+      4.19,
+      4.85
+    ],
+    [
+      "2025-12-15",
+      3.51,
+      4.18,
+      4.84
+    ],
+    [
+      "2025-12-16",
+      3.48,
+      4.15,
+      4.82
+    ],
+    [
+      "2025-12-17",
+      3.49,
+      4.16,
+      4.83
+    ],
+    [
+      "2025-12-18",
+      3.46,
+      4.12,
+      4.8
+    ],
+    [
+      "2025-12-19",
+      3.48,
+      4.16,
+      4.82
+    ],
+    [
+      "2025-12-22",
+      3.44,
+      4.17,
+      4.84
+    ],
+    [
+      "2025-12-23",
+      3.48,
+      4.18,
+      4.83
+    ],
+    [
+      "2025-12-24",
+      3.47,
+      4.15,
+      4.79
+    ],
+    [
+      "2025-12-26",
+      3.46,
+      4.14,
+      4.81
+    ],
+    [
+      "2025-12-29",
+      3.45,
+      4.12,
+      4.8
+    ],
+    [
+      "2025-12-30",
+      3.45,
+      4.14,
+      4.81
+    ],
+    [
+      "2025-12-31",
+      3.47,
+      4.18,
+      4.84
+    ],
+    [
+      "2026-01-02",
+      3.47,
+      4.19,
+      4.86
+    ],
+    [
+      "2026-01-05",
+      3.46,
+      4.17,
+      4.85
+    ],
+    [
+      "2026-01-06",
+      3.47,
+      4.18,
+      4.86
+    ],
+    [
+      "2026-01-07",
+      3.47,
+      4.15,
+      4.82
+    ],
+    [
+      "2026-01-08",
+      3.49,
+      4.19,
+      4.85
+    ],
+    [
+      "2026-01-09",
+      3.54,
+      4.18,
+      4.82
+    ],
+    [
+      "2026-01-12",
+      3.54,
+      4.19,
+      4.83
+    ],
+    [
+      "2026-01-13",
+      3.53,
+      4.18,
+      4.83
+    ],
+    [
+      "2026-01-14",
+      3.51,
+      4.15,
+      4.79
+    ],
+    [
+      "2026-01-15",
+      3.56,
+      4.17,
+      4.79
+    ],
+    [
+      "2026-01-16",
+      3.59,
+      4.24,
+      4.83
+    ],
+    [
+      "2026-01-20",
+      3.6,
+      4.3,
+      4.91
+    ],
+    [
+      "2026-01-21",
+      3.6,
+      4.26,
+      4.87
+    ],
+    [
+      "2026-01-22",
+      3.61,
+      4.26,
+      4.84
+    ],
+    [
+      "2026-01-23",
+      3.6,
+      4.24,
+      4.82
+    ],
+    [
+      "2026-01-26",
+      3.56,
+      4.22,
+      4.8
+    ],
+    [
+      "2026-01-27",
+      3.53,
+      4.24,
+      4.83
+    ],
+    [
+      "2026-01-28",
+      3.56,
+      4.26,
+      4.85
+    ],
+    [
+      "2026-01-29",
+      3.53,
+      4.24,
+      4.85
+    ],
+    [
+      "2026-01-30",
+      3.52,
+      4.26,
+      4.87
+    ],
+    [
+      "2026-02-02",
+      3.57,
+      4.29,
+      4.9
+    ],
+    [
+      "2026-02-03",
+      3.57,
+      4.28,
+      4.9
+    ],
+    [
+      "2026-02-04",
+      3.57,
+      4.29,
+      4.91
+    ],
+    [
+      "2026-02-05",
+      3.47,
+      4.21,
+      4.85
+    ],
+    [
+      "2026-02-06",
+      3.5,
+      4.22,
+      4.85
+    ],
+    [
+      "2026-02-09",
+      3.48,
+      4.22,
+      4.85
+    ],
+    [
+      "2026-02-10",
+      3.45,
+      4.16,
+      4.78
+    ],
+    [
+      "2026-02-11",
+      3.52,
+      4.18,
+      4.82
+    ],
+    [
+      "2026-02-12",
+      3.47,
+      4.09,
+      4.72
+    ],
+    [
+      "2026-02-13",
+      3.4,
+      4.04,
+      4.69
+    ],
+    [
+      "2026-02-17",
+      3.43,
+      4.05,
+      4.68
+    ],
+    [
+      "2026-02-18",
+      3.47,
+      4.09,
+      4.71
+    ],
+    [
+      "2026-02-19",
+      3.47,
+      4.08,
+      4.7
+    ],
+    [
+      "2026-02-20",
+      3.48,
+      4.08,
+      4.72
+    ],
+    [
+      "2026-02-23",
+      3.43,
+      4.03,
+      4.7
+    ],
+    [
+      "2026-02-24",
+      3.43,
+      4.04,
+      4.7
+    ],
+    [
+      "2026-02-25",
+      3.45,
+      4.05,
+      4.7
+    ],
+    [
+      "2026-02-26",
+      3.42,
+      4.02,
+      4.67
+    ],
+    [
+      "2026-02-27",
+      3.38,
+      3.97,
+      4.64
+    ],
+    [
+      "2026-03-02",
+      3.47,
+      4.05,
+      4.7
+    ],
+    [
+      "2026-03-03",
+      3.51,
+      4.06,
+      4.7
+    ],
+    [
+      "2026-03-04",
+      3.54,
+      4.09,
+      4.72
+    ],
+    [
+      "2026-03-05",
+      3.57,
+      4.13,
+      4.74
+    ],
+    [
+      "2026-03-06",
+      3.56,
+      4.15,
+      4.77
+    ],
+    [
+      "2026-03-09",
+      3.56,
+      4.12,
+      4.72
+    ],
+    [
+      "2026-03-10",
+      3.57,
+      4.15,
+      4.78
+    ],
+    [
+      "2026-03-11",
+      3.64,
+      4.21,
+      4.86
+    ],
+    [
+      "2026-03-12",
+      3.76,
+      4.27,
+      4.88
+    ],
+    [
+      "2026-03-13",
+      3.73,
+      4.28,
+      4.9
+    ],
+    [
+      "2026-03-16",
+      3.68,
+      4.23,
+      4.86
+    ],
+    [
+      "2026-03-17",
+      3.68,
+      4.2,
+      4.85
+    ],
+    [
+      "2026-03-18",
+      3.76,
+      4.26,
+      4.88
+    ],
+    [
+      "2026-03-19",
+      3.79,
+      4.25,
+      4.83
+    ],
+    [
+      "2026-03-20",
+      3.88,
+      4.39,
+      4.96
+    ],
+    [
+      "2026-03-23",
+      3.83,
+      4.34,
+      4.91
+    ],
+    [
+      "2026-03-24",
+      3.9,
+      4.39,
+      4.94
+    ],
+    [
+      "2026-03-25",
+      3.84,
+      4.33,
+      4.89
+    ],
+    [
+      "2026-03-26",
+      3.96,
+      4.42,
+      4.93
+    ],
+    [
+      "2026-03-27",
+      3.88,
+      4.44,
+      4.98
+    ],
+    [
+      "2026-03-30",
+      3.82,
+      4.35,
+      4.91
+    ],
+    [
+      "2026-03-31",
+      3.79,
+      4.3,
+      4.88
+    ],
+    [
+      "2026-04-01",
+      3.81,
+      4.33,
+      4.91
+    ],
+    [
+      "2026-04-02",
+      3.79,
+      4.31,
+      4.88
+    ],
+    [
+      "2026-04-03",
+      3.84,
+      4.35,
+      4.91
+    ],
+    [
+      "2026-04-06",
+      3.84,
+      4.34,
+      4.89
+    ],
+    [
+      "2026-04-07",
+      3.81,
+      4.33,
+      4.9
+    ],
+    [
+      "2026-04-08",
+      3.79,
+      4.29,
+      4.89
+    ],
+    [
+      "2026-04-09",
+      3.78,
+      4.29,
+      4.9
+    ],
+    [
+      "2026-04-10",
+      3.81,
+      4.31,
+      4.91
+    ],
+    [
+      "2026-04-13",
+      3.78,
+      4.3,
+      4.9
+    ],
+    [
+      "2026-04-14",
+      3.76,
+      4.26,
+      4.87
+    ],
+    [
+      "2026-04-15",
+      3.76,
+      4.29,
+      4.89
+    ],
+    [
+      "2026-04-16",
+      3.78,
+      4.32,
+      4.93
+    ],
+    [
+      "2026-04-17",
+      3.71,
+      4.26,
+      4.88
+    ],
+    [
+      "2026-04-20",
+      3.72,
+      4.26,
+      4.88
+    ],
+    [
+      "2026-04-21",
+      3.78,
+      4.3,
+      4.89
+    ],
+    [
+      "2026-04-22",
+      3.79,
+      4.3,
+      4.9
+    ],
+    [
+      "2026-04-23",
+      3.83,
+      4.34,
+      4.92
+    ],
+    [
+      "2026-04-24",
+      3.78,
+      4.31,
+      4.91
+    ],
+    [
+      "2026-04-27",
+      3.78,
+      4.35,
+      4.94
+    ],
+    [
+      "2026-04-28",
+      3.84,
+      4.36,
+      4.94
+    ],
+    [
+      "2026-04-29",
+      3.92,
+      4.42,
+      4.98
+    ],
+    [
+      "2026-04-30",
+      3.88,
+      4.4,
+      4.98
+    ],
+    [
+      "2026-05-01",
+      3.88,
+      4.39,
+      4.97
+    ],
+    [
+      "2026-05-04",
+      3.95,
+      4.45,
+      5.02
+    ],
+    [
+      "2026-05-05",
+      3.93,
+      4.43,
+      4.98
+    ],
+    [
+      "2026-05-06",
+      3.87,
+      4.36,
+      4.94
+    ],
+    [
+      "2026-05-07",
+      3.92,
+      4.41,
+      4.97
+    ],
+    [
+      "2026-05-08",
+      3.9,
+      4.38,
+      4.95
+    ],
+    [
+      "2026-05-11",
+      3.95,
+      4.42,
+      4.98
+    ],
+    [
+      "2026-05-12",
+      4.0,
+      4.46,
+      5.03
+    ],
+    [
+      "2026-05-13",
+      3.98,
+      4.46,
+      5.03
+    ],
+    [
+      "2026-05-14",
+      4.0,
+      4.47,
+      5.02
+    ],
+    [
+      "2026-05-15",
+      4.09,
+      4.59,
+      5.12
+    ],
+    [
+      "2026-05-18",
+      4.07,
+      4.61,
+      5.14
+    ],
+    [
+      "2026-05-19",
+      4.13,
+      4.67,
+      5.18
+    ],
+    [
+      "2026-05-20",
+      4.04,
+      4.57,
+      5.11
+    ],
+    [
+      "2026-05-21",
+      4.08,
+      4.57,
+      5.1
+    ],
+    [
+      "2026-05-22",
+      4.13,
+      4.56,
+      5.07
+    ],
+    [
+      "2026-05-26",
+      4.01,
+      4.5,
+      5.03
+    ],
+    [
+      "2026-05-27",
+      4.0,
+      4.48,
+      5.01
+    ],
+    [
+      "2026-05-28",
+      3.99,
+      4.45,
+      4.98
+    ],
+    [
+      "2026-05-29",
+      3.98,
+      4.45,
+      4.99
+    ],
+    [
+      "2026-06-01",
+      4.05,
+      4.47,
+      4.99
+    ],
+    [
+      "2026-06-02",
+      4.05,
+      4.46,
+      4.97
+    ],
+    [
+      "2026-06-03",
+      4.08,
+      4.49,
+      4.99
+    ],
+    [
+      "2026-06-04",
+      4.05,
+      4.47,
+      4.97
+    ],
+    [
+      "2026-06-05",
+      4.17,
+      4.55,
+      5.01
+    ],
+    [
+      "2026-06-08",
+      4.15,
+      4.56,
+      5.03
+    ],
+    [
+      "2026-06-09",
+      4.13,
+      4.53,
+      5.01
+    ],
+    [
+      "2026-06-10",
+      4.13,
+      4.55,
+      5.03
+    ],
+    [
+      "2026-06-11",
+      4.05,
+      4.45,
+      4.95
+    ],
+    [
+      "2026-06-12",
+      4.09,
+      4.48,
+      4.97
+    ],
+    [
+      "2026-06-15",
+      4.07,
+      4.47,
+      4.97
+    ],
+    [
+      "2026-06-16",
+      4.05,
+      4.43,
+      4.93
+    ],
+    [
+      "2026-06-17",
+      4.2,
+      4.49,
+      4.93
+    ],
+    [
+      "2026-06-18",
+      4.19,
+      4.46,
+      4.9
+    ],
+    [
+      "2026-06-22",
+      4.24,
+      4.51,
+      4.95
+    ],
+    [
+      "2026-06-23",
+      4.16,
+      4.5,
+      4.94
+    ],
+    [
+      "2026-06-24",
+      4.11,
+      4.41,
+      4.86
+    ],
+    [
+      "2026-06-25",
+      4.09,
+      4.4,
+      4.86
+    ],
+    [
+      "2026-06-26",
+      4.07,
+      4.38,
+      4.87
+    ],
+    [
+      "2026-06-29",
+      4.1,
+      4.38,
+      4.86
+    ],
+    [
+      "2026-06-30",
+      4.14,
+      4.44,
+      4.91
+    ],
+    [
+      "2026-07-01",
+      4.17,
+      4.48,
+      4.97
+    ],
+    [
+      "2026-07-02",
+      4.14,
+      4.49,
+      4.98
+    ],
+    [
+      "2026-07-06",
+      4.13,
+      4.48,
+      4.99
+    ],
+    [
+      "2026-07-07",
+      4.19,
+      4.55,
+      5.05
+    ],
+    [
+      "2026-07-08",
+      4.21,
+      4.56,
+      5.06
+    ],
+    [
+      "2026-07-09",
+      4.16,
+      4.54,
+      5.05
+    ],
+    [
+      "2026-07-10",
+      4.21,
+      4.56,
+      5.06
+    ],
+    [
+      "2026-07-13",
+      4.26,
+      4.62,
+      5.1
+    ],
+    [
+      "2026-07-14",
+      4.18,
+      4.58,
+      5.08
+    ],
+    [
+      "2026-07-15",
+      4.13,
+      4.55,
+      5.08
+    ],
+    [
+      "2026-07-16",
+      4.16,
+      4.57,
+      5.09
+    ],
+    [
+      "2026-07-17",
+      4.18,
+      4.55,
+      5.06
+    ],
+    [
+      "2026-07-20",
+      4.21,
+      4.6,
+      5.11
+    ],
+    [
+      "2026-07-21",
+      4.26,
+      4.63,
+      5.13
+    ],
+    [
+      "2026-07-22",
+      4.31,
+      4.67,
+      5.15
+    ],
+    [
+      "2026-07-23",
+      4.37,
+      4.71,
+      5.17
+    ],
+    [
+      "2026-07-24",
+      4.33,
+      4.69,
+      5.16
+    ],
+    [
+      "2026-07-27",
+      4.31,
+      4.65,
+      5.12
+    ],
+    [
+      "2026-07-28",
+      4.26,
+      4.61,
+      5.09
+    ],
+    [
+      "2026-07-29",
+      4.22,
+      4.67,
+      5.2
+    ],
+    [
+      "2026-07-30",
+      4.23,
+      4.68,
+      5.21
+    ],
+    [
+      "2026-07-31",
+      4.28,
+      4.75,
+      5.27
+    ],
+    [
+      "2026-08-03",
+      4.25,
+      4.7,
+      5.23
+    ],
+    [
+      "2026-08-04",
+      4.2,
+      4.63,
+      5.18
+    ],
+    [
+      "2026-08-05",
+      4.18,
+      4.63,
+      5.17
+    ],
+    [
+      "2026-08-06",
+      4.25,
+      4.69,
+      5.22
+    ],
+    [
+      "2026-08-07",
+      4.19,
+      4.65,
+      5.19
+    ],
+    [
+      "2026-08-10",
+      4.25,
+      4.72,
+      5.25
+    ],
+    [
+      "2026-08-11",
+      4.22,
+      4.7,
+      5.24
+    ],
+    [
+      "2026-08-12",
+      4.2,
+      4.68,
+      5.24
+    ],
+    [
+      "2026-08-13",
+      4.15,
+      4.63,
+      5.21
+    ],
+    [
+      "2026-08-14",
+      4.17,
+      4.68,
+      5.25
+    ],
+    [
+      "2026-08-17",
+      4.19,
+      4.72,
+      5.31
+    ],
+    [
+      "2026-08-18",
+      4.19,
+      4.71,
+      5.28
+    ],
+    [
+      "2026-08-19",
+      4.19,
+      4.65,
+      5.19
+    ],
+    [
+      "2026-08-20",
+      4.19,
+      4.69,
+      5.23
+    ],
+    [
+      "2026-08-21",
+      4.24,
+      4.74,
+      5.27
+    ],
+    [
+      "2026-08-24",
+      4.24,
+      4.7,
+      5.23
+    ],
+    [
+      "2026-08-25",
+      4.17,
+      4.64,
+      5.17
+    ],
+    [
+      "2026-08-26",
+      4.19,
+      4.66,
+      5.18
+    ],
+    [
+      "2026-08-27",
+      4.2,
+      4.67,
+      5.19
+    ],
+    [
+      "2026-08-28",
+      4.34,
+      4.73,
+      5.22
+    ],
+    [
+      "2026-08-31",
+      4.34,
+      4.75,
+      5.25
+    ],
+    [
+      "2026-09-01",
+      4.39,
+      4.79,
+      5.27
+    ],
+    [
+      "2026-09-02",
+      4.39,
+      4.79,
+      5.27
+    ],
+    [
+      "2026-09-03",
+      4.34,
+      4.77,
+      5.25
+    ],
+    [
+      "2026-09-04",
+      4.37,
+      4.78,
+      5.24
+    ],
+    [
+      "2026-09-08",
+      4.39,
+      4.8,
+      5.25
+    ],
+    [
+      "2026-09-09",
+      4.43,
+      4.83,
+      5.28
+    ],
+    [
+      "2026-09-10",
+      4.56,
+      4.95,
+      5.37
+    ],
+    [
+      "2026-09-11",
+      4.63,
+      4.96,
+      5.35
+    ],
+    [
+      "2026-09-14",
+      4.65,
+      4.97,
+      5.34
+    ],
+    [
+      "2026-09-15",
+      4.67,
+      5.0,
+      5.36
+    ],
+    [
+      "2026-09-16",
+      4.74,
+      5.01,
+      5.35
+    ],
+    [
+      "2026-09-17",
+      4.67,
+      4.94,
+      5.29
+    ],
+    [
+      "2026-09-18",
+      4.76,
+      5.01,
+      5.34
+    ],
+    [
+      "2026-09-21",
+      4.76,
+      4.96,
+      5.29
+    ],
+    [
+      "2026-09-22",
+      4.71,
+      4.96,
+      5.29
+    ],
+    [
+      "2026-09-23",
+      4.85,
+      5.11,
+      5.4
+    ],
+    [
+      "2026-09-24",
+      4.87,
+      5.18,
+      5.47
+    ],
+    [
+      "2026-09-25",
+      4.81,
+      5.17,
+      5.49
+    ],
+    [
+      "2026-09-28",
+      4.92,
+      5.24,
+      5.56
+    ],
+    [
+      "2026-09-29",
+      4.89,
+      5.26,
+      5.59
+    ],
+    [
+      "2026-09-30",
+      4.88,
+      5.29,
+      5.64
+    ],
+    [
+      "2026-10-01",
+      4.78,
+      5.24,
+      5.61
+    ],
+    [
+      "2026-10-02",
+      4.83,
+      5.28,
+      5.63
+    ],
+    [
+      "2026-10-05",
+      4.84,
+      5.31,
+      5.66
+    ],
+    [
+      "2026-10-06",
+      4.79,
+      5.27,
+      5.64
+    ],
+    [
+      "2026-10-07",
+      4.77,
+      5.28,
+      5.67
+    ],
+    [
+      "2026-10-08",
+      4.75,
+      5.22,
+      5.6
+    ],
+    [
+      "2026-10-09",
+      4.8,
+      5.24,
+      5.6
+    ],
+    [
+      "2026-10-13",
+      4.79,
+      5.21,
+      5.56
+    ],
+    [
+      "2026-10-14",
+      4.82,
+      5.19,
+      5.52
+    ],
+    [
+      "2026-10-15",
+      4.77,
+      5.1,
+      5.43
+    ],
+    [
+      "2026-10-16",
+      4.74,
+      5.09,
+      5.43
+    ],
+    [
+      "2026-10-19",
+      4.77,
+      5.15,
+      5.48
+    ],
+    [
+      "2026-10-20",
+      4.79,
+      5.12,
+      5.42
+    ],
+    [
+      "2026-10-21",
+      4.81,
+      5.13,
+      5.42
+    ],
+    [
+      "2026-10-22",
+      4.65,
+      4.96,
+      5.29
+    ],
+    [
+      "2026-10-23",
+      4.69,
+      5.0,
+      5.33
+    ],
+    [
+      "2026-10-26",
+      4.68,
+      5.0,
+      5.31
+    ],
+    [
+      "2026-10-27",
+      4.7,
+      4.99,
+      5.3
+    ],
+    [
+      "2026-10-28",
+      4.67,
+      5.05,
+      5.37
+    ],
+    [
+      "2026-10-29",
+      4.61,
+      4.98,
+      5.32
+    ],
+    [
+      "2026-10-30",
+      4.56,
+      4.94,
+      5.31
+    ],
+    [
+      "2026-11-02",
+      4.59,
+      4.91,
+      5.28
+    ],
+    [
+      "2026-11-03",
+      4.61,
+      4.95,
+      5.32
+    ],
+    [
+      "2026-11-04",
+      4.58,
+      4.9,
+      5.28
+    ],
+    [
+      "2026-11-05",
+      4.46,
+      4.84,
+      5.25
+    ],
+    [
+      "2026-11-06",
+      4.51,
+      4.86,
+      5.26
+    ],
+    [
+      "2026-11-09",
+      4.56,
+      4.88,
+      5.26
+    ],
+    [
+      "2026-11-10",
+      4.73,
+      4.98,
+      5.35
+    ],
+    [
+      "2026-11-12",
+      4.86,
+      5.1,
+      5.43
+    ],
+    [
+      "2026-11-13",
+      4.88,
+      5.15,
+      5.47
+    ],
+    [
+      "2026-11-16",
+      4.83,
+      5.12,
+      5.46
+    ],
+    [
+      "2026-11-17",
+      4.8,
+      5.1,
+      5.46
+    ],
+    [
+      "2026-11-18",
+      4.8,
+      5.07,
+      5.41
+    ],
+    [
+      "2026-11-19",
+      4.76,
+      5.04,
+      5.4
+    ],
+    [
+      "2026-11-20",
+      4.63,
+      4.92,
+      5.31
+    ],
+    [
+      "2026-11-23",
+      4.63,
+      4.92,
+      5.29
+    ],
+    [
+      "2026-11-24",
+      4.63,
+      4.91,
+      5.3
+    ],
+    [
+      "2026-11-25",
+      4.61,
+      4.85,
+      5.24
+    ],
+    [
+      "2026-11-27",
+      4.69,
+      4.94,
+      5.33
+    ],
+    [
+      "2026-11-30",
+      4.74,
+      4.93,
+      5.31
+    ],
+    [
+      "2026-12-01",
+      4.84,
+      5.06,
+      5.41
+    ],
+    [
+      "2026-12-02",
+      4.86,
+      5.07,
+      5.42
+    ],
+    [
+      "2026-12-03",
+      4.86,
+      5.08,
+      5.42
+    ],
+    [
+      "2026-12-04",
+      4.79,
+      5.01,
+      5.37
+    ],
+    [
+      "2026-12-07",
+      4.79,
+      5.01,
+      5.37
+    ],
+    [
+      "2026-12-08",
+      4.83,
+      5.01,
+      5.38
+    ],
+    [
+      "2026-12-09",
+      4.78,
+      4.92,
+      5.31
+    ]
+  ],
+  "metrics": {
+    "cpiMoM": 0.4,
+    "coreCpiMoM": 0.3,
+    "unemployment": 4.0,
+    "fedLow": 4.0,
+    "fedHigh": 4.25,
+    "month": "2026-10",
+    "cpiYoY": null,
+    "unemploymentMonth": "2026-11",
+    "coreCpiYoY": null,
+    "fedSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "gdpAnnualized": 4.3,
+    "gdpPeriod": "2026Q3",
+    "gdpRelease": "2026-11-25",
+    "gdpUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+    "pceMonth": "2026-10",
+    "pceRelease": "2026-11-25",
+    "pceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+    "pcePriceMoM": 0.3,
+    "corePcePriceMoM": 0.3,
+    "pcePriceYoY": 3.8,
+    "corePcePriceYoY": 3.3
+  },
+  "events": [
+    {
+      "id": "fed-2026-12-09-statement",
+      "date": "2026-12-09",
+      "kind": "fed",
+      "en": "Federal Reserve issues an FOMC statement",
+      "zh": "聯準會發布 FOMC 聲明",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "sec-nvda-0001045810-26-000101",
+      "date": "2026-12-09",
+      "kind": "earnings",
+      "en": "NVIDIA SEC quarterly filing",
+      "zh": "NVIDIA 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-10-25: GAAP revenue USD 115.84 billion, diluted EPS USD 2.70. This is the filing date.",
+      "factZh": "季度截止 2026-10-25。GAAP 營收 1,158.44 億美元，稀釋每股盈餘 2.70 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "financials": {
+        "filed": "2026-12-09",
+        "periodEnd": "2026-10-25",
+        "accession": "0001045810-26-000101",
+        "revenueUsd": 115844000000,
+        "dilutedEpsUsd": 2.7,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html"
+      }
+    },
+    {
+      "id": "fr-2026-24600",
+      "date": "2026-12-04",
+      "kind": "trade",
+      "en": "Technical Corrections to the Harmonized Tariff Schedule of the United States",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24600",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24600/technical-corrections-to-the-harmonized-tariff-schedule-of-the-united-states",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24559",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Cambodia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24559",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24559/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24558",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Taiwan Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24558",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24558/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24555",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Korea Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24555",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24555/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24554",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Thailand Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24554",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24554/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24551",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Japan Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24551",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24551/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24550",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of India Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24550",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24549",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of China Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24549",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24549/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24548",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Bangladesh Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24548",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24547",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24547",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24546",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Singapore Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24546",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24546/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24545",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Vietnam Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24545",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24545/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24544",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Indonesia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24544",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24544/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24543",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of the European Union Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24543",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24543/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24542",
+      "date": "2026-12-03",
+      "kind": "trade",
+      "en": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Malaysia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24542",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24542/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-24231",
+      "date": "2026-11-30",
+      "kind": "trade",
+      "en": "Request for Comments Concerning Proposed Modification of Section 301 Action on Brazil's Acts, Policies, and Practices Related to Digital Trade and Electronic Payment Services; Unfair, Preferential Tariffs; Anti-Corruption Enforcement; Intellectual Property Protection; E",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-24231",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "section301-capacity",
+      "date": "2026-11-25",
+      "kind": "trade",
+      "en": "USTR proposes action in 14 Section 301 investigations",
+      "zh": "USTR 對 14 個經濟體提出 Section 301 措施",
+      "factEn": "USTR issued determinations and proposed actions related to excess manufacturing capacity. Taiwan is among the covered economies.",
+      "factZh": "美國貿易代表署公布有關製造業產能過剩的 Section 301（301 條款）調查認定和擬議措施，涵蓋台灣等 14 個經濟體。",
+      "logicEn": "If finalized, new import measures could raise costs or shift suppliers. Product scope, exemptions and effective dates determine exposure.",
+      "logicZh": "若措施正式生效，可能增加進口成本或促使企業更換供應商。實際影響取決於產品範圍、豁免與生效日期。",
+      "source": "USTR",
+      "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "stage": "proposed",
+      "tickers": []
+    },
+    {
+      "id": "bea-pce-2026-11-25",
+      "date": "2026-11-25",
+      "kind": "inflation",
+      "en": "Personal Income and Outlays, October 2026",
+      "zh": "美國 PCE 物價指數 · 2026-10",
+      "factEn": "The PCE price index for 2026-10 moved +0.3% month over month and +3.8% year over year. Core PCE was +3.3% year over year.",
+      "factZh": "2026-10 PCE 物價指數月增率 +0.3%，年增率 +3.8%，核心年增率 +3.3%。",
+      "logicEn": "Persistent price pressure can affect policy expectations. Comparing core and headline series helps separate short-lived components.",
+      "logicZh": "持續物價壓力可能影響政策預期。分開看整體與核心指數，有助辨認短期成分。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "bea-gdp-2026-11-25",
+      "date": "2026-11-25",
+      "kind": "macro",
+      "en": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "zh": "美國實質 GDP · 2026Q3",
+      "factEn": "BEA reported 2026Q3 real GDP growth of +4.3% at an annual rate.",
+      "factZh": "BEA 公布 2026Q3 實質 GDP 年化成長 +4.3%。",
+      "logicEn": "A growth release can change expectations for demand, profits and policy. Revisions can change the interpretation.",
+      "logicZh": "成長數據可能改變需求、企業獲利及貨幣政策預期。後續修正可能影響解讀。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "fomc-minutes-2026-10",
+      "date": "2026-11-18",
+      "kind": "fed",
+      "en": "Fed publishes minutes from its October meeting",
+      "zh": "聯準會公布 10 月會議紀要",
+      "factEn": "The minutes published on November 18 cover the October 27–28 FOMC meeting and the information available at that time.",
+      "factZh": "聯準會於 11 月 18 日公布 10 月 27 至 28 日的會議紀要。紀要反映開會時可取得的資訊。",
+      "logicEn": "Minutes can change how investors interpret the Fed’s reaction to data. A new policy decision and market-implied odds need separate evidence.",
+      "logicZh": "紀要可能改變投資人對聯準會如何回應數據的判斷。新的利率決定與市場隱含升降息機率，需要另外查證。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-11-18T19:00:00Z"
+    },
+    {
+      "id": "fr-2026-23412",
+      "date": "2026-11-18",
+      "kind": "trade",
+      "en": "Applications for Inclusion on the Binational Panels Roster Under the United States-Mexico-Canada Agreement",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-23412",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23412/applications-for-inclusion-on-the-binational-panels-roster-under-the-united-states-mexico-canada",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "issuer-nvda-2026-10-25",
+      "date": "2026-11-17",
+      "kind": "earnings",
+      "en": "NVIDIA quarterly results",
+      "zh": "NVIDIA 公布季度財報",
+      "factEn": "Quarter ended 2026-10-25: reported revenue USD 115.80 billion and GAAP diluted EPS USD 2.70. This is the announcement date.",
+      "factZh": "季度截止 2026-10-25。公司公布營收 1,158.00 億美元，稀釋每股盈餘 2.70 美元（GAAP）。事件日期為公司公告日。",
+      "logicEn": "Compare the issuer's report with prior expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "financials": {
+        "published": "2026-11-17",
+        "periodEnd": "2026-10-25",
+        "revenueUsd": 115800000000,
+        "dilutedEpsUsd": 2.7,
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+      }
+    },
+    {
+      "id": "cpi-2026-10",
+      "date": "2026-11-10",
+      "kind": "inflation",
+      "en": "U.S. headline CPI rose 0.4% in October",
+      "zh": "10 月美國整體 CPI 月增 0.4%",
+      "factEn": "Headline CPI rose 0.4% and core CPI 0.3%, seasonally adjusted month over month. Both year-over-year figures were unavailable because October 2025 survey data were missing.",
+      "factZh": "10 月整體 CPI 和核心 CPI 分別月增 0.4% 與 0.3%，已經季節調整。因缺少 2025 年 10 月調查資料，BLS 未公布兩者年增率。",
+      "logicEn": "Persistent price increases can make easing less likely. A single monthly reading and a missing comparison month limit the inference.",
+      "logicZh": "物價若持續上升，降息機率可能下降。單月數據與去年同期缺值限制了能做的判斷。",
+      "source": "BLS",
+      "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-22925",
+      "date": "2026-11-10",
+      "kind": "trade",
+      "en": "Notice of Product Exclusion Extensions: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-22925",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22925/notice-of-product-exclusion-extensions-chinas-acts-policies-and-practices-related-to-technology",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-22867",
+      "date": "2026-11-10",
+      "kind": "trade",
+      "en": "Notice of Modification of Section 301 Action: China's Targeting of the Maritime, Logistics, and Shipbuilding Sectors for Dominance",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-22867",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22867/notice-of-modification-of-section-301-action-chinas-targeting-of-the-maritime-logistics-and",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "jobs-2026-10",
+      "date": "2026-11-06",
+      "kind": "macro",
+      "en": "U.S. payrolls rose by 165,000 in October",
+      "zh": "10 月美國非農就業增加 16.5 萬人",
+      "factEn": "BLS reported a gain of 165,000 payroll jobs and a 4.1% unemployment rate.",
+      "factZh": "BLS 公布非農就業增加 16.5 萬人，失業率為 4.1%。",
+      "logicEn": "Firm employment can support spending. Its effect on policy depends on inflation, wages and labor supply.",
+      "logicZh": "就業穩健可能支撐消費。對利率政策的影響仍取決於通膨、薪資與勞動供給。",
+      "source": "BLS",
+      "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "issuer-aapl-2026-09-26",
+      "date": "2026-11-02",
+      "kind": "earnings",
+      "en": "Apple quarterly results",
+      "zh": "Apple 公布季度財報",
+      "factEn": "Quarter ended 2026-09-26: reported revenue USD 114.50 billion and GAAP diluted EPS USD 2.10. This is the announcement date.",
+      "factZh": "季度截止 2026-09-26。公司公布營收 1,145.00 億美元，稀釋每股盈餘 2.10 美元（GAAP）。事件日期為公司公告日。",
+      "logicEn": "Compare the issuer's report with prior expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "stage": null,
+      "tickers": [
+        "AAPL"
+      ],
+      "financials": {
+        "published": "2026-11-02",
+        "periodEnd": "2026-09-26",
+        "revenueUsd": 114500000000,
+        "dilutedEpsUsd": 2.1,
+        "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+      }
+    },
+    {
+      "id": "sec-googl-0001652044-26-000084",
+      "date": "2026-10-29",
+      "kind": "earnings",
+      "en": "Alphabet SEC quarterly filing",
+      "zh": "Alphabet 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-09-30: GAAP revenue USD 127.58 billion, diluted EPS USD 2.12. This is the filing date.",
+      "factZh": "季度截止 2026-09-30。GAAP 營收 1,275.77 億美元，稀釋每股盈餘 2.12 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.html",
+      "stage": null,
+      "tickers": [
+        "GOOGL"
+      ],
+      "financials": {
+        "filed": "2026-10-29",
+        "periodEnd": "2026-09-30",
+        "accession": "0001652044-26-000084",
+        "revenueUsd": 127577000000,
+        "dilutedEpsUsd": 2.12,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.html"
+      }
+    },
+    {
+      "id": "fomc-2026-10",
+      "date": "2026-10-28",
+      "kind": "fed",
+      "en": "Fed holds the target range at 3.75%–4.00%",
+      "zh": "聯準會維持利率區間在 3.75%–4.00%",
+      "factEn": "The FOMC held its federal funds target range. The vote was 10–2.",
+      "factZh": "FOMC（聯邦公開市場委員會）以 10 比 2 維持 Federal Funds Rate（聯邦基金利率）的目標區間。",
+      "logicEn": "Longer yields can still move when policy expectations and term premiums shift.",
+      "logicZh": "長天期殖利率仍可能隨利率預期和期限溢酬變動。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "stage": "effective",
+      "tickers": [],
+      "publishedAt": "2026-10-28T18:00:00Z"
+    },
+    {
+      "id": "issuer-msft-2026-09-30",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Microsoft quarterly results",
+      "zh": "Microsoft 公布季度財報",
+      "factEn": "Quarter ended 2026-09-30: reported revenue USD 92.28 billion and GAAP diluted EPS USD 4.92. This is the announcement date.",
+      "factZh": "季度截止 2026-09-30。公司公布營收 922.79 億美元，稀釋每股盈餘 4.92 美元（GAAP）。事件日期為公司公告日。",
+      "logicEn": "Compare the issuer's report with prior expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+      "stage": null,
+      "tickers": [
+        "MSFT"
+      ],
+      "financials": {
+        "published": "2026-10-28",
+        "periodEnd": "2026-09-30",
+        "revenueUsd": 92279000000,
+        "dilutedEpsUsd": 4.92,
+        "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+      }
+    },
+    {
+      "id": "issuer-googl-2026-09-30",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Alphabet quarterly results",
+      "zh": "Alphabet 公布季度財報",
+      "factEn": "Quarter ended 2026-09-30: reported revenue USD 127.58 billion and GAAP diluted EPS USD 2.12. This is the announcement date.",
+      "factZh": "季度截止 2026-09-30。公司公布營收 1,275.77 億美元，稀釋每股盈餘 2.12 美元（GAAP）。事件日期為公司公告日。",
+      "logicEn": "Compare the issuer's report with prior expectations before interpreting market reactions.",
+      "logicZh": "解讀市場反應時，可將公司公布的數字與公告前的市場預期比較。",
+      "source": "Alphabet",
+      "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf",
+      "stage": null,
+      "tickers": [
+        "GOOGL"
+      ],
+      "financials": {
+        "published": "2026-10-28",
+        "periodEnd": "2026-09-30",
+        "revenueUsd": 127577000000,
+        "dilutedEpsUsd": 2.12,
+        "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf"
+      }
+    },
+    {
+      "id": "sec-msft-0001193125-26-436133",
+      "date": "2026-10-28",
+      "kind": "earnings",
+      "en": "Microsoft SEC quarterly filing",
+      "zh": "Microsoft 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-09-30: GAAP revenue USD 92.28 billion, diluted EPS USD 4.92. This is the filing date.",
+      "factZh": "季度截止 2026-09-30。GAAP 營收 922.79 億美元，稀釋每股盈餘 4.92 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+      "stage": null,
+      "tickers": [
+        "MSFT"
+      ],
+      "financials": {
+        "filed": "2026-10-28",
+        "periodEnd": "2026-09-30",
+        "accession": "0001193125-26-436133",
+        "revenueUsd": 92279000000,
+        "dilutedEpsUsd": 4.92,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+      }
+    },
+    {
+      "id": "fed-2026-10-07-minutes",
+      "date": "2026-10-07",
+      "kind": "fed",
+      "en": "Federal Reserve releases FOMC minutes",
+      "zh": "聯準會公布 FOMC 會議紀要",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-10-07T18:00:00Z"
+    },
+    {
+      "id": "fr-2026-20511",
+      "date": "2026-10-07",
+      "kind": "trade",
+      "en": "Notice of Conforming Amendment to Product Exclusion: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-20511",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/10/07/2026-20511/notice-of-conforming-amendment-to-product-exclusion-chinas-acts-policies-and-practices-related-to",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-20510",
+      "date": "2026-10-07",
+      "kind": "trade",
+      "en": "Continuation of Actions: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-20510",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/10/07/2026-20510/continuation-of-actions-chinas-acts-policies-and-practices-related-to-technology-transfer",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-19399",
+      "date": "2026-09-23",
+      "kind": "trade",
+      "en": "Fiscal Year 2027 Tariff-Rate Quota Allocations for Raw Cane Sugar",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-19399",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/09/23/2026-19399/fiscal-year-2027-tariff-rate-quota-allocations-for-raw-cane-sugar",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fed-2026-09-16-statement",
+      "date": "2026-09-16",
+      "kind": "fed",
+      "en": "Federal Reserve issues an FOMC statement",
+      "zh": "聯準會發布 FOMC 聲明",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-09-16T18:00:00Z"
+    },
+    {
+      "id": "fr-2026-18775",
+      "date": "2026-09-14",
+      "kind": "trade",
+      "en": "Request for Comments on Significant Foreign Trade Barriers for the 2027 National Trade Estimate Report",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-18775",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/09/14/2026-18775/request-for-comments-on-significant-foreign-trade-barriers-for-the-2027-national-trade-estimate",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-17925",
+      "date": "2026-09-02",
+      "kind": "trade",
+      "en": "Notice of Conforming Amendments to Product Exclusions: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-17925",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/09/02/2026-17925/notice-of-conforming-amendments-to-product-exclusions-chinas-acts-policies-and-practices-related-to",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "fr-2026-17820",
+      "date": "2026-09-01",
+      "kind": "trade",
+      "en": "Request for Comments and Notice of Public Hearing Concerning Russia's Implementation of Its WTO Commitments",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-17820",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/09/01/2026-17820/request-for-comments-and-notice-of-public-hearing-concerning-russias-implementation-of-its-wto",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "sec-nvda-0001045810-26-000075",
+      "date": "2026-08-26",
+      "kind": "earnings",
+      "en": "NVIDIA SEC quarterly filing",
+      "zh": "NVIDIA 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-07-26: GAAP revenue USD 96.22 billion, diluted EPS USD 2.46. This is the filing date.",
+      "factZh": "季度截止 2026-07-26。GAAP 營收 962.21 億美元，稀釋每股盈餘 2.46 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.html",
+      "stage": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "financials": {
+        "filed": "2026-08-26",
+        "periodEnd": "2026-07-26",
+        "accession": "0001045810-26-000075",
+        "revenueUsd": 96221000000,
+        "dilutedEpsUsd": 2.46,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.html"
+      }
+    },
+    {
+      "id": "fed-2026-08-19-minutes",
+      "date": "2026-08-19",
+      "kind": "fed",
+      "en": "Federal Reserve releases FOMC minutes",
+      "zh": "聯準會公布 FOMC 會議紀要",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-08-19T18:00:00Z"
+    },
+    {
+      "id": "fr-2026-16841",
+      "date": "2026-08-18",
+      "kind": "trade",
+      "en": "Request for Comments and Notice of Public Hearing Concerning China's Compliance With WTO Commitments",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-16841",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/08/18/2026-16841/request-for-comments-and-notice-of-public-hearing-concerning-chinas-compliance-with-wto-commitments",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
+      "id": "sec-aapl-0000320193-26-000020",
+      "date": "2026-07-31",
+      "kind": "earnings",
+      "en": "Apple SEC quarterly filing",
+      "zh": "Apple 向 SEC 申報季度財報",
+      "factEn": "Quarter ended 2026-06-27: GAAP revenue USD 109.42 billion, diluted EPS USD 2.02. This is the filing date.",
+      "factZh": "季度截止 2026-06-27。GAAP 營收 1,094.17 億美元，稀釋每股盈餘 2.02 美元。事件日期為申報日。",
+      "logicEn": "Reported results describe the quarter. Market reaction also depends on prior expectations and the release time.",
+      "logicZh": "財報反映該季度。市場反應還須對照事前預期與實際公布時間。",
+      "source": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.html",
+      "stage": null,
+      "tickers": [
+        "AAPL"
+      ],
+      "financials": {
+        "filed": "2026-07-31",
+        "periodEnd": "2026-06-27",
+        "accession": "0000320193-26-000020",
+        "revenueUsd": 109417000000,
+        "dilutedEpsUsd": 2.02,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.html"
+      }
+    },
+    {
+      "id": "fed-2026-07-29-statement",
+      "date": "2026-07-29",
+      "kind": "fed",
+      "en": "Federal Reserve issues an FOMC statement",
+      "zh": "聯準會發布 FOMC 聲明",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-07-29T18:00:00Z"
+    },
+    {
+      "id": "fed-2026-07-08-minutes",
+      "date": "2026-07-08",
+      "kind": "fed",
+      "en": "Federal Reserve releases FOMC minutes",
+      "zh": "聯準會公布 FOMC 會議紀要",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-07-08T18:00:00Z"
+    },
+    {
+      "id": "fed-2026-06-17-statement",
+      "date": "2026-06-17",
+      "kind": "fed",
+      "en": "Federal Reserve issues an FOMC statement",
+      "zh": "聯準會發布 FOMC 聲明",
+      "factEn": "The Federal Reserve published the linked official release.",
+      "factZh": "聯準會已發布連結中的官方公告。",
+      "logicEn": "The release informs policy expectations. Compare it with a separate record of market prices before attributing a market move.",
+      "logicZh": "公告可用於判斷政策預期。若要歸因，需核對獨立行情紀錄。",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "stage": null,
+      "tickers": [],
+      "publishedAt": "2026-06-17T18:00:00Z"
+    }
+  ],
+  "calendar": [
+    {
+      "id": "jolts",
+      "date": "2026-12-01",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "JOLTS job openings",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "jobs",
+      "date": "2026-12-04",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "U.S. employment report",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "fomc",
+      "date": "2026-12-09",
+      "time": "14:00",
+      "kind": "fed",
+      "en": "FOMC rate decision",
+      "zh": "FOMC 利率決議",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "id": "cpi",
+      "date": "2026-12-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "ppi",
+      "date": "2026-12-15",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "pce",
+      "date": "2026-12-23",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Personal income and outlays",
+      "zh": "個人所得與支出",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bea-gdp-2026-12-23",
+      "date": "2026-12-23",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Real GDP, third estimate for 2026 Q3",
+      "zh": "實質 GDP 第三次估計 · 2026 第三季",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "bls-job-2027-01-05",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, November 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-01-08",
+      "date": "2027-01-08",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, December 2026",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-01-13",
+      "date": "2027-01-13",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, December 2026",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-01-14",
+      "date": "2027-01-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, December 2026",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "id": "bls-job-2027-02-02",
+      "date": "2027-02-02",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover, December 2026",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-02-05",
+      "date": "2027-02-05",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation, January 2027",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-consumer-2027-02-11",
+      "date": "2027-02-11",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index, January 2027",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-producer-2027-02-12",
+      "date": "2027-02-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index, January 2027",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "id": "bls-employment-2027-03-05",
+      "date": "2027-03-05",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-job-2027-03-09",
+      "date": "2027-03-09",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-consumer-2027-03-10",
+      "date": "2027-03-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-03-12",
+      "date": "2027-03-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-03-30",
+      "date": "2027-03-30",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-04-02",
+      "date": "2027-04-02",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-04-13",
+      "date": "2027-04-13",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-04-14",
+      "date": "2027-04-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-05-04",
+      "date": "2027-05-04",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-05-07",
+      "date": "2027-05-07",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-05-12",
+      "date": "2027-05-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-05-13",
+      "date": "2027-05-13",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-06-02",
+      "date": "2027-06-02",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-06-04",
+      "date": "2027-06-04",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-06-10",
+      "date": "2027-06-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-06-11",
+      "date": "2027-06-11",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-06-29",
+      "date": "2027-06-29",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-07-02",
+      "date": "2027-07-02",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-07-14",
+      "date": "2027-07-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-07-15",
+      "date": "2027-07-15",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-08-03",
+      "date": "2027-08-03",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-08-06",
+      "date": "2027-08-06",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-producer-2027-08-10",
+      "date": "2027-08-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-consumer-2027-08-11",
+      "date": "2027-08-11",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-job-2027-08-31",
+      "date": "2027-08-31",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-09-03",
+      "date": "2027-09-03",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-producer-2027-09-10",
+      "date": "2027-09-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-consumer-2027-09-14",
+      "date": "2027-09-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-job-2027-10-05",
+      "date": "2027-10-05",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-10-08",
+      "date": "2027-10-08",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-10-14",
+      "date": "2027-10-14",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-10-15",
+      "date": "2027-10-15",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-11-02",
+      "date": "2027-11-02",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-11-05",
+      "date": "2027-11-05",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-11-10",
+      "date": "2027-11-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-11-12",
+      "date": "2027-11-12",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    },
+    {
+      "id": "bls-job-2027-12-01",
+      "date": "2027-12-01",
+      "time": "10:00",
+      "kind": "macro",
+      "en": "Job Openings and Labor Turnover Survey",
+      "zh": "JOLTS 職缺報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm"
+    },
+    {
+      "id": "bls-employment-2027-12-03",
+      "date": "2027-12-03",
+      "time": "08:30",
+      "kind": "macro",
+      "en": "Employment Situation",
+      "zh": "美國就業報告",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empSit.htm"
+    },
+    {
+      "id": "bls-consumer-2027-12-10",
+      "date": "2027-12-10",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Consumer Price Index",
+      "zh": "CPI 消費者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "bls-producer-2027-12-15",
+      "date": "2027-12-15",
+      "time": "08:30",
+      "kind": "inflation",
+      "en": "Producer Price Index",
+      "zh": "PPI 生產者物價指數",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+    }
+  ],
+  "health": [
+    {
+      "source": "U.S. Treasury",
+      "status": "ok",
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "Federal Reserve",
+      "status": "ok",
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "BLS",
+      "status": "ok",
+      "date": "2026-10",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "BEA",
+      "date": "2026-11-25",
+      "status": "snapshot"
+    },
+    {
+      "source": "USTR",
+      "date": "2026-11-25",
+      "status": "snapshot"
+    },
+    {
+      "source": "NVIDIA",
+      "date": "2026-11-17",
+      "status": "snapshot"
+    },
+    {
+      "source": "Federal Register",
+      "status": "ok",
+      "date": "2026-12-04",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "BLS Calendar",
+      "status": "unavailable",
+      "date": "—",
+      "checkedAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "BEA GDP",
+      "status": "ok",
+      "date": "2026-11-25",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "BEA PCE",
+      "status": "ok",
+      "date": "2026-11-25",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "SEC NVDA",
+      "status": "ok",
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "SEC MSFT",
+      "status": "ok",
+      "date": "2026-10-28",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "SEC AAPL",
+      "status": "stale",
+      "date": "2026-07-31",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "SEC GOOGL",
+      "status": "ok",
+      "date": "2026-10-29",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "NVDA investor relations",
+      "status": "ok",
+      "date": "2026-11-17",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "MSFT investor relations",
+      "status": "ok",
+      "date": "2026-10-28",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "AAPL investor relations",
+      "status": "ok",
+      "date": "2026-11-02",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    },
+    {
+      "source": "GOOGL investor relations",
+      "status": "ok",
+      "date": "2026-10-28",
+      "checkedAt": "2026-12-10T05:57:48Z",
+      "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+    }
+  ],
+  "checkedAt": "2026-12-10T05:57:48Z",
+  "lastSuccessfulAt": "2026-12-10T05:57:48Z"
+}
