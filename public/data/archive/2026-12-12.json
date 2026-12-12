@@ -1622,6 +1622,12 @@
       4.78,
       4.93,
       5.3
+    ],
+    [
+      "2026-12-11",
+      4.74,
+      4.88,
+      5.26
     ]
   ],
   "metrics": {
@@ -3035,23 +3041,23 @@
     {
       "source": "U.S. Treasury",
       "status": "ok",
-      "date": "2026-12-10",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "date": "2026-12-11",
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-12T05:48:36Z",
-      "lastSuccessfulAt": "2026-12-12T05:48:36Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-11",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "BEA",
@@ -3072,86 +3078,86 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-12-04",
-      "checkedAt": "2026-12-12T05:48:36Z",
-      "lastSuccessfulAt": "2026-12-12T05:48:36Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-12T05:48:36Z"
+      "checkedAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-12T05:48:36Z",
-      "lastSuccessfulAt": "2026-12-12T05:48:36Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-12T05:48:36Z",
-      "lastSuccessfulAt": "2026-12-12T05:48:36Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "SEC NVDA",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "SEC MSFT",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "SEC AAPL",
       "status": "stale",
       "date": "2026-07-31",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "ok",
       "date": "2026-10-29",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-11T12:02:16Z",
-      "lastSuccessfulAt": "2026-12-11T12:02:16Z"
+      "checkedAt": "2026-12-12T07:51:35Z",
+      "lastSuccessfulAt": "2026-12-12T07:51:35Z"
     }
   ],
-  "checkedAt": "2026-12-12T05:48:36Z",
-  "lastSuccessfulAt": "2026-12-12T05:48:36Z"
+  "checkedAt": "2026-12-12T07:51:35Z",
+  "lastSuccessfulAt": "2026-12-12T07:51:35Z"
 }
