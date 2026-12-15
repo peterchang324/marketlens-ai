@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "snapshot": false,
   "treasury": [
     [
@@ -1643,6 +1643,21 @@
   },
   "events": [
     {
+      "id": "fr-2026-25497",
+      "date": "2026-12-15",
+      "kind": "trade",
+      "en": "Determination of Trade Surplus in Certain Sugar and Syrup Goods and Sugar-Containing Products of Chile, Morocco, Costa Rica, the Dominican Republic, El Salvador, Guatemala, Honduras, Nicaragua, Peru, Colombia, and Panama",
+      "zh": "美國聯邦公報刊登貿易相關文件 · 2026-25497",
+      "factEn": "The Federal Register published this document. Confirm affected products and dates in the original.",
+      "factZh": "美國聯邦公報已刊登這份文件。受影響的產品與日期請核對原始文件。",
+      "logicEn": "If a measure takes effect, import costs may change. The scope and exemptions determine which firms are exposed.",
+      "logicZh": "措施生效後可能影響進口成本。適用範圍及豁免決定哪些企業受影響。",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25497/determination-of-trade-surplus-in-certain-sugar-and-syrup-goods-and-sugar-containing-products-of",
+      "stage": "undetermined",
+      "tickers": []
+    },
+    {
       "id": "fed-2026-12-09-statement",
       "date": "2026-12-09",
       "kind": "fed",
@@ -3037,8 +3052,8 @@
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-14T10:44:35Z",
-      "lastSuccessfulAt": "2026-12-14T10:44:35Z"
+      "checkedAt": "2026-12-15T10:00:41Z",
+      "lastSuccessfulAt": "2026-12-15T10:00:41Z"
     },
     {
       "source": "BLS",
@@ -3065,29 +3080,29 @@
     {
       "source": "Federal Register",
       "status": "ok",
-      "date": "2026-12-04",
-      "checkedAt": "2026-12-14T10:44:35Z",
-      "lastSuccessfulAt": "2026-12-14T10:44:35Z"
+      "date": "2026-12-15",
+      "checkedAt": "2026-12-15T10:00:41Z",
+      "lastSuccessfulAt": "2026-12-15T10:00:41Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-14T10:44:35Z"
+      "checkedAt": "2026-12-15T10:00:41Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-14T10:44:35Z",
-      "lastSuccessfulAt": "2026-12-14T10:44:35Z"
+      "checkedAt": "2026-12-15T10:00:41Z",
+      "lastSuccessfulAt": "2026-12-15T10:00:41Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-14T10:44:35Z",
-      "lastSuccessfulAt": "2026-12-14T10:44:35Z"
+      "checkedAt": "2026-12-15T10:00:41Z",
+      "lastSuccessfulAt": "2026-12-15T10:00:41Z"
     },
     {
       "source": "SEC NVDA",
@@ -3146,6 +3161,6 @@
       "lastSuccessfulAt": "2026-12-14T10:44:35Z"
     }
   ],
-  "checkedAt": "2026-12-14T10:44:35Z",
-  "lastSuccessfulAt": "2026-12-14T10:44:35Z"
+  "checkedAt": "2026-12-15T10:00:41Z",
+  "lastSuccessfulAt": "2026-12-15T10:00:41Z"
 }
