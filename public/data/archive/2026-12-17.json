@@ -3063,22 +3063,22 @@
       "source": "U.S. Treasury",
       "status": "ok",
       "date": "2026-12-17",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "BLS",
       "status": "ok",
       "date": "2026-11",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "BEA",
@@ -3099,86 +3099,86 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-12-15",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
       "date": "2026-11-25",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "SEC NVDA",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "SEC MSFT",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "SEC AAPL",
       "status": "stale",
       "date": "2026-07-31",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "SEC GOOGL",
       "status": "ok",
       "date": "2026-10-29",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "NVDA investor relations",
       "status": "ok",
       "date": "2026-11-17",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "MSFT investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "AAPL investor relations",
       "status": "ok",
       "date": "2026-11-02",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     },
     {
       "source": "GOOGL investor relations",
       "status": "ok",
       "date": "2026-10-28",
-      "checkedAt": "2026-12-18T01:02:44Z",
-      "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+      "checkedAt": "2026-12-18T02:18:20Z",
+      "lastSuccessfulAt": "2026-12-18T02:18:20Z"
     }
   ],
-  "checkedAt": "2026-12-18T01:02:44Z",
-  "lastSuccessfulAt": "2026-12-18T01:02:44Z"
+  "checkedAt": "2026-12-18T02:18:20Z",
+  "lastSuccessfulAt": "2026-12-18T02:18:20Z"
 }
