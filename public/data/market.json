@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "snapshot": false,
   "treasury": [
     [
@@ -1637,17 +1637,47 @@
     "fedSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
     "gdpAnnualized": 4.3,
     "gdpPeriod": "2026Q3",
-    "gdpRelease": "2026-11-25",
-    "gdpUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
-    "pceMonth": "2026-10",
-    "pceRelease": "2026-11-25",
-    "pceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-    "pcePriceMoM": 0.3,
-    "corePcePriceMoM": 0.3,
+    "gdpRelease": "2026-12-23",
+    "gdpUrl": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+    "pceMonth": "2026-11",
+    "pceRelease": "2026-12-23",
+    "pceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "pcePriceMoM": 0.1,
+    "corePcePriceMoM": 0.2,
     "pcePriceYoY": 3.8,
-    "corePcePriceYoY": 3.3
+    "corePcePriceYoY": 3.4
   },
   "events": [
+    {
+      "id": "bea-gdp-2026-12-23",
+      "date": "2026-12-23",
+      "kind": "macro",
+      "en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "zh": "美國實質 GDP · 2026Q3",
+      "factEn": "BEA reported 2026Q3 real GDP growth of +4.3% at an annual rate.",
+      "factZh": "BEA 公布 2026Q3 實質 GDP 年化成長 +4.3%。",
+      "logicEn": "A growth release can change expectations for demand, profits and policy. Revisions can change the interpretation.",
+      "logicZh": "成長數據可能改變需求、企業獲利及貨幣政策預期。後續修正可能影響解讀。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+      "stage": null,
+      "tickers": []
+    },
+    {
+      "id": "bea-pce-2026-12-23",
+      "date": "2026-12-23",
+      "kind": "inflation",
+      "en": "Personal Income and Outlays, November 2026",
+      "zh": "美國 PCE 物價指數 · 2026-11",
+      "factEn": "The PCE price index for 2026-11 moved +0.1% month over month and +3.8% year over year. Core PCE was +3.4% year over year.",
+      "factZh": "2026-11 PCE 物價指數月增率 +0.1%，年增率 +3.8%，核心年增率 +3.4%。",
+      "logicEn": "Persistent price pressure can affect policy expectations. Comparing core and headline series helps separate short-lived components.",
+      "logicZh": "持續物價壓力可能影響政策預期。分開看整體與核心指數，有助辨認短期成分。",
+      "source": "BEA",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "stage": null,
+      "tickers": []
+    },
     {
       "id": "fr-2026-25497",
       "date": "2026-12-15",
@@ -3058,8 +3088,8 @@
       "source": "Federal Reserve",
       "status": "ok",
       "date": "2026-12-09",
-      "checkedAt": "2026-12-23T03:19:22Z",
-      "lastSuccessfulAt": "2026-12-23T03:19:22Z"
+      "checkedAt": "2026-12-23T18:58:13Z",
+      "lastSuccessfulAt": "2026-12-23T18:58:13Z"
     },
     {
       "source": "BLS",
@@ -3087,28 +3117,28 @@
       "source": "Federal Register",
       "status": "ok",
       "date": "2026-12-15",
-      "checkedAt": "2026-12-23T03:19:22Z",
-      "lastSuccessfulAt": "2026-12-23T03:19:22Z"
+      "checkedAt": "2026-12-23T18:58:13Z",
+      "lastSuccessfulAt": "2026-12-23T18:58:13Z"
     },
     {
       "source": "BLS Calendar",
       "status": "unavailable",
       "date": "—",
-      "checkedAt": "2026-12-23T03:19:22Z"
+      "checkedAt": "2026-12-23T18:58:13Z"
     },
     {
       "source": "BEA GDP",
       "status": "ok",
-      "date": "2026-11-25",
-      "checkedAt": "2026-12-23T03:19:22Z",
-      "lastSuccessfulAt": "2026-12-23T03:19:22Z"
+      "date": "2026-12-23",
+      "checkedAt": "2026-12-23T18:58:13Z",
+      "lastSuccessfulAt": "2026-12-23T18:58:13Z"
     },
     {
       "source": "BEA PCE",
       "status": "ok",
-      "date": "2026-11-25",
-      "checkedAt": "2026-12-23T03:19:22Z",
-      "lastSuccessfulAt": "2026-12-23T03:19:22Z"
+      "date": "2026-12-23",
+      "checkedAt": "2026-12-23T18:58:13Z",
+      "lastSuccessfulAt": "2026-12-23T18:58:13Z"
     },
     {
       "source": "SEC NVDA",
@@ -3167,6 +3197,6 @@
       "lastSuccessfulAt": "2026-12-23T03:19:22Z"
     }
   ],
-  "checkedAt": "2026-12-23T03:19:22Z",
-  "lastSuccessfulAt": "2026-12-23T03:19:22Z"
+  "checkedAt": "2026-12-23T18:58:13Z",
+  "lastSuccessfulAt": "2026-12-23T18:58:13Z"
 }
